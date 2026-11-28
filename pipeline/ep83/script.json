@@ -1,0 +1,50 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 78,
+  "next": ["A GIANT INFLATABLE GORILLA", "BREAKS LOOSE ON THE MOTORWAY"],
+  "gfx": true,
+  "gfxopt": {"sunDir": [-90, 75, 70], "sunCol": "#ffdcae", "hemi": 0.9, "vignette": 0.14, "contrast": 1.08}
+ },
+ "segments": [
+  {"id": "hook1", "text": "Saturday at the shopping centre. The car park is full. Then: one free space.", "gap": 0.35},
+  {"id": "hook2", "text": "In it sits a giant teddy bear. And above it hangs a giant claw. The whole car park is a claw machine. What do you do?", "gap": 0.9},
+  {"id": "wrong1", "text": "Most drivers think: that's my space! Full throttle, before the claw comes down.", "gap": 0.4},
+  {"id": "wrong2", "text": "Bad idea. The claw loves a moving target. Clunk! It grabs your roof, and up you go.", "gap": 0.4},
+  {"id": "wrong3", "text": "Over the whole car park, and down the prize chute. You roll out at the exit, inside a giant plastic capsule. Like a toy.", "gap": 0.9},
+  {"id": "wrong4", "text": "Exam failed.", "gap": 1.15},
+  {"id": "right1", "text": "Here's how you do it properly.", "gap": 0.3},
+  {"id": "right2", "text": "Stop. Hazards on. Then look who's playing: a little boy in the control booth. And he's losing. Again.", "gap": 0.5},
+  {"id": "right3", "text": "Help him. Flash your headlights. Left. Left. A bit more. Now, down!", "gap": 0.5},
+  {"id": "right4", "text": "The claw grabs the teddy. And for once, it doesn't drop it.", "gap": 0.5},
+  {"id": "right5", "text": "The boy gets his teddy. And you get the space.", "gap": 0.4},
+  {"id": "right6", "text": "And as a thank you, the claw drops a little teddy, right on your roof.", "gap": 0.6},
+  {"id": "right7", "text": "Exam passed.", "gap": 1.3},
+  {"id": "outro", "text": "Next exam question: a giant inflatable gorilla breaks loose on the motorway. Follow, so you don't miss it.", "gap": 1.2}
+ ],
+ "cues": [
+  ["hook1", "free", "ding", 0.12],
+  ["hook2", "claw", "servo", 0.08],
+  ["hook2", "machine", "jingle", 0.07],
+  ["wrong1", "Full", "rev", 0.22],
+  ["wrong2", "Clunk", "clang", 0.2],
+  ["wrong2", "up", "servo", 0.1],
+  ["wrong3", "chute", "whoosh", 0.16],
+  ["wrong3", "roll", "boing", 0.14],
+  ["wrong3", "toy", "pop", 0.2],
+  ["right2", "Hazards", "blinkfx", 0.1],
+  ["right2", "Again", "buzz", 0.12],
+  ["right3", "Left", "blinkfx", 0.1],
+  ["right3", "Left", "blinkfx", 0.1, 0, 1],
+  ["right3", "bit", "blinkfx", 0.1],
+  ["right3", "down", "servo", 0.1],
+  ["right4", "grabs", "clang", 0.12],
+  ["right4", "drop", "chime", 0.12],
+  ["right5", "teddy", "crowd", 0.08],
+  ["right6", "roof", "boing", 0.14],
+  ["right7", "Exam", "fanfare", 0.15]
+ ],
+ "beds": [
+  ["engine", 0.0, 3.5, 0.02]
+ ]
+}

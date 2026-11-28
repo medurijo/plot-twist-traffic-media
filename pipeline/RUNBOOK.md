@@ -315,3 +315,14 @@ episodes – copy the structure of the closest one.
 - Tunnel (ep81): mountain = Shape with a rectangular notch extruded along z (no holes needed); tiled wall planes + emissive wall lamps + 3 PointLights following the action. Camera just inside the exit portal with fov 58 gives a great close front shot of a wedged bus. Following traffic must be placed relative to the hero, not at fixed z (hero drove through them).
 - Faces in bus windows = canvas texture with cartoon faces (cheap, reads well). Text on a plane lying on the windscreen: `lookAt(P + glassNormal)` keeps it readable from the front.
 - Renders: ~1.1 s/frame per runner without stills (~3.4 min per 163-frame part).
+
+## 27. Lessons (Nov 28 run, ep82/ep83)
+- Fresh container again (detached HEAD) -> `git fetch && git checkout -q main && git pull` then setup.sh. ~1.1 s/frame per runner, stills ~1-3 s while rendering.
+- camKeys MUST be in time order: a key placed after a later `cut()` silently skips the cut (ep82 hook kept the old shot). After editing keys, check the times are ascending.
+- Shopping trolleys (ep82): one trolley = list of parts (wire panels with an alpha-tested grid canvas, rims, red handle, castors) -> InstancedMesh per part (matrix = trolley pose * scale * part local), specials (loco, lock trolley, tail with shopping) as normal groups at hidden instance slots. Spacing must leave a visible gap (SP 2.1 for 1.4-scaled trolleys) or the line reads as a fence.
+- Wire alphaTest panels: mark noAO and don't cast shadows (AO/shadow passes ignore alpha -> solid blocks).
+- A camera that looks along a passing line must not sit behind the hero car (ep82 telephoto had the car roof filling the frame) – follow the lead vehicle with a LocoW camera instead.
+- Gashapon capsule (ep83): split plane must contain the roll axis (inner group rotated z=-PI/2) so the clear half always faces the side camera while it rolls; car inside via capsule.matrixWorld * local.
+- Claw (ep83): hub + 3 prong pivots (upper arm rotation.z = open angle, lower arm -bend); state = mono keys for bridge z / trolley x / hub height / closed amount; grabbed objects = hub position minus a fixed offset. Headlight "flash" = big additive sprites + an additive open cone in front of the car.
+- Spoken "Left. Left. A bit more. Now, down!" was crammed again -> padded silence at the phrase gaps (same pad script as §21).
+

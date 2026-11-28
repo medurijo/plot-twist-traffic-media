@@ -1,13 +1,13 @@
 # Plot Twist Traffic – state
 
-Last published Q: **76** (Q73/Q74 posted 2026-11-27; Q75 posts 2026-11-28 15:30, Q76 posts 2026-11-28 18:00)
+Last published Q: **78** (Q75/Q76 posted 2026-11-28; Q77 posts 2026-11-29 15:30, Q78 posts 2026-11-29 18:00)
 Note: the 2026-11-16 18:00 slot stayed empty (previous run only finished Q52; Q53 sources were lost and rebuilt on Nov 16 evening).
-Next episode folder: ep82 = Q77
-Announced in last outro (must be next video): **A train made of shopping trolleys, at the level crossing** (IDEAS Nov-24 list item 7)
+Next episode folder: ep84 = Q79
+Announced in last outro (must be next video): **A giant inflatable gorilla breaks loose on the motorway** (IDEAS Nov-27 list item 1, the inflatable advertising balloon)
 Note: pipeline/ep72_test_explainer = a Q67 TEST in a serious explainer style with an ElevenLabs voice (made 23 Nov by another session, never scheduled). The published Q67 follows the RUNBOOK (old twist style, Kokoro bm_george).
 CONTENT (user 18 Nov): fewer animals, back to crazy semi-realistic events (see RUNBOOK §2 CONTENT SWITCH, IDEAS Nov-18 list).
 STYLE: from Q34 back to the OLD opening style (no driving-tip/rule intro), see RUNBOOK §2. Opening references: ep32, ep31.
-Then from IDEAS.md: the Nov-24 list (tangible vehicles/structures doing something TO you), in order, never two of the same category in a row.
+Then from IDEAS.md: the Nov-27 list (tangible vehicles/structures doing something TO you), in order, never two of the same category in a row.
 
 Schedule: every day 15:30 + 18:00 Europe/Berlin. Daily run produces the NEXT day's two videos.
 
@@ -55,6 +55,7 @@ Schedule: every day 15:30 + 18:00 Europe/Berlin. Daily run produces the NEXT day
 - 2026-11-26 (TikTok views): Q67 runway 3.4k (!) = joins the top tier (drawbridge 5.3k, house on a lorry 4.3k, crab tow truck 4.1k); Q69 knights 0.77k, Q70 football hail 0.56k, Q68 crash barrier 0.62k; Q61-Q66 ~0.68-0.78k. Likes 17-154, comments 1-8. Q71/Q72 posted today, no data yet. -> a big real VEHICLE/STRUCTURE doing something to YOU keeps winning (jet, bridge, house lorry, crab tow truck); made Q73 crane at the roadworks (hook lands on your roof, driver thinks you're the bricks: floor it -> wheels in the air, fairground ride round the crane, put on the top floor, builders build walls/windows/roof around you -> your car lives on the 10th floor / hazards + sign out of the sunroof "I AM NOT THE BRICKS", driver reads it with binoculars: oops -> gentle lift over the whole queue, set down at the front as the light turns green: express lane) + Q74 ferry ramp closes with you on it (reverse -> ramp too steep = ski jump, backflip over the harbour onto the fish-market ice between the salmon, chalkboard "1 CAR €0.99/kg" / handbrake + honk twice like a ship -> captain answers with the ship's horn, ramp comes back down, last car on board -> ramp opened like a balcony, sea view, dolphins jump over your bonnet).
 
 - 2026-11-27 (TikTok views): Q67 runway 3.5k, Q58 drawbridge 5.3k, Q60 house lorry 4.4k = top tier; Q71 car transporter 1.2k after 1 day (best of the newest batch), Q69 knights 0.81k, Q66 gravity 0.73k, Q68 0.63k, Q70 hail 0.59k, Q72 combine 0.48k (weak). Likes 11-155, comments 1-8. Q73/Q74 posted today, no data yet. -> big real VEHICLE doing something to YOU still the bet (transporter > combine); made Q75 stadium-sized car wash (giant brushes, crowd, Mexican wave, gold car on podium) + Q76 double-decker wedged in the tunnel (classic let-the-air-out trick, passengers blow the tyres back up).
+- 2026-11-28 (TikTok views): Q74 ferry ramp 2.8k after 1 day (!) = best start since Q67 (again: YOU are ON a moving structure, like the drawbridge 5.4k); Q71 car transporter 1.5k, Q73 crane 0.82k, Q69 knights 0.84k, Q72 combine 0.66k, Q70 hail 0.62k, Q68 0.65k; top tier unchanged: Q58 drawbridge 5.4k, Q60 house lorry 4.4k, Q52 crab 4.2k, Q67 runway 3.5k. Likes 14-158, comments 1-8. Q75/Q76 posted today, no data yet. -> keep big real vehicles/structures that carry/move YOU; made Q77 shopping-trolley train at the level crossing (trolley steam loco, stops on the crossing; squeeze into the gap -> click click, you're trolley No. 1001, chained in the supermarket trolley bay, release 1 euro / coin lock blinking on the trolley in front -> flick a euro from the cup holder, ping -> trolleys rattle off happily, the last one stops at your bumper full of shopping + giant cake, note THANK YOU / PAID IN FULL) + Q78 car park = giant claw machine (teddy in the last free space; full throttle -> claw loves a moving target, clunk, prize chute -> you roll out in a giant plastic capsule like a toy / hazards, the boy in the control booth keeps losing -> flash your headlights: left, left, a bit more, down! -> it grabs the teddy and doesn't drop it, boy gets the teddy, you get the space, a little thank-you teddy on your roof).
 ## History (folder | Q | hook)
 - ep2 | Q2 | There's just one problem. The other lane is full of tanks. And they're all looking at you. What do y
 - ep3 | Q3 | Ten thousand rubber ducks, raining down on the road. And one very, very big one. What do you do?
@@ -136,3 +137,5 @@ Schedule: every day 15:30 + 18:00 Europe/Berlin. Daily run produces the NEXT day
 - ep79 | Q74 | The ramp is closing. And you're still on it. What do you do?
 - ep80 | Q75 | It's a car wash the size of a stadium. Brushes as tall as houses. And forty thousand fans. What do you do?
 - ep81 | Q76 | It's stuck. The roof is wedged under the ceiling. And fifty passengers are staring at you. What do you do?
+- ep82 | Q77 | Then the train comes. But it's not a train. It's a thousand shopping trolleys. And it stops, right on the crossing. What do you do?
+- ep83 | Q78 | In it sits a giant teddy bear. And above it hangs a giant claw. The whole car park is a claw machine. What do you do?

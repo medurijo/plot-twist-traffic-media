@@ -217,7 +217,7 @@ const PLANE = new THREE.Group(); scene.add(PLANE);
 
 // ---------------- motion ----------------
 // hook / wrong: hero on the right lane, gorilla bounces towards it along +z
-const HZ = mono([[0, 200], [tBouncing, 15], [tBoing + 0.05, -178]]);
+const HZ = mono([[0, 200], [tBouncing, 15], [tBoing + 0.05, -147]]);
 const tLand0 = tBouncing - 0.05;           // first landing on the motorway
 const GZ = t => t < tLand0 ? lerp(G0.z, -250, ramp(t, tSnap, tLand0)) : -250 + 8 * (t - tLand0);
 const BP = 1.12;                            // bounce period

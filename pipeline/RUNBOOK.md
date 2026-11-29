@@ -326,3 +326,11 @@ episodes – copy the structure of the closest one.
 - Claw (ep83): hub + 3 prong pivots (upper arm rotation.z = open angle, lower arm -bend); state = mono keys for bridge z / trolley x / hub height / closed amount; grabbed objects = hub position minus a fixed offset. Headlight "flash" = big additive sprites + an additive open cone in front of the car.
 - Spoken "Left. Left. A bit more. Now, down!" was crammed again -> padded silence at the phrase gaps (same pad script as §21).
 
+## 28. Lessons (Nov 29 run, ep84/ep85)
+- Fresh container again (detached HEAD) -> `git checkout -q main && git pull` then setup.sh. Stills ~1-2 s, fast.
+- `WT()` is case-insensitive: 'You' matched "off you go" before "You sweep" (ep85) -> pass k.
+- Inflatable character (ep84 gorilla): GOR (world pose/yaw) > GSQ (squash) group; arms = shoulder pivot quaternion from (0,-1,0) to the target + scale.y = dist/REACH (stretchy inflatable arms), fists as separate groups placed exactly at the target -> any hold/grab pose is just a target point (setArm). Bounce = parabola per period + squash near contact. Snapped ropes = short dangling cylinders that swing; tie-down ropes grow from the peg one by one.
+- A world-space prop in a fist: fist.localToWorld(offset) each frame; car held by a character = hug point via GSQ.localToWorld, yaw = character yaw + PI/2.
+- Scaling a whole vehicle group (ep85 sweeper SW.scale 1.3) breaks all hand-placed camera keys and catch points made for the unscaled size -> decide the size BEFORE placing cameras.
+- Brush spin angle must be a pure function of t (sum rate(t) over 0.04 s steps), never accumulated across frames (parallel render parts start mid-video).
+- Town street (ep85): cameras on the cross street at |x| < 10 or on the road axis; a camera at x = -15 sits inside a house row (grey frame).

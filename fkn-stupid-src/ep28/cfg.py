@@ -1,0 +1,10 @@
+LINES = ["Every morning, the snow plow buried his car.", "So he dug it out. For two FUCKING hours.", "Next morning. Buried again.", "So he waited all night. With a shovel.", "The plow came. He shoveled faster.", "Until the plow buried itself.", "A cop came sprinting to complain.",
+ "And got buried too.", "So he stole the FUCKING plow.", "And plowed the whole street.", "Into one giant pile.", "Right on top of his car.", "He buried his own FUCKING car.", "So he gave the plow back.", "And dug his car out. Just in time for the morning."]
+KEYS = [('morning0', 0, 'morning'), ('plow0', 0, 'plow'), ('buried0', 0, 'buried'), ('car0', 0, 'car'), ('dug', 1, 'dug'), ('two', 1, 'two'), ('fucking1', 1, 'fucking'), ('hours', 1, 'hours'),
+ ('next', 2, 'next'), ('buried2', 2, 'buried'), ('waited', 3, 'waited'), ('night', 3, 'night'), ('shovel', 3, 'shovel'), ('came4', 4, 'came'), ('shoveled', 4, 'shoveled'), ('faster', 4, 'faster'),
+ ('buried5', 5, 'buried'), ('itself', 5, 'itself'), ('cop6', 6, 'cop'), ('sprinting', 6, 'sprinting'), ('complain', 6, 'complain'), ('buried7', 7, 'buried'), ('too', 7, 'too'),
+ ('stole', 8, 'stole'), ('fucking2', 8, 'fucking'), ('plow8', 8, 'plow'), ('plowed', 9, 'plowed'), ('street', 9, 'street'), ('giant', 10, 'giant'), ('pile', 10, 'pile'),
+ ('top', 11, 'top'), ('car11', 11, 'car'), ('buried12', 12, 'buried'), ('fucking3', 12, 'fucking'), ('car12', 12, 'car'), ('gave', 13, 'gave'), ('back', 13, 'back'),
+ ('dug14', 14, 'dug'), ('out14', 14, 'out'), ('just', 14, 'just'), ('time', 14, 'time'), ('morning14', 14, 'morning')]
+CAPS = ['Every morning, the snow plow *buried his car.*', 'So he dug it out. For two *F•CKING hours.*', 'Next morning. *Buried again.*', 'So he waited all night. *With a shovel.*', 'The plow came. *He shoveled faster.*', 'Until the plow *buried itself.*', 'A cop came sprinting *to complain.*',
+ 'And got *buried too.*', 'So he stole the *F•CKING plow.*', 'And plowed *the whole street.*', 'Into *one giant pile.*', 'Right on top *of his car.*', 'He buried his own *F•CKING car.*', 'So he *gave the plow back.*', 'And dug his car out. *Just in time for the morning.*']

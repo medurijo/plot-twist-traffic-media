@@ -1,0 +1,258 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 81,
+  "next": [
+   "THE CAR CHASE DRIVES",
+   "OFF THE CINEMA SCREEN"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "sunDir": [
+    -90,
+    70,
+    70
+   ],
+   "sunCol": "#ffd09a",
+   "hemi": 1.2,
+   "vignette": 0.14,
+   "contrast": 1.07
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Saturday. The car park is full. Free spaces: top floor only.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "So you drive into the car lift. Floor two. Floor three. Floor twenty. But the car park only has three floors. What do you do?",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong1",
+   "text": "Most drivers think: press every button! Make it stop!",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong2",
+   "text": "Bad idea. Every button means: faster. Up through the clouds. Past a jumbo jet. The passengers wave.",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong3",
+   "text": "Ding! Top floor: the Moon. Parking is free. But the walk home is a little long.",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 1.15
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Stay calm. Engine off. Handbrake on. Then honk, long and loud, down the shaft.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "Down at the bottom, the lift attendant wakes up. He fell asleep, with his elbow on the UP button.",
+   "gap": 0.5
+  },
+  {
+   "id": "right4",
+   "text": "Oops. Elbow off. The lift stops. And comes back down, very gently.",
+   "gap": 0.5
+  },
+  {
+   "id": "right5",
+   "text": "Ding. Floor three. The last free space.",
+   "gap": 0.4
+  },
+  {
+   "id": "right6",
+   "text": "Perfect parking. Behind you, the attendant yawns. And the next car goes up. And up.",
+   "gap": 0.6
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.3
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the car chase at the drive-in cinema drives right off the screen. Follow, so you don't miss it.",
+   "gap": 1.2
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "full",
+   "buzz",
+   0.06
+  ],
+  [
+   "hook2",
+   "lift",
+   "servo",
+   0.1
+  ],
+  [
+   "hook2",
+   "Floor",
+   "ding",
+   0.08,
+   0,
+   0
+  ],
+  [
+   "hook2",
+   "Floor",
+   "ding",
+   0.08,
+   0,
+   1
+  ],
+  [
+   "hook2",
+   "Floor",
+   "ding",
+   0.1,
+   0,
+   2
+  ],
+  [
+   "hook2",
+   "three",
+   "alarm",
+   0.06,
+   0,
+   1
+  ],
+  [
+   "wrong1",
+   "button",
+   "beep",
+   0.1
+  ],
+  [
+   "wrong2",
+   "faster",
+   "whoosh",
+   0.14
+  ],
+  [
+   "wrong2",
+   "clouds",
+   "whoosh",
+   0.1
+  ],
+  [
+   "wrong2",
+   "jumbo",
+   "jet",
+   0.12
+  ],
+  [
+   "wrong2",
+   "wave",
+   "chime",
+   0.08
+  ],
+  [
+   "wrong3",
+   "Ding",
+   "ding",
+   0.12
+  ],
+  [
+   "wrong3",
+   "Moon",
+   "boing",
+   0.08
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "clang",
+   0.06
+  ],
+  [
+   "right3",
+   "Down",
+   "snore",
+   0.1
+  ],
+  [
+   "right3",
+   "wakes",
+   "pop",
+   0.12
+  ],
+  [
+   "right4",
+   "Oops",
+   "boing",
+   0.12
+  ],
+  [
+   "right4",
+   "stops",
+   "thud",
+   0.14
+  ],
+  [
+   "right5",
+   "Ding",
+   "ding",
+   0.12
+  ],
+  [
+   "right6",
+   "yawns",
+   "snore",
+   0.08
+  ],
+  [
+   "right6",
+   "up",
+   "whoosh",
+   0.1,
+   0,
+   1
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ],
+  [
+   "right2",
+   "honk",
+   "honk",
+   0.12
+  ],
+  [
+   "right2",
+   "loud",
+   "honk",
+   0.1
+  ]
+ ],
+ "beds": [
+  [
+   "engine",
+   0.0,
+   3.0,
+   0.015
+  ]
+ ]
+}

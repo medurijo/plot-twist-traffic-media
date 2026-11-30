@@ -334,3 +334,14 @@ episodes – copy the structure of the closest one.
 - Scaling a whole vehicle group (ep85 sweeper SW.scale 1.3) breaks all hand-placed camera keys and catch points made for the unscaled size -> decide the size BEFORE placing cameras.
 - Brush spin angle must be a pure function of t (sum rate(t) over 0.04 s steps), never accumulated across frames (parallel render parts start mid-video).
 - Town street (ep85): cameras on the cross street at |x| < 10 or on the road axis; a camera at x = -15 sits inside a house row (grey frame).
+
+## 29. Lessons (Nov 30 run, ep86/ep87)
+- Fresh container again (detached HEAD) -> `git checkout -q main && git pull -q origin main` then setup.sh. Renders ~4-5 min per pair of parts (~30 min/episode), stills ~1-2 s.
+- Growing tower (ep86 car lift): 4 posts = unit cylinders scaled to the current top, ring beams + diagonals in one InstancedMesh with `count` = levels*4 (frustumCulled false), machine house rides on top = max(roof, platform + 8.5). The same LIFT group is moved to a far "Moon" set (x=6000, black BackSide dome, stars, earth with fog:false) and the platform rises out of the ground.
+- Cloud layer the camera flies through: ~34 sprites (fog:false), opacity faded by distance to the camera (cam(t).p) so nothing washes the frame white; a camera above the layer looking at the platform (LookPlat) shows the "burst through the clouds" best.
+- Two subjects moving fast together (lift + jet): put the camera relative to the platform (PlatW) and the jet relative to the platform too; keep HUD indicators away from where the gag passes (moved the floor counter to y=1700).
+- Character that must touch a prop (attendant's elbow on the UP button): set the pose once at init, read the joint's world position and move the prop under it – far easier than tuning the arm.
+- Drive-in film (ep87): 1024x512 canvas redrawn every frame as the screen texture (MeshBasic, toneMapped false): scrolling B&W street, 2D side/front cars, credits that scroll to a target line by a given word time, film grain. A 3D car "drives out of the screen" by starting behind the opaque screen plane (z<0); end the 2D version ~0.3 s before the 3D one crosses the plane (no duplicates) and aim the 2D car at the exact emergence point.
+- B&W film cars: makeCar in grey/black + tail/indicator materials greyed; transparent glass (opacity ~0.3-0.4, depthWrite false) to show heads; heads lean out of the window (x offset) when they need to be seen.
+- Credits/film close-ups: a 26 m screen needs the camera ~30 m away in 9:16 (fov 50) or the text is cut.
+- Night lot: hemi 0.55, moon disc + stars, a SpotLight from the screen (flicker), 4 lamp PointLights (decay 1), a small PointLight over the action when faces must read.

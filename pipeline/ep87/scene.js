@@ -226,8 +226,8 @@ const camKeys = [
   [tTonight - 0.3, Ac([0.8, 2.0, 25.6], [0.1, 1.2, 29.5], 38)],
   ...cut(tTonight - 0.2, Ac([1.2, 3.3, 37.5], [0, 7.8, 0], 46)),
   [tThen - 0.3, Ac([1.0, 3.1, 36.5], [0, 7.6, 0], 46)],
-  ...cut(tThen - 0.2, Ac([14, 2.6, 27], [0.5, 4.8, 3], 42)),
-  [tWhat - 0.3, Ac([13, 2.8, 26], [-0.5, 3.6, 4], 42)],
+  ...cut(tThen - 0.2, Ac([13, 4.6, 29], [0.5, 4.4, 3], 42)),
+  [tWhat - 0.3, Ac([12, 4.6, 28], [-0.5, 3.4, 4], 42)],
   ...cut(tWhat - 0.25, Ac([0.6, 3.0, 37], [0, 1.4, 11], 42)),
   // wrong
   [tGetOut - 0.3, Ac([0.6, 3.0, 37], [0, 1.4, 11], 42)],
@@ -331,10 +331,10 @@ function drawFilm(t, right) {
         if (Math.floor(t * 6) % 2) { c.fillStyle = 'rgba(255,255,255,0.9)'; c.beginPath(); c.arc(px - 10, 445 - 105, 12, 0, PI * 2); c.fill(); } }
       else {
         // getaway car turns towards the audience and grows
-        if (t < tOut + 0.1) { const u = clamp((t - tThen - 0.2) / (tOut - tThen - 0.1)); const s = lerp(0.6, 1.0, u) * (1 + 2.2 * u * u);
-          carFront(c, lerp(560, sx(GET_X), u), lerp(400, sy(-0.3), u), s * 0.8, '#262626', false); }
-        if (t < tPolice + 0.5) { const u = clamp((t - tOut) / (tPolice + 0.5 - tOut)); const s = lerp(0.55, 1.0, u) * (1 + 2.2 * u * u);
-          if (t > tOut - 0.3) carFront(c, lerp(470, sx(COP_X), u), lerp(398, sy(-0.3), u), s * 0.8, '#e6e6e6', true);
+        if (t < tOut - 0.33) { const u = clamp((t - tThen - 0.2) / (tOut - 0.33 - tThen - 0.2)); const s = lerp(0.6, 1.0, u) * (1 + 2.2 * u * u);
+          carFront(c, lerp(560, sx(GET_X), u), lerp(400, sy(3.1), u), s * 0.8, '#262626', false); }
+        if (t < tPolice - 0.18) { const u = clamp((t - tOut) / (tPolice - 0.18 - tOut)); const s = lerp(0.55, 1.0, u) * (1 + 2.2 * u * u);
+          if (t > tOut - 0.3) carFront(c, lerp(470, sx(COP_X), u), lerp(398, sy(3.1), u), s * 0.8, '#e6e6e6', true);
           else carSide(c, 300, 445, 1.7, '#e6e6e6', true, 'cop'); }
       }
     } else if (t < tCredW - 0.1) {

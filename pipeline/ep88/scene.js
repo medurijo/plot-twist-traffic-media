@@ -380,7 +380,7 @@ function update(t) {
   rbW.visible = !right; rbR.visible = right;
   showUpTo(right ? rbR : rbW, t);
   // ---- painter ----
-  painterUpdate(t, right, mp, hp);
+  painterUpdate(t, right, mp, right && t > 60.25 ? heroPose(60.25) : hp);
   // ---- flowers ----
   const flowersOn = !right && t > tFlowers - 0.2;
   POTS.forEach(p => { const t0 = tFlowers - 0.05 + p.i * 0.32, u = clamp((t - t0) / 0.6); p.g.visible = flowersOn && u > 0;

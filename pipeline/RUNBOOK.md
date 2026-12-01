@@ -345,3 +345,13 @@ episodes – copy the structure of the closest one.
 - B&W film cars: makeCar in grey/black + tail/indicator materials greyed; transparent glass (opacity ~0.3-0.4, depthWrite false) to show heads; heads lean out of the window (x offset) when they need to be seen.
 - Credits/film close-ups: a 26 m screen needs the camera ~30 m away in 9:16 (fov 50) or the text is cut.
 - Night lot: hemi 0.55, moon disc + stars, a SpotLight from the screen (flicker), 4 lamp PointLights (decay 1), a small PointLight over the action when faces must read.
+
+## 30. Lessons (Dec 1 run, ep88/ep89)
+- Fresh container had fahrschule missing but the repo present: `git pull` + setup.sh worked directly. Stills ~1-3 s, renders ~5 min per pair of parts.
+- Painted line that grows behind a vehicle (ep88): sample the nozzle pose every 1/30 s per branch (hook+wrong, hook+right) into one ribbon with per-vertex alpha (4-component vertex colours + alphaTest) for dashes/gaps; show it with setDrawRange up to the current time (rewind works for free). Paint "on the car" = a ribbon along the car's roof profile, revealed by the nozzle's car-local z.
+- A vertical nozzle arm on the car axis hides the car in every on-axis shot: shoot 3/4 from the side.
+- Followers: hero/machine as arc-length functions (monotone keys) on shared polylines; machine s = hero s delayed in time (wrong) or in distance (right).
+- Cable car (ep89): pivot group on the rope + swing group (rotation.x), car in gondola via GS.localToWorld; fly-out = ballistic from the gondola velocity (cartoon g = 30) blended to a landing point, then CatmullRom slide.
+- 9:16 frames are narrow: a shot of a whole jump/flight works best from behind the take-off, looking along the flight line.
+- DoubleSide banners read mirrored from behind: one-sided plane rotated to face the camera.
+

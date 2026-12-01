@@ -1,0 +1,9 @@
+LINES = ["He saved his parking spot with a chair.", "The neighbor moved the FUCKING chair.", "Moving his chair? That's theft.", "So he threw the car on the neighbor's lawn.", "And saved the spot with his couch.", "Then his fridge.", "Then his grandma.",
+ "A cop sprinted in and ticketed grandma.", "So he parked his whole FUCKING house there.", "The cop tried to tow it.", "The rope snapped.", "Next day, he came home.", "No FUCKING spot.", "So he moved the house back.", "And went to get a chair."]
+KEYS = [('saved0', 0, 'saved'), ('spot0', 0, 'spot'), ('chair0', 0, 'chair'), ('neighbor', 1, 'neighbor'), ('moved', 1, 'moved'), ('fucking1', 1, 'fucking'), ('chair1', 1, 'chair'), ('moving', 2, 'moving'), ('theft', 2, 'theft'),
+ ('threw', 3, 'threw'), ('car3', 3, 'car'), ('lawn', 3, 'lawn'), ('saved4', 4, 'saved'), ('couch', 4, 'couch'), ('fridge', 5, 'fridge'), ('grandma6', 6, 'grandma'),
+ ('cop7', 7, 'cop'), ('sprinted', 7, 'sprinted'), ('ticketed', 7, 'ticketed'), ('grandma7', 7, 'grandma'), ('parked', 8, 'parked'), ('fucking2', 8, 'fucking'), ('house8', 8, 'house'), ('there', 8, 'there'),
+ ('tried', 9, 'tried'), ('tow', 9, 'tow'), ('rope', 10, 'rope'), ('snapped', 10, 'snapped'), ('next', 11, 'next'), ('came', 11, 'came'), ('home', 11, 'home'), ('fucking3', 12, 'fucking'), ('spot12', 12, 'spot'),
+ ('moved13', 13, 'moved'), ('back', 13, 'back'), ('went', 14, 'went'), ('get', 14, 'get'), ('chair14', 14, 'chair')]
+CAPS = ['He saved his parking spot *with a chair.*', 'The neighbor moved the *F•CKING chair.*', 'Moving his chair? *That’s theft.*', 'So he threw the car *on the neighbor’s lawn.*', 'And saved the spot *with his couch.*', 'Then his *fridge.*', 'Then his *grandma.*',
+ 'A cop sprinted in and *ticketed grandma.*', 'So he parked his whole *F•CKING house there.*', 'The cop tried *to tow it.*', 'The rope *snapped.*', 'Next day, *he came home.*', 'No *F•CKING spot.*', 'So he moved *the house back.*', 'And went to *get a chair.*']

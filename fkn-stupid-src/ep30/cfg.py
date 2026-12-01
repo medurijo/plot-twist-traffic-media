@@ -1,0 +1,9 @@
+LINES = ["One patch of ice on his sidewalk.", "He slipped. One FUCKING time.", "So he salted it.", "With a little more salt.", "The neighbor slipped on the salt.", "So he melted it all, with a FUCKING flamethrower.", "Now the whole sidewalk was a puddle.",
+ "A cop came sprinting to complain.", "Then the sun went down.", "And everything froze.", "One giant FUCKING ice rink.", "So he put on skates.", "And played curling. With the cop.", "By morning, it all melted.", "Except one FUCKING patch."]
+KEYS = [('ice0', 0, 'ice'), ('sidewalk0', 0, 'sidewalk'), ('slipped', 1, 'slipped'), ('fucking1', 1, 'fucking'), ('time', 1, 'time'), ('salted', 2, 'salted'), ('little', 3, 'little'), ('salt3', 3, 'salt'),
+ ('neighbor', 4, 'neighbor'), ('slipped4', 4, 'slipped'), ('salt4', 4, 'salt'), ('melted', 5, 'melted'), ('fucking2', 5, 'fucking'), ('flame', 5, 'flamethrower'), ('whole', 6, 'whole'), ('puddle', 6, 'puddle'),
+ ('cop7', 7, 'cop'), ('sprinting', 7, 'sprinting'), ('complain', 7, 'complain'), ('sun', 8, 'sun'), ('down', 8, 'down'), ('everything', 9, 'everything'), ('froze', 9, 'froze'),
+ ('giant', 10, 'giant'), ('fucking3', 10, 'fucking'), ('rink', 10, 'rink'), ('skates', 11, 'skates'), ('played', 12, 'played'), ('curling', 12, 'curling'), ('cop12', 12, 'cop'),
+ ('morning', 13, 'morning'), ('melted13', 13, 'melted'), ('except', 14, 'except'), ('fucking4', 14, 'fucking'), ('patch', 14, 'patch')]
+CAPS = ['One patch of ice *on his sidewalk.*', 'He slipped. One *F•CKING time.*', 'So he *salted it.*', 'With a little *more salt.*', 'The neighbor *slipped on the salt.*', 'So he melted it all, with a *F•CKING flamethrower.*', 'Now the whole sidewalk *was a puddle.*',
+ 'A cop came sprinting *to complain.*', 'Then the sun *went down.*', 'And everything *froze.*', 'One giant *F•CKING ice rink.*', 'So he put on *skates.*', 'And played curling. *With the cop.*', 'By morning, *it all melted.*', 'Except one *F•CKING patch.*']

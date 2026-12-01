@@ -1,0 +1,48 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 84,
+  "next": ["THE BOUNCY CASTLE LORRY", "INFLATES AT THE LIGHTS"],
+  "gfx": true,
+  "gfxopt": {"sunDir": [-90, 45, 60], "sunCol": "#ffc890", "hemi": 1.15, "vignette": 0.15, "contrast": 1.06}
+ },
+ "segments": [
+  {"id": "hook1", "text": "Ski holiday. The road up the mountain is closed. So you take the cable car for cars.", "gap": 0.35},
+  {"id": "hook2", "text": "Halfway over the valley: power cut. Your car is hanging a hundred metres up. And the gondola starts to swing. What do you do?", "gap": 0.9},
+  {"id": "wrong1", "text": "Most drivers think: I'll drive it up myself! Full throttle!", "gap": 0.4},
+  {"id": "wrong2", "text": "Bad idea. Now the gondola really swings. Forwards. Backwards. Higher and higher. Until the door flies open.", "gap": 0.4},
+  {"id": "wrong3", "text": "Out you go, and slide down the mountain like a sledge. Over the ski jump. And splash! Into the hotel hot tub.", "gap": 0.9},
+  {"id": "wrong4", "text": "Exam failed.", "gap": 1.15},
+  {"id": "right1", "text": "Here's how you do it properly.", "gap": 0.3},
+  {"id": "right2", "text": "Stay calm. Engine off. Handbrake on. No rocking.", "gap": 0.5},
+  {"id": "right3", "text": "Then open the boot, and get out your jump leads.", "gap": 0.5},
+  {"id": "right4", "text": "One end on your battery. The other on the cable car.", "gap": 0.5},
+  {"id": "right5", "text": "Bzzzt! The cable car wakes up. And all the lights in the valley come back on.", "gap": 0.5},
+  {"id": "right6", "text": "At the top, the whole ski resort cheers. And your car gets a bobble hat.", "gap": 0.6},
+  {"id": "right7", "text": "Exam passed.", "gap": 1.3},
+  {"id": "outro", "text": "Next exam question: the bouncy castle on the lorry next to you inflates, right at the traffic light. Follow, so you don't miss it.", "gap": 1.2}
+ ],
+ "cues": [
+  ["hook2", "power", "buzz", 0.16],
+  ["hook2", "swing", "squeak", 0.12],
+  ["wrong1", "throttle", "rev", 0.22],
+  ["wrong2", "Forwards", "squeak", 0.12],
+  ["wrong2", "Backwards", "squeak", 0.12],
+  ["wrong2", "door", "clang", 0.16],
+  ["wrong3", "Out", "whoosh", 0.14],
+  ["wrong3", "sledge", "whoosh", 0.1],
+  ["wrong3", "jump", "boing", 0.12],
+  ["wrong3", "splash", "splash", 0.2],
+  ["right2", "Handbrake", "clack", 0.1],
+  ["right3", "boot", "clack", 0.1],
+  ["right4", "battery", "clack", 0.1],
+  ["right4", "cable", "clack", 0.1],
+  ["right5", "Bzzzt", "static", 0.16],
+  ["right5", "wakes", "servo", 0.1],
+  ["right5", "lights", "chime", 0.1],
+  ["right6", "cheers", "crowd", 0.14],
+  ["right6", "bobble", "pop", 0.14],
+  ["right7", "Exam", "fanfare", 0.15]
+ ],
+ "beds": [["wind", 0.0, 6.0, 0.02]]
+}

@@ -1,0 +1,51 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 85,
+  "next": ["THE HOTEL'S REVOLVING DOOR", "WON'T STOP SPINNING"],
+  "gfx": true,
+  "gfxopt": {"sunDir": [80, 70, 90], "sunCol": "#ffe2b8", "hemi": 0.85, "vignette": 0.16, "contrast": 1.08},
+  "concert": ["right3", "Party", "right7"]
+ },
+ "segments": [
+  {"id": "hook1", "text": "Red light. Next to you stops a lorry from the party shop.", "gap": 0.35},
+  {"id": "hook2", "text": "Then the blower switches on. The bouncy castle inflates. Bigger. And bigger. And now it's pushing on your car. What do you do?", "gap": 0.9},
+  {"id": "wrong1", "text": "Most drivers think: get out before it gets any bigger! Full throttle!", "gap": 0.4},
+  {"id": "wrong2", "text": "Bad idea. The castle grows faster than you drive. Boing! Back you go. Boing! And again. Like a pinball.", "gap": 0.4},
+  {"id": "wrong3", "text": "Until it's simply too big. Pop! It bursts, right on top of you. Now your car is wrapped up like a present. With a bow, and a tag: for Max, age six.", "gap": 0.9},
+  {"id": "wrong4", "text": "Exam failed.", "gap": 1.15},
+  {"id": "right1", "text": "Here's how you do it properly.", "gap": 0.3},
+  {"id": "right2", "text": "Stay calm. Handbrake on. Hazard lights on.", "gap": 0.5},
+  {"id": "right3", "text": "Then windows down, and turn up the radio. Party music!", "gap": 0.5},
+  {"id": "right4", "text": "The bouncy castle starts to dance. And with every bounce, a little air comes out.", "gap": 0.5},
+  {"id": "right5", "text": "Boing. Pfff. Boing. Pfff. Until it fits on the lorry again.", "gap": 0.5},
+  {"id": "right6", "text": "Green light. The castle winks at you. And a heart balloon floats down onto your mirror.", "gap": 0.6},
+  {"id": "right7", "text": "Exam passed.", "gap": 1.3},
+  {"id": "outro", "text": "Next exam question: the hotel's revolving door is big enough for cars. And it won't stop spinning. Follow, so you don't miss it.", "gap": 1.2}
+ ],
+ "cues": [
+  ["hook2", "blower", "servo", 0.14],
+  ["hook2", "inflates", "burner", 0.1],
+  ["hook2", "Bigger", "squeak", 0.1],
+  ["hook2", "bigger", "squeak", 0.1, 0, 1],
+  ["hook2", "pushing", "squeak", 0.12],
+  ["wrong1", "throttle", "rev", 0.22],
+  ["wrong2", "Boing", "boing", 0.2],
+  ["wrong2", "Boing", "boing", 0.2, 0, 1],
+  ["wrong3", "Pop", "boom", 0.22],
+  ["wrong3", "wrapped", "whoosh", 0.12],
+  ["wrong3", "bow", "pop", 0.14],
+  ["wrong3", "tag", "ding", 0.12],
+  ["right2", "Handbrake", "clack", 0.1],
+  ["right2", "Hazard", "blinkfx", 0.1],
+  ["right3", "radio", "clack", 0.1],
+  ["right5", "Boing", "boing", 0.16],
+  ["right5", "Pfff", "hiss", 0.12],
+  ["right5", "Boing", "boing", 0.16, 0, 1],
+  ["right5", "Pfff", "hiss", 0.12, 0, 1],
+  ["right6", "winks", "plink", 0.14],
+  ["right6", "heart", "chime", 0.12],
+  ["right7", "Exam", "fanfare", 0.15]
+ ],
+ "beds": [["engine", 0.0, 4.0, 0.03]]
+}

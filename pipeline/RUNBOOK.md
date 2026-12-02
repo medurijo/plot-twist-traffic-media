@@ -365,3 +365,4 @@ episodes – copy the structure of the closest one.
 - An opaque drum roof kills every top-down shot – use a ring roof + glass. A facade above the drum blocks the back half from above: put the facade BEHIND the drum (pavilion in front of the building).
 - Co-rotating cameras outside a rotating drum pass through the building; a car-following top camera (fixed world offset straight above, inside the drum radius) works.
 
+- Re-rendering one part after a fix: take the part name AND its range from done.txt (`grep 'epNN p05' done.txt`) – a guessed index overwrote the wrong part once. A camera inside a building that looks at something outside sees the wall: check that the line of sight passes through an opening for the whole shot.

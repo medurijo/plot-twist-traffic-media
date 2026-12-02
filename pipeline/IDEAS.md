@@ -244,3 +244,15 @@ Q84 car cable car (CAR-BAHN) stuck mid-air at dusk (road closed, power cut, gond
 (Order note: Nov-27 item 6 "container crane stacks your car" skipped for now – too close to Q73 crane hook; took Nov-30 item 1 cable car instead.)
 Remaining order: Nov-30 list 3 bouncy castle lorry (announced), 2 hotel revolving door, 4 wind-turbine blade transporter on the roundabout, 5 conveyor-belt lane, 6 dishwasher car wash; container crane (Nov-27 item 6) later if needed.
 
+Done (Dec 2 run, posting Dec 3): Q85 the bouncy castle on the party-hire lorry next to you inflates at the red light (castle has a face, squashes your car) – get out before it gets bigger, full throttle -> it grows faster than you drive: a turret balloons into your lane, boing, back you go, boing, again, like a pinball -> simply too big: POP, it bursts on top of you -> your car is gift-wrapped like a present, bow + tag FOR MAX, AGE 6 / stay calm, handbrake, hazards -> windows down, radio up: party music -> the castle dances, every bounce lets a little air out (boing, pfff, boing, pfff) until it fits on the lorry -> green light, it winks, a heart balloon floats onto your mirror (ep90);
+Q86 grand hotel with a revolving door big enough for cars, it starts to turn faster and faster and won't stop – full throttle, just drive out -> now you push the door yourself: hamster wheel, round and round -> whoosh, flung across the lobby onto the reception desk: ding, checked in, two weeks, all inclusive (cocktail on the roof) / engine off, let the door do the work (it slows down) -> just like a roundabout: wait for your exit -> indicate, here comes the lobby, engine on, out -> perfect timing, the doorman bows and rolls out the red carpet -> towel swan on the roof, chocolate on the bonnet (ep91). Q86 announces next: an 80-metre wind turbine blade gets stuck on the roundabout (Nov-30 item 4).
+Remaining order: Nov-30 list 4 wind-turbine blade on the roundabout (announced), 5 conveyor-belt lane, 6 dishwasher car wash; container crane (Nov-27 item 6) later if needed; then the Dec-2 list below.
+
+## New list (Dec 2): more TANGIBLE vehicles/structures doing something TO you / carrying YOU (append after the Nov-30 list; never two of the same category in a row)
+1. Tunnel – a giant tunnel-boring machine comes the other way
+2. Roadworks – a steamroller flattens the road right behind you, getting closer
+3. Airport – the passenger jet bridge docks onto your car instead of the plane
+4. Supermarket – the travelator to the roof car park takes your car (and won't stop)
+5. Mountain pass – the snow plough throws a wall of snow over you
+6. Harbour – a cruise ship's gangway lands on your roof
+

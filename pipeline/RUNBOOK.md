@@ -355,3 +355,13 @@ episodes – copy the structure of the closest one.
 - 9:16 frames are narrow: a shot of a whole jump/flight works best from behind the take-off, looking along the flight line.
 - DoubleSide banners read mirrored from behind: one-sided plane rotated to face the camera.
 
+## 31. Lessons (Dec 2 run, ep90/ep91)
+- Fresh container: repo present but detached HEAD and no fahrschule -> `git checkout -q main && git pull -q` then setup.sh. Stills ~1-3 s, renders ~5 min per pair of parts.
+- Near-side traffic-light poles land in front of every front-facing camera (ep85 too): use a far-side mast-arm signal (ep90 `makeTL`: pole on the far corner, arm over the lanes, big lamps + halo) – visible from behind, out of the front shots.
+- Inflatable squashing the car (ep90): clamp the castle's x-scale so its edge stays at the car side (+ tiny overlap, push the car 0.3 m, roll); in the "free" branch keep the natural scale and move the centre so it grows away from the car. Face = canvas texture on an extruded gable with planar UVs; swap textures for strain / happy / wink.
+- Gift wrap over a car: sphere with vertex power 0.62 (superellipsoid) covers the corners; ribbons = tubes along the same superellipse; bow = two squashed tori + knot; tag = plane with lookAt(camera).
+- Dance on the concert beat: beat = (t - (WT(seg,'Party') - 0.05)) / (60/118); squash/stretch + hop + sway, shrink with mono keys on the spoken "Boing / Pfff".
+- Revolving door (ep91): door angle = precomputed integral table of a speed profile per branch (hook / wrong / right), each branch scaled so the car is exactly at the exit angle on the word it leaves (pure function of t, render parts stay consistent). Car in the quadrant: pos (RC sin a, RC cos a), heading a - PI/2.
+- An opaque drum roof kills every top-down shot – use a ring roof + glass. A facade above the drum blocks the back half from above: put the facade BEHIND the drum (pavilion in front of the building).
+- Co-rotating cameras outside a rotating drum pass through the building; a car-following top camera (fixed world offset straight above, inside the drum radius) works.
+

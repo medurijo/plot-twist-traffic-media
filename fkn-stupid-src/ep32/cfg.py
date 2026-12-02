@@ -1,0 +1,8 @@
+LINES = ["One bulb on his Christmas lights was out.", "One. FUCKING. Bulb!", "He swapped it. The whole string died.", "So he bought more lights.", "He wrapped the house.", "The tree.", "The neighbor.",
+ "A cop sprinted in to complain.", "So he wrapped the FUCKING cop too!", "Then he plugged it all in.", "So bright, a plane landed on his roof.", "The fuse blew.", "The whole FUCKING town went dark!", "Next year, he went simple.", "One little string of lights."]
+KEYS = [('bulb0', 0, 'bulb'), ('out0', 0, 'out'), ('fucking1', 1, 'fucking'), ('bulb1', 1, 'bulb'), ('swapped', 2, 'swapped'), ('string2', 2, 'string'), ('died', 2, 'died'), ('bought', 3, 'bought'), ('lights3', 3, 'lights'),
+ ('house', 4, 'house'), ('tree', 5, 'tree'), ('neighbor', 6, 'neighbor'), ('sprinted', 7, 'sprinted'), ('complain', 7, 'complain'), ('wrapped8', 8, 'wrapped'), ('fucking2', 8, 'fucking'), ('cop8', 8, 'cop'),
+ ('plugged', 9, 'plugged'), ('in9', 9, 'in'), ('bright', 10, 'bright'), ('plane', 10, 'plane'), ('landed', 10, 'landed'), ('roof', 10, 'roof'), ('fuse', 11, 'fuse'), ('blew', 11, 'blew'),
+ ('fucking3', 12, 'fucking'), ('town', 12, 'town'), ('dark', 12, 'dark'), ('next', 13, 'next'), ('simple', 13, 'simple'), ('little', 14, 'little'), ('lights14', 14, 'lights')]
+CAPS = ['One bulb on his Christmas lights *was out.*', 'One. *F•CKING. Bulb!*', 'He swapped it. *The whole string died.*', 'So he bought *more lights.*', 'He wrapped *the house.*', 'The *tree.*', 'The *neighbor.*',
+ 'A cop sprinted in *to complain.*', 'So he wrapped the *F•CKING cop too!*', 'Then he plugged *it all in.*', 'So bright, a plane *landed on his roof.*', 'The fuse *blew.*', 'The whole *F•CKING town went dark!*', 'Next year, *he went simple.*', 'One little *string of lights.*']

@@ -1,0 +1,46 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 88,
+  "next": ["THE CAR WASH IS", "A GIANT DISHWASHER"],
+  "gfx": true,
+  "gfxopt": {"sunDir": [80, 75, 60], "sunCol": "#ffdcaa", "hemi": 0.95, "vignette": 0.16, "contrast": 1.08}
+ },
+ "segments": [
+  {"id": "hook1", "text": "Traffic jam on the motorway. Nothing has moved for an hour.", "gap": 0.35},
+  {"id": "hook2", "text": "Except the hard shoulder. It's moving. It's a giant conveyor belt. And it's going fast. What do you do?", "gap": 0.9},
+  {"id": "wrong1", "text": "Most drivers think: a free fast lane! Hop on!", "gap": 0.4},
+  {"id": "wrong2", "text": "Bad idea. It gets faster. And faster. Past the jam, past every exit, and through a big rubber curtain.", "gap": 0.4},
+  {"id": "wrong3", "text": "Straight onto a giant supermarket checkout. Between a banana and a carton of milk. Beep! Your car costs nine ninety-nine. Would you like a bag?", "gap": 0.9},
+  {"id": "wrong4", "text": "Exam failed.", "gap": 1.15},
+  {"id": "right1", "text": "Here's how you do it properly.", "gap": 0.3},
+  {"id": "right2", "text": "Stay in your lane. Hazard lights on, so the drivers behind you know there's a jam.", "gap": 0.5},
+  {"id": "right3", "text": "Then open the window, and put your warning triangle on the belt.", "gap": 0.5},
+  {"id": "right4", "text": "To a conveyor belt, that's the divider bar. Next customer, please! Click. The belt stops.", "gap": 0.5},
+  {"id": "right5", "text": "Now it's just a normal lane. The jam spreads out, and starts to move.", "gap": 0.5},
+  {"id": "right6", "text": "And the belt rolls back one last time, with a thank you: a giant banana, for your roof.", "gap": 0.6},
+  {"id": "right7", "text": "Exam passed.", "gap": 1.3},
+  {"id": "outro", "text": "Next exam question: the car wash is a giant dishwasher. Follow, so you don't miss it.", "gap": 1.2}
+ ],
+ "cues": [
+  ["hook2", "moving", "servo", 0.1],
+  ["hook2", "fast", "whoosh", 0.14],
+  ["wrong1", "Hop", "boing", 0.14],
+  ["wrong2", "Faster", "whoosh", 0.14],
+  ["wrong2", "exit", "whoosh", 0.14],
+  ["wrong2", "curtain", "swipe", 0.16],
+  ["wrong3", "checkout", "thud", 0.14],
+  ["wrong3", "Beep", "beep", 0.2],
+  ["wrong3", "bag", "pop", 0.12],
+  ["right2", "Hazard", "blinkfx", 0.08],
+  ["right3", "triangle", "pop", 0.1],
+  ["right4", "Next", "ding", 0.12],
+  ["right4", "Click", "clack", 0.2],
+  ["right4", "stops", "thud", 0.12],
+  ["right5", "move", "rev", 0.08],
+  ["right6", "banana", "whoosh", 0.1],
+  ["right6", "roof", "pop", 0.14],
+  ["right7", "Exam", "fanfare", 0.15]
+ ],
+ "beds": [["engine", 0.0, 2.0, 0.01]]
+}

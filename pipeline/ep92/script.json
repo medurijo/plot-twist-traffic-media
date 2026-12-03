@@ -1,0 +1,45 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 87,
+  "next": ["THE MOTORWAY HARD SHOULDER", "IS A CONVEYOR BELT"],
+  "gfx": true,
+  "gfxopt": {"sunDir": [-70, 80, 70], "sunCol": "#ffdcaa", "hemi": 0.95, "vignette": 0.16, "contrast": 1.08}
+ },
+ "segments": [
+  {"id": "hook1", "text": "Sunday morning. A sleepy little village roundabout.", "gap": 0.35},
+  {"id": "hook2", "text": "Then something comes round the corner. A wind turbine blade. Eighty metres long. And it gets stuck, right in front of you. What do you do?", "gap": 0.9},
+  {"id": "wrong1", "text": "Most drivers think: squeeze underneath, quick! Full throttle!", "gap": 0.4},
+  {"id": "wrong2", "text": "Bad idea. The lorry moves at the same time. The blade swings round like a giant clock hand. And scoops you up.", "gap": 0.4},
+  {"id": "wrong3", "text": "Then a gust of wind. The blade takes off like a wing, and flies to the wind farm. Click. Bolted on. Now your car makes electricity. Round and round and round.", "gap": 0.9},
+  {"id": "wrong4", "text": "Exam failed.", "gap": 1.15},
+  {"id": "right1", "text": "Here's how you do it properly.", "gap": 0.3},
+  {"id": "right2", "text": "Stay calm. Stop at the line. Hazard lights on.", "gap": 0.5},
+  {"id": "right3", "text": "Then wave at the driver, and point up.", "gap": 0.5},
+  {"id": "right4", "text": "He gets it. The blade lifts. Up, and up, and up. Straight into the sky.", "gap": 0.5},
+  {"id": "right5", "text": "Now it's just a giant pencil. The lorry turns round easily, and you drive through.", "gap": 0.5},
+  {"id": "right6", "text": "And the driver says thank you, with a present: a tiny wind turbine, for your roof.", "gap": 0.6},
+  {"id": "right7", "text": "Exam passed.", "gap": 1.3},
+  {"id": "outro", "text": "Next exam question: the hard shoulder on the motorway is a giant conveyor belt. Follow, so you don't miss it.", "gap": 1.2}
+ ],
+ "cues": [
+  ["hook2", "corner", "servo", 0.1],
+  ["hook2", "stuck", "thud", 0.16],
+  ["wrong1", "throttle", "rev", 0.22],
+  ["wrong2", "swings", "whoosh", 0.16],
+  ["wrong2", "scoops", "boing", 0.14],
+  ["wrong3", "gust", "whoosh", 0.18],
+  ["wrong3", "wing", "whoosh", 0.12],
+  ["wrong3", "Click", "clack", 0.2],
+  ["wrong3", "electricity", "ding", 0.1],
+  ["right2", "Hazard", "blinkfx", 0.08],
+  ["right3", "point", "pop", 0.1],
+  ["right4", "lifts", "servo", 0.12],
+  ["right4", "sky", "chime", 0.08],
+  ["right5", "through", "rev", 0.1],
+  ["right6", "present", "whoosh", 0.1],
+  ["right6", "roof", "pop", 0.14],
+  ["right7", "Exam", "fanfare", 0.15]
+ ],
+ "beds": [["engine", 0.0, 2.0, 0.01]]
+}

@@ -366,3 +366,12 @@ episodes – copy the structure of the closest one.
 - Co-rotating cameras outside a rotating drum pass through the building; a car-following top camera (fixed world offset straight above, inside the drum radius) works.
 
 - Re-rendering one part after a fix: take the part name AND its range from done.txt (`grep 'epNN p05' done.txt`) – a guessed index overwrote the wrong part once. A camera inside a building that looks at something outside sees the wall: check that the line of sight passes through an opening for the whole shot.
+
+## 32. Lessons (Dec 3 run, ep92/ep93)
+- Fresh container: fahrschule missing, repo on a detached HEAD -> `git fetch -q && git checkout -q main && git pull -q origin main` then setup.sh.
+- Long vehicle on a small roundabout (ep92): a real tractrix trailer barely swings on a 10 m ring. Fake a rear-steered module: lifter heading = trailer heading + keyed extra yaw `ex(t)`, axle = kingpin + LW*(sin hl, cos hl); solve ex so the blade line passes a chosen point (just in front of the hero) at the stop. Print key positions with console.warn (render.py shows them) instead of guessing.
+- Object handed between frames (blade: lifter -> flight -> rotor slot): one pose function returning {p, q}; flight = cubic Bezier for p + slerp for q; rotor slot = makeBasis(X, Y=face normal, Z=radial). Things riding on it (car) = pose * fixed local offset.
+- 9:16 vs. a 100 m rotor: the whole rotor at 150 m distance makes a car invisible -> car-following camera for the line, then the wide shot with a HUD ring around the car.
+- Conveyor belt (ep93): belt position = integral of a speed profile per branch (precomputed table, pure function of t); texture offset.y = pos / tile; riders z = z0 - (B(t) - B(t0)). Far "teleport" set at x=6000 with its own background/fog switched when the hero is there.
+- Cameras in a jam: every camera within ~8 m of the hero along the lane ends up inside the car in front/behind -> go above roof height (y >= 3.2) or over the belt.
+- Sprites can't be oriented as speed lines (they always face the camera) -> thin MeshBasic boxes along z.

@@ -375,3 +375,12 @@ episodes – copy the structure of the closest one.
 - Conveyor belt (ep93): belt position = integral of a speed profile per branch (precomputed table, pure function of t); texture offset.y = pos / tile; riders z = z0 - (B(t) - B(t0)). Far "teleport" set at x=6000 with its own background/fog switched when the hero is there.
 - Cameras in a jam: every camera within ~8 m of the hero along the lane ends up inside the car in front/behind -> go above roof height (y >= 3.2) or over the belt.
 - Sprites can't be oriented as speed lines (they always face the camera) -> thin MeshBasic boxes along z.
+
+## 33. Lessons (Dec 4 run, ep94/ep95)
+- Compute the camera AFTER placing the hero (HP) in update(): with `cam(t)` first, single stills used the stale HP (0,0,0) and the follow camera ended up inside the set.
+- Giant appliance as a building (ep94 dishwasher): walls as slabs with a material array (inner face = tub steel), door = pivot group at the bottom edge (rotation.x 0 closed -> PI/2 lying flat = ramp; inner face becomes the top), rack = group that slides +z onto the open door. A fascia board + rubber strip curtain inside the opening hides the interior until the reveal.
+- Dirt overlay: clone body/roof geometry with box-projected UVs, transparent mud texture (alpha blotches, no streaks - streaks read as wood grain), fade opacity to "clean".
+- Shrunk car (scale 0.3) only reads as tiny when giant props (spoons/forks) are in the same frame - wide-ish telephoto, not a close-up.
+- Round bore tunnel (ep95): mountain Shape with an absarc notch, lining = open CylinderGeometry with thetaStart/Length rotated X (theta -> (sin, -cos)), BackSide. A wall hole = cylinder patch with a transparent hole texture. Things on a rotating cutter head that must stay upright (hatch, driver) belong to the non-rotating parent.
+- Car stuck on a rotating disc: hero matrix = HEAD.matrixWorld * basis(x, z, -y) offset, decomposed each frame.
+- Renders ~5 min per pair of parts (~35 min/episode); stills ~1-4 s. Don't chain `cp` into /tmp with && before a commit (a failed cp silently skipped the runbook append).

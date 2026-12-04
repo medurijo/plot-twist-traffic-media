@@ -1,0 +1,12 @@
+LINES = ["On December first, he opened door number one of his advent calendar.", "One tiny chocolate.", "So he opened door two.", "Then all twenty-four FUCKING doors!", "Twenty-three days to go. Nothing left to open.",
+ "So he opened the neighbor's front door.", "No chocolate. Just the neighbor. In a towel.", "Next door: a cop, eating a donut.", "Close enough.", "The cop chased him at FUCKING light speed!",
+ "So he hid behind every door on the street.", "Every door. Every screaming neighbor.", "The last door was his own.", "Inside: the cop. Eating his advent calendar.", "The whole FUCKING calendar!", "So he bought a new one. And swore he'd only open one door."]
+KEYS = [('opened0', 0, 'opened'), ('one0', 0, 'one'), ('calendar0', 0, 'calendar'), ('tiny', 1, 'tiny'), ('choc1', 1, 'chocolate'), ('opened2', 2, 'opened'), ('two', 2, 'two'), ('all3', 3, 'all'), ('fucking1', 3, 'fucking'), ('doors3', 3, 'doors'),
+ ('days4', 4, 'days'), ('nothing', 4, 'nothing'), ('open4', 4, 'open'), ('opened5', 5, 'opened'), ('door5', 5, 'door'), ('choc6', 6, 'chocolate'), ('neighbor6', 6, 'neighbor'), ('towel', 6, 'towel'),
+ ('next7', 7, 'next'), ('cop7', 7, 'cop'), ('donut', 7, 'donut'), ('close', 8, 'close'), ('enough', 8, 'enough'), ('chased', 9, 'chased'), ('fucking2', 9, 'fucking'), ('light', 9, 'light'), ('speed', 9, 'speed'),
+ ('hid', 10, 'hid'), ('street', 10, 'street'), ('every11', 11, 'every'), ('every11b', 11, 'every', 2), ('screaming', 11, 'screaming'), ('last', 12, 'last'), ('own', 12, 'own'),
+ ('inside', 13, 'inside'), ('cop13', 13, 'cop'), ('eating13', 13, 'eating'), ('calendar13', 13, 'calendar'), ('whole', 14, 'whole'), ('fucking3', 14, 'fucking'), ('calendar14', 14, 'calendar'),
+ ('bought', 15, 'bought'), ('new15', 15, 'new'), ('swore', 15, 'swore'), ('only', 15, 'only'), ('one15', 15, 'one', 2), ('door15', 15, 'door')]
+CAPS = ['On December 1st he opened *door number one*', '*One tiny chocolate.*', 'So he opened *door two.*', 'Then all *24 F•CKING doors!*', '23 days to go. *Nothing left to open.*',
+ 'So he opened *the neighbor’s front door.*', 'No chocolate. Just the neighbor. *In a towel.*', 'Next door: *a cop, eating a donut.*', '*Close enough.*', 'The cop chased him at *F•CKING light speed!*',
+ 'So he hid behind *every door on the street.*', 'Every door. *Every screaming neighbor.*', 'The last door *was his own.*', 'Inside: the cop. *Eating his advent calendar.*', 'The whole *F•CKING calendar!*', 'So he bought a new one. *And swore he’d only open one.*']

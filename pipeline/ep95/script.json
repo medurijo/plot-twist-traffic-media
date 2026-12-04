@@ -1,0 +1,47 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 90,
+  "next": ["A STEAMROLLER IS RIGHT", "BEHIND YOU"],
+  "gfx": true,
+  "gfxopt": {"sunDir": [-60, 85, 70], "sunCol": "#ffdcaa", "hemi": 0.95, "vignette": 0.16, "contrast": 1.08}
+ },
+ "segments": [
+  {"id": "hook1", "text": "A long mountain tunnel. You're the only car. Nice and quiet.", "gap": 0.35},
+  {"id": "hook2", "text": "Then the lights flicker. The ground shakes. And the end of the tunnel starts to spin. It's a tunnel-boring machine. Coming the other way. What do you do?", "gap": 0.9},
+  {"id": "wrong1", "text": "Most drivers think: reverse! Full speed!", "gap": 0.4},
+  {"id": "wrong2", "text": "Bad idea. It thinks it's a race. Out of the tunnel, over the bridge. And it catches you. Now you're stuck on the front, spinning round and round.", "gap": 0.4},
+  {"id": "wrong3", "text": "It digs straight through the next mountain. Three weeks later, it comes out the other side. In Italy. Ciao!", "gap": 0.9},
+  {"id": "wrong4", "text": "Exam failed.", "gap": 1.15},
+  {"id": "right1", "text": "Here's how you do it properly.", "gap": 0.3},
+  {"id": "right2", "text": "Stop. Hazard lights on. And flash your headlights, so the driver sees you.", "gap": 0.5},
+  {"id": "right3", "text": "The cutter stops. A little hatch opens. The driver is lost. His map is upside down.", "gap": 0.5},
+  {"id": "right4", "text": "So you hold up your sat nav. In two hundred metres, turn left.", "gap": 0.5},
+  {"id": "right5", "text": "Thank you! The machine turns left, and digs a brand-new tunnel.", "gap": 0.5},
+  {"id": "right6", "text": "A shortcut! Now your way home is ten minutes shorter.", "gap": 0.6},
+  {"id": "right7", "text": "Exam passed.", "gap": 1.3},
+  {"id": "outro", "text": "Next exam question: a steamroller is right behind you. Follow, so you don't miss it.", "gap": 1.2}
+ ],
+ "cues": [
+  ["hook2", "flicker", "static", 0.08],
+  ["hook2", "shakes", "boom", 0.12],
+  ["hook2", "spin", "servo", 0.12],
+  ["wrong1", "reverse", "rev", 0.14],
+  ["wrong2", "race", "whoosh", 0.12],
+  ["wrong2", "catches", "clang", 0.12],
+  ["wrong2", "spinning", "whoosh", 0.12],
+  ["wrong3", "digs", "boom", 0.1],
+  ["wrong3", "Italy", "boom", 0.12],
+  ["wrong3", "Ciao", "chime", 0.12],
+  ["right2", "Hazard", "blinkfx", 0.08],
+  ["right2", "flash", "blinkfx", 0.08],
+  ["right3", "stops", "thud", 0.12],
+  ["right3", "hatch", "squeak", 0.12],
+  ["right4", "sat", "beep", 0.14],
+  ["right5", "turns", "servo", 0.1],
+  ["right5", "digs", "boom", 0.08],
+  ["right6", "shortcut", "ding", 0.14],
+  ["right7", "Exam", "fanfare", 0.15]
+ ],
+ "beds": [["engine", 0.0, 3.0, 0.01], ["lava", 6.0, 13.0, 0.05]]
+}

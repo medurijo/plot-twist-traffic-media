@@ -1,7 +1,7 @@
 // ---------- timeline (word-exact from ElevenLabs transcript, ep4 take1) ----------
-const TIM = window.TIM || { L: [0.1, 2.955, 6.465, 10.9, 13.47, 15.905, 20.72, 23.395, 26.68, 31.48, 34.005, 37.425, 41.62], end: 44.275 };
+const TIM = window.TIM || { L: [0.08, 2.72, 4.8, 8.4, 10.08, 11.52, 15.16, 17.36, 19.2, 22.16, 23.48, 25.6, 28.12], end: 29.76 };
 const NOFF = .15; const P = TIM.L.map(x => x + NOFF); const NEND = TIM.end + NOFF; const TAIL = 1.2; const T_END = NEND + TAIL;
-const WD = {doormat: 0.525, welcome: 1.75, neighbor1: 3.76, walked: 4.41, in1: 5.485, cop2: 7.27, then2b: 7.845, fucking1: 8.74, mailman: 9.695, whole3: 11.795, street3: 12.31, house4: 13.895, full: 14.835, flipped5: 16.665, mat5: 17.695, said5: 18.65, go5: 19.27, away5: 19.65, everyone: 20.72, fucking2: 21.37, left: 22.325, tried7: 24.245, inside: 25.52, couldnt: 27.06, own8: 28.985, fucking3: 29.41, house8: 30.365, tried9: 31.86, chimney9: 32.8, chimney10: 34.43, doormat10: 35.795, too10: 36.4, slept: 37.805, porch: 39.125, week: 40.55, flipped12: 42.38, mat12: 43.41, back12: 43.835};
+const WD = {doormat: 0.32, welcome: 1.6, neighbor1: 2.96, walked: 3.36, in1: 4.0, cop2: 5.24, then2b: 5.92, fucking1: 6.56, mailman: 7.28, whole3: 8.92, street3: 9.2, house4: 10.36, full: 10.8, flipped5: 11.88, mat5: 12.4, said5: 13.24, go5: 13.84, away5: 14.0, everyone: 15.16, fucking2: 15.747, left: 16.4, tried7: 17.72, inside: 18.44, couldnt: 19.36, own8: 20.2, fucking3: 20.56, house8: 21.547, tried9: 22.28, chimney9: 22.64, chimney10: 23.6, doormat10: 24.28, too10: 24.88, slept: 25.72, porch: 26.24, week: 27.28, flipped12: 28.44, mat12: 28.88, back12: 29.2};
 for (const k in WD) WD[k] += NOFF;
 const ph = t => { let i = 0; for (let k = 0; k < P.length; k++) if (t >= P[k]) i = k; return i; }; const pend = i => P[i + 1] ?? NEND; const pu = (t, i) => clamp((t - P[i]) / (pend(i) - P[i])); const at = (i, f) => P[i] + (pend(i) - P[i]) * f;
 const CAPS = ['His doormat said: *WELCOME.*',

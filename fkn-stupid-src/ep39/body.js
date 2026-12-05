@@ -50,7 +50,7 @@ const T_CZ = WD.fucking1 - .25, T_CW = WD.minute - .05, T_SLAP1 = WD.ticket1, T_
 const T_GRAB = WD.moved, T_YANK = WD.hydrant2 - .1, T_BLAST = P[3] + .15;
 const T_SET = WD.car4 - .1, T_WR = WD.gave - .1, T_SLAP2 = WD.ticket6;
 const T_FALL = WD.came7 - .2, T_SPL = WD.down7, T_SHAKE = WD.wet - .1;
-const T_PUSH = WD.pushed - .15, T_ON = WD.geyser - .2, T_LIFT = WD.geyser + .1;
+const T_PUSH = Math.max(WD.pushed - .15, P[8] + .5), T_ON = WD.geyser - .2, T_LIFT = WD.geyser + .1;
 const T_GRAB2 = WD.swam + .6, T_PLUG = WD.back11 - .1, T_DRAIN = T_PLUG + .2;
 const T_LAND = WD.down12, T_SW = Math.min(WD.hydrant13 + .35, NEND - .05);
 const GH = 34; // geyser height ("space")
@@ -77,11 +77,11 @@ function core(t) { late = []; const i = ph(t); hideAll(); const h = hero; let fa
   if (i === 2) { setCar(SPOT.slice(), Math.PI / 2); setP(PCP.slice()); TIX1.visible = true; HOLE.visible = true; HOLE.p = [HYDP[0], .005, HYDP[2]];
     const HG = [HYDP[0] - .75, 0, HYDP[2] - .25];
     if (t < T_GRAB) { const u = clamp((t - P[2]) / (T_GRAB - P[2])); h.root.p = lerp3(HP0, HG, u); h.root.r = [0, yawOf(HP0, HG), 0]; walkPose(h, t, 6, .5); h.body.r = [.35, 0, 0]; pose_(h, { sL: [-.6, 0, .6], sR: [-.6, 0, -.6] }); face = 'squint'; hydAt(HYDP); copSit(t); }
-    else { h.root.p = HG.slice(); h.root.r = [0, yawOf(HG, HYDP), 0]; const lift = eout(clamp((t - T_YANK) / .3)); hydAt(A3(HYDP, [-.2 * lift, 1.6 * lift, -.15 * lift]), [0, 0, .3 * lift]);
+    else { h.root.p = HG.slice(); h.root.r = [0, yawOf(HG, HYDP), 0]; const lift = eout(clamp((t - T_YANK) / .3)); hydAt(lerp3(HYDP, A3(HG, [0, 2.75, 0]), lift), [0, 0, .25 * lift]);
       if (lift <= 0) { pose_(h, { sL: [-1.2, 0, .1], sR: [-1.2, 0, -.1] }); h.body.r = [.4, 0, 0]; face = 'squint'; h.body.p = [0, -.15 + Math.sin(t * 40) * .02, 0]; } else { overhead(h); face = 'grin'; h.root.r = [0, yawCam(HG) - .6, 0]; }
       copSit(t); if (lift > 0) { setFace(cop, 'wide'); cop.head.r = [.6, 0, 0]; DON.visible = true; } if (t > T_YANK + .1) burst(T_YANK + .1, t, [HYDP[0], .2, HYDP[2]], [.75, .9, 1], 0, 8, .5, 1.5); } }
   // L3: GEYSER: the cop rockets into space
-  if (i === 3) { setCar(SPOT.slice(), Math.PI / 2); setP(PCP.slice()); TIX1.visible = true; const HG = [HYDP[0] - .75, 0, HYDP[2] - .25]; h.root.p = HG.slice(); h.root.r = [0, yawCam(HG) - .6, 0]; overhead(h); hydAt(A3(HYDP, [-.2, 1.6, -.15]), [0, 0, .3]);
+  if (i === 3) { setCar(SPOT.slice(), Math.PI / 2); setP(PCP.slice()); TIX1.visible = true; const HG = [HYDP[0] - .75, 0, HYDP[2] - .25]; h.root.p = HG.slice(); h.root.r = [0, yawCam(HG) - .6, 0]; overhead(h); hydAt(A3(HG, [0, 2.75, 0]), [0, 0, .25]);
     if (t < T_BLAST) { copSit(t); setFace(cop, 'wide'); face = 'grin'; }
     else { const u = clamp((t - T_BLAST) / 1.0); const H = .4 + GH * eio(u) * 1.6; const top = geyser(t, H); cop.root.visible = true; cop.root.p = [top[0], top[1] - .3, top[2]]; cop.root.r = [0, -1.2 + (t - T_BLAST) * 3, 0]; sitPose(cop); setFace(cop, 'scream'); pose_(cop, { sL: [-2.8, 0, .5], sR: [-2.8, 0, -.5] }); cop.wob = .5; DON.visible = true;
       face = 'wideup'; h.head.r = [-.6, 0, 0]; h.hat.p = A3(HAT0, [0, Math.max(0, Math.sin((t - T_BLAST) * 6)) * .5, 0]); HOLE.visible = true; HOLE.p = [HYDP[0], .005, HYDP[2]]; } }
@@ -107,7 +107,7 @@ function core(t) { late = []; const i = ph(t); hideAll(); const h = hero; let fa
   if (i === 8) { setP(PCP.slice()); TIX2.visible = true; hydAt(HYD2); HOLE.visible = true; HOLE.p = [HYDP[0], .005, HYDP[2]]; const HW = [-4.9, 0, 1.0];
     h.root.p = HW.slice(); h.root.r = [0, yawOf(HW, SPOT) + .4, 0]; face = 'wide'; cop.root.visible = true; DON.visible = false;
     const pu = clamp((t - T_PUSH) / (T_ON - T_PUSH)); const cz = lerp(SPOT[2], HYDP[2], eio(pu)); const lift = t > T_LIFT ? (t - T_LIFT) * (t - T_LIFT) * 5 + (t - T_LIFT) * 2 : 0;
-    geyser(t, cz > HYDP[2] + 1.1 ? GH * 1.6 : .6 + lift); setCar([0, lift, cz], Math.PI / 2, 0, Math.sin(t * 7) * .05 * (lift > 0)); TIX1.visible = true;
+    geyser(t, cz > HYDP[2] + 1.45 ? GH * 1.6 : .6 + lift); setCar([0, lift, cz], Math.PI / 2, 0, Math.sin(t * 7) * .05 * (lift > 0)); TIX1.visible = true;
     if (t < T_PUSH) { const p = zipTo(cop, [-2.7, 0, 2.6], [0, 0, 6.0], clamp((t - P[8]) / (T_PUSH - P[8])), 110); zipFx(t, p, [1, 0, 1]); setFace(cop, 'squint'); }
     else { cop.root.p = [0, 0, cz + 2.4]; cop.root.r = [0, Math.PI, 0]; walkPose(cop, t, 14, .9); cop.body.r = [.45, 0, 0]; pose_(cop, { sL: [-1.5, 0, .2], sR: [-1.5, 0, -.2] }); setFace(cop, 'grin'); if (pu >= 1) { cop.root.r = [0, yawCam([0, 0, cz + 2.4]), 0]; resetPose(cop); cop.root.p = [0, 0, cz + 2.4]; cop.root.r = [0, yawCam([0, 0, cz + 2.4]), 0]; pose_(cop, { sL: [.1, 0, .3], sR: [.1, 0, -.3] }); } }
     if (lift > 0) { face = 'scream'; rage(h, t); } }

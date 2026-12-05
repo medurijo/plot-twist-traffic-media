@@ -90,7 +90,7 @@ function core(t) { late = []; const i = ph(t); hideAll(); const h = hero; let fa
   // L3: the whole street: a conga line zips in (x40), he spins watching them
   if (i === 3) { h.root.p = H0.slice(); setDoor(HDR, 1); PKG.visible = true; PKG.p = [H0[0] + 1.1, .2, H0[2] + .8]; PKG.r = [0, .4, 0];
     const n = EX.length + 1; const all = [...EX, NB]; const dur = .55, gap = (T_ST1 - T_ST0 - dur) / 34;
-    for (let k = 0; k < 35; k++) { const m = all[k % n]; const t0 = T_ST0 + k * gap; if (t >= t0 && t < t0 + dur) { m.root.visible = true; const [p, d] = zipPath(m, [[-13 + (k % 3), 0, -4.3 - (k % 2) * .5], [-2.6, 0, -5.4], DOORF, DOORIN], (t - t0) / dur, 100); zipFx(t, p, d); m.root.visible = p[2] > -7.3; setFace(m, k % 2 ? 'grin' : 'scream'); } }
+    for (let k = 0; k < 16; k++) { const m = all[k % n]; const t0 = T_ST0 + k * (T_ST1 - T_ST0 - dur) / 15; if (t >= t0 && t < t0 + dur) { m.root.visible = true; const [p, d] = zipPath(m, [[-13 + (k % 3), 0, -4.3 - (k % 2) * .5], [-2.6, 0, -5.4], DOORF, DOORIN], (t - t0) / dur, 100); zipFx(t, p, d); m.root.visible = p[2] > -7.3; setFace(m, k % 2 ? 'grin' : 'scream'); } }
     TBR.visible = false; FOAM.visible = false; h.root.r = [0, HY0 + (t - T_ST0) * 9 * clamp((t - T_ST0) / .5), 0]; face = 'dizzy'; h.wob = .4; pose_(h, { sL: [-.2, 0, 1.1], sR: [-.2, 0, -1.1] }); }
   // L4: house full: bulges, faces scream out of both windows, door rattles
   if (i === 4) { h.root.p = H0.slice(); h.root.r = [0, HY0 - .3, 0]; face = 'worry'; h.head.r = [-.2, .2, 0]; PKG.visible = true; PKG.p = [H0[0] + 1.1, .2, H0[2] + .8]; PKG.r = [0, .4, 0];

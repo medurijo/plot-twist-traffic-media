@@ -1,0 +1,188 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 92,
+  "next": [
+   "THE SNOW PLOUGH BURIES",
+   "YOU IN SNOW"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "sunDir": [
+    -80,
+    85,
+    50
+   ],
+   "sunCol": "#ffdcaa",
+   "hemi": 0.95,
+   "vignette": 0.16,
+   "contrast": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "The airport road. Right past the gates. Planes everywhere.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "Then a jet bridge swings out. It's looking for a plane. And it docks, right onto your car. And the passengers start walking in. What do you do?",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong1",
+   "text": "Most drivers think: get out of here! Full throttle!",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong2",
+   "text": "Bad idea. The jet bridge is stuck to your car. It stretches. Longer, and longer. And the passengers keep walking.",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong3",
+   "text": "Then, zing! It snaps back like a tape measure, and flings you into the plane's luggage hold. Destination: Mallorca. Overweight.",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 1.15
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Stop. Engine off. Hazard lights on.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "The first passenger knocks on your window. He thinks you're the plane.",
+   "gap": 0.5
+  },
+  {
+   "id": "right4",
+   "text": "So you wave to the jet bridge driver, and point at the real plane.",
+   "gap": 0.5
+  },
+  {
+   "id": "right5",
+   "text": "Oops! He swings it over to the plane. Click. Perfect fit.",
+   "gap": 0.5
+  },
+  {
+   "id": "right6",
+   "text": "Two hundred passengers wave. And the pilot gives your car a present: its own little wings.",
+   "gap": 0.6
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.3
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the snow plough buries you in snow. Follow, so you don't miss it.",
+   "gap": 1.2
+  }
+ ],
+ "cues": [
+  [
+   "hook2",
+   "swings",
+   "servo",
+   0.12
+  ],
+  [
+   "hook2",
+   "docks",
+   "clang",
+   0.12
+  ],
+  [
+   "wrong1",
+   "throttle",
+   "rev",
+   0.2
+  ],
+  [
+   "wrong2",
+   "stretches",
+   "servo",
+   0.12
+  ],
+  [
+   "wrong3",
+   "zing",
+   "boing",
+   0.18
+  ],
+  [
+   "wrong3",
+   "flings",
+   "whoosh",
+   0.14
+  ],
+  [
+   "wrong3",
+   "Overweight",
+   "buzz",
+   0.12
+  ],
+  [
+   "right2",
+   "Hazard",
+   "blinkfx",
+   0.08
+  ],
+  [
+   "right3",
+   "knocks",
+   "thud",
+   0.1
+  ],
+  [
+   "right5",
+   "swings",
+   "servo",
+   0.1
+  ],
+  [
+   "right5",
+   "Click",
+   "clang",
+   0.12
+  ],
+  [
+   "right6",
+   "wave",
+   "crowd",
+   0.08
+  ],
+  [
+   "right6",
+   "wings",
+   "chime",
+   0.12
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "wind",
+   0.0,
+   4.0,
+   0.02
+  ]
+ ]
+}

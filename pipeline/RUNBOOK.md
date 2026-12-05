@@ -384,3 +384,12 @@ episodes – copy the structure of the closest one.
 - Round bore tunnel (ep95): mountain Shape with an absarc notch, lining = open CylinderGeometry with thetaStart/Length rotated X (theta -> (sin, -cos)), BackSide. A wall hole = cylinder patch with a transparent hole texture. Things on a rotating cutter head that must stay upright (hatch, driver) belong to the non-rotating parent.
 - Car stuck on a rotating disc: hero matrix = HEAD.matrixWorld * basis(x, z, -y) offset, decomposed each frame.
 - Renders ~5 min per pair of parts (~35 min/episode); stills ~1-4 s. Don't chain `cp` into /tmp with && before a commit (a failed cp silently skipped the runbook append).
+
+## 34. Lessons (Dec 5 run, ep96/ep97)
+- Real mirror road (ep96): `Reflector` from three/addons/objects/Reflector.js as a plane under a thin dark transparent glaze; wrap `onBeforeRender` to set scene.background to a sky colour during the reflection pass (GFX 2D sky leaves it null -> black) and hide the glaze/steam sprites there. Mark it noAO. Hide the makeLandscape ground (scene.children[before]) and build ground strips around the road so the mirror pit has nothing opaque at y=0 above it.
+- Squash props under a drum: pure function of the drum z (scale.y = (R - sqrt(R^2 - dz^2))/h, flat once passed); the car flattens with smooth((carRear - drumZ)/2.2). A long roller body (9 m behind the drum) keeps covering a squashed car: speed it up after the squish before showing the pancake.
+- applyCam's built-in drift (±0.6 m) shifts close follow shots noticeably: put close HC cameras ~10 m back or centre them with margin.
+- A pill drawn after a bubble at the same height hides the bubble (OOPS bubble vanished) – end the pill first.
+- Telescoping jet bridge (ep97): 9 nested boxes of length 13 spread evenly between the rotunda and the cab back (spacing (L-13)/8), yaw/pitch via Euler 'YXZ'; window strips with a scrolling canvas texture (offset.x = ±t*0.33 per side) = passengers walking. Cab pose {x, z, a, fl} blended between rest/search/car/plane poses; the car follows the cab while attached (centre = cab + n*(face offset + 0.93), heading = -(a - 2PI)).
+- Object3D.lookAt then setting rotation.z can flip it upside down (Euler x/z = PI): use rotateZ() after lookAt.
+- A car "inside" the fuselage: a dark cylinder-patch decal on the hull is enough – the hull wall hides the inner half of the car.

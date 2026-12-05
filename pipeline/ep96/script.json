@@ -1,0 +1,42 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 91,
+  "next": ["A JET BRIDGE DOCKS", "ONTO YOUR CAR"],
+  "gfx": true,
+  "gfxopt": {"sunDir": [-70, 80, 60], "sunCol": "#ffdcaa", "hemi": 0.95, "vignette": 0.16, "contrast": 1.08},
+  "concert": [["right3", "singing", "right4"], ["right6", "headphones", "outro"]]
+ },
+ "segments": [
+  {"id": "hook1", "text": "Roadworks. One lane. Red light. So you wait.", "gap": 0.35},
+  {"id": "hook2", "text": "Then, a rumble behind you. A steamroller. As big as a house. And it squashes everything in its way. What do you do?", "gap": 0.9},
+  {"id": "wrong1", "text": "Most drivers think: run the red light! Full throttle!", "gap": 0.4},
+  {"id": "wrong2", "text": "Bad idea. The fresh asphalt is hot, and sticky like chewing gum. You're stuck. And the steamroller keeps rolling.", "gap": 0.4},
+  {"id": "wrong3", "text": "Squish! Now your car is flat as a pancake. A gust of wind, and off it goes. Like a kite.", "gap": 0.9},
+  {"id": "wrong4", "text": "Exam failed.", "gap": 1.15},
+  {"id": "right1", "text": "Here's how you do it properly.", "gap": 0.3},
+  {"id": "right2", "text": "Stay calm. Hazard lights on. And check your mirror.", "gap": 0.5},
+  {"id": "right3", "text": "The driver is wearing giant headphones. Eyes closed. He's singing. He can't hear a thing.", "gap": 0.5},
+  {"id": "right4", "text": "So you tap your brakes. Flash. Flash. Flash.", "gap": 0.5},
+  {"id": "right5", "text": "He sees it, and stops. One centimetre from your bumper. Then you pull over, and let him pass.", "gap": 0.5},
+  {"id": "right6", "text": "He rolls the road as smooth as a mirror. And as a thank-you, your car gets his headphones.", "gap": 0.6},
+  {"id": "right7", "text": "Exam passed.", "gap": 1.3},
+  {"id": "outro", "text": "Next exam question: a jet bridge docks onto your car. Follow, so you don't miss it.", "gap": 1.2}
+ ],
+ "cues": [
+  ["hook2", "rumble", "boom", 0.12],
+  ["hook2", "squashes", "crack", 0.14],
+  ["wrong1", "throttle", "rev", 0.2],
+  ["wrong2", "sticky", "slurp", 0.12],
+  ["wrong2", "stuck", "thud", 0.12],
+  ["wrong3", "Squish", "splat", 0.2],
+  ["wrong3", "gust", "whoosh", 0.14],
+  ["right2", "Hazard", "blinkfx", 0.08],
+  ["right4", "tap", "blinkfx", 0.1],
+  ["right5", "stops", "squeak", 0.14],
+  ["right5", "pass", "whoosh", 0.1],
+  ["right6", "mirror", "chime", 0.12],
+  ["right7", "Exam", "fanfare", 0.15]
+ ],
+ "beds": [["engine", 0.0, 3.0, 0.01], ["lava", 5.0, 12.5, 0.05]]
+}

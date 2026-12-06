@@ -395,3 +395,12 @@ episodes – copy the structure of the closest one.
 - A car "inside" the fuselage: a dark cylinder-patch decal on the hull is enough – the hull wall hides the inner half of the car.
 - Big props on top of a vehicle (the roller's chimney) can pass right in front of a close-up camera while it moves between keys. A still at the start of the shot looked fine, but the final video showed the chimney filling the frame. Check stills at the start, middle and end of every close-up and re-render only the parts affected (take the parts from done.txt).
 - Metricool URLs: copy the SHA from `git rev-parse HEAD` output exactly; a mistyped SHA gives "not publicly accessible" (no post is created, check getScheduledPosts and retry).
+
+## 35. Lessons (Dec 6 run, ep98/ep99)
+- Fresh container: repo present on main but no fahrschule -> setup.sh directly. Stills ~1-4 s, renders ~5 min per pair of parts.
+- Mountain pass (ep98): one heightfield HG(x,z) (wall at x<-5.5, flat road ledge, 27° slope down to a valley floor via smooth-max) as a vertex-coloured mesh (rock where the normal is steep); pines/ball/cameras all use HG. Snowball = lumpy sphere scaled from a mound ellipsoid (MOUND) to a ball (morph), roll angle = integrated dx/R table scaled so the final angle is a multiple of 2π (car ends upright); car = ROLL.matrixWorld * offset, nose poking out (offset R-1.2).
+- Snow stream = ~100 puff sprites along a quadratic Bezier (outlet -> target), phase = (t*rate + i/n) % 1; reversed phase = the blower "slurp". A stream seen end-on reads as a column - shoot it from behind/beside the arc.
+- "Blinking pile of snow": mound material emissive orange (0.3) + big additive orange sprites at the lamp positions - plain small sprites are invisible on white snow.
+- Car parts poking through a snow mound (aerial) are a cheap way to show the car is under it; hide them in POV shots.
+- Lying Christmas tree (ep99): stacked cones along local +y with env(y) radius, instanced baubles/bulbs + tinsel tube; tree group rotation.x = PI/2 + pitch (tip to +z, tip-down pitch rests the crown on the road). Car "in the tree" = TREE.matrixWorld * fixed local pose (basis: roof = tree -z), blended from the driving pose; at the top slerp to a nose-up pose. Seen end-on a lying tree reads as a green ball - shoot it from the side/3-4.
+- Lorry cab side mirrors sit right between a front-left camera and the driver's face: check the line to the head (ep99 moved the camera more frontal).

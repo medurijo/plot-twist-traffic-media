@@ -146,3 +146,4 @@ Setup in a fresh container: `cd /home/claude && (git -C plot-twist-traffic-media
 - Keep 2D cards (camfeed) small (scale ≈.68) and on the side away from the faces; place them per call (ep41 L4 left, others right).
 - Group rings/crowds right next to the porch end up between camera and hero: put them in the yard away from the main action (ep41 RC x=1.7) and shoot the porch from the other side.
 - Full ep40+ep41 run: TTS 2 min, code ~15 min each, 5–7 still rounds each, renders ~8 min each; whole run ~1.5 h.
+- 'snip' sfx needs a duration arg (['snip', t, .3]) — ep41 audio crashed after the render (patched sc_sfx.json to 'clank', reran audio + mux only).

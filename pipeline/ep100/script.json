@@ -1,0 +1,220 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 95,
+  "next": [
+   "THE PARADE FLOAT",
+   "WANTS YOU ON BOARD"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "sunDir": [
+    -80,
+    55,
+    70
+   ],
+   "sunCol": "#ffcf9a",
+   "hemi": 0.85,
+   "vignette": 0.18,
+   "contrast": 1.1
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Sunday afternoon. You're crossing the old river bridge. Then the light turns red. Right in the middle.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "A bell rings. The barriers close. And the whole bridge starts to turn. With you on it. What do you do?",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong1",
+   "text": "Most drivers think: get off this thing! Full throttle!",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong2",
+   "text": "Bad idea. The bridge has already turned. The road ends. There's only water.",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong3",
+   "text": "Whoosh, off the end. Plop! Right into a barge full of sand. Next stop: Rotterdam.",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 1.15
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Red is red. Handbrake on. Engine off. Window down.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "The bridge keeper leans out of his little hut. Fancy a cup of tea?",
+   "gap": 0.5
+  },
+  {
+   "id": "right4",
+   "text": "So you have tea, while the bridge turns. And a tall ship glides past, right next to you.",
+   "gap": 0.5
+  },
+  {
+   "id": "right5",
+   "text": "The sailors wave. You flash your lights. And the captain throws you a little flag.",
+   "gap": 0.5
+  },
+  {
+   "id": "right6",
+   "text": "The bridge turns back. Click. Green light. And off you go, flag flying, tea in the cup holder.",
+   "gap": 0.6
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.3
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the parade float wants you on board. Follow, so you don't miss it.",
+   "gap": 1.2
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "crossing",
+   "waves",
+   0.08
+  ],
+  [
+   "hook1",
+   "red",
+   "beep",
+   0.06
+  ],
+  [
+   "hook2",
+   "bell",
+   "bell",
+   0.2
+  ],
+  [
+   "hook2",
+   "bell",
+   "bell",
+   0.14,
+   0.6
+  ],
+  [
+   "hook2",
+   "barriers",
+   "servo",
+   0.15
+  ],
+  [
+   "hook2",
+   "turn",
+   "servo",
+   0.18
+  ],
+  [
+   "wrong1",
+   "Full",
+   "rev",
+   0.2,
+   -0.1
+  ],
+  [
+   "wrong2",
+   "water",
+   "waves",
+   0.12
+  ],
+  [
+   "wrong3",
+   "Whoosh",
+   "whoosh",
+   0.25
+  ],
+  [
+   "wrong3",
+   "Plop",
+   "thud",
+   0.3
+  ],
+  [
+   "wrong3",
+   "Rotterdam",
+   "shiphorn",
+   0.2
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "clack",
+   0.25
+  ],
+  [
+   "right3",
+   "tea",
+   "ding",
+   0.1
+  ],
+  [
+   "right4",
+   "glides",
+   "waves",
+   0.1
+  ],
+  [
+   "right5",
+   "wave",
+   "crowd",
+   0.12
+  ],
+  [
+   "right5",
+   "throws",
+   "whoosh",
+   0.15
+  ],
+  [
+   "right6",
+   "Click",
+   "clang",
+   0.12
+  ],
+  [
+   "right6",
+   "Green",
+   "ding",
+   0.1
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "engine",
+   0.0,
+   4.0,
+   0.03
+  ]
+ ]
+}

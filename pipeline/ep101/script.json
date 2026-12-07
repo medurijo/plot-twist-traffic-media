@@ -1,0 +1,47 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 96,
+  "next": ["THE SKI LIFT", "PICKS UP YOUR CAR"],
+  "gfx": true,
+  "gfxopt": {"sunDir": [-70, 55, 60], "sunCol": "#ffd9a8", "hemi": 0.85, "vignette": 0.16, "contrast": 1.08},
+  "concert": [["hook1", "Carnival", "hook2"], ["right4", "beat", "right5"]]
+ },
+ "segments": [
+  {"id": "hook1", "text": "Carnival in town. You're waiting at the crossing, while the parade goes by.", "gap": 0.35},
+  {"id": "hook2", "text": "Then the biggest float stops. A giant cake. Its ramp comes down. And the marshal waves you on board. What do you do?", "gap": 0.9},
+  {"id": "wrong1", "text": "Most drivers think: no way! Honk! Reverse! Get out of here!", "gap": 0.4},
+  {"id": "wrong2", "text": "Bad idea. The crowd thinks it's part of the show. They cheer. And the giant cake server scoops you up.", "gap": 0.4},
+  {"id": "wrong3", "text": "All the way to the top. Now you're the cherry on the cake. Waving to the crowd. For twelve kilometres.", "gap": 0.9},
+  {"id": "wrong4", "text": "Exam failed.", "gap": 1.15},
+  {"id": "right1", "text": "Here's how you do it properly.", "gap": 0.3},
+  {"id": "right2", "text": "Stay where you are. Handbrake on. Hazard lights on.", "gap": 0.5},
+  {"id": "right3", "text": "The marshal shrugs. The ramp goes up. And the float rolls on.", "gap": 0.5},
+  {"id": "right4", "text": "But your hazard lights blink to the beat. So the drummers stop, and play just for you. The whole crowd dances.", "gap": 0.5},
+  {"id": "right5", "text": "And as a thank-you, the cake float drops you a slice. A giant slice. With a candle.", "gap": 0.5},
+  {"id": "right6", "text": "Then the road opens. And you drive home, with cake on your roof.", "gap": 0.6},
+  {"id": "right7", "text": "Exam passed.", "gap": 1.3},
+  {"id": "outro", "text": "Next exam question: the ski lift picks up your car. Follow, so you don't miss it.", "gap": 1.2}
+ ],
+ "cues": [
+  ["hook2", "stops", "thud", 0.12],
+  ["hook2", "ramp", "servo", 0.12],
+  ["hook2", "waves", "whistle", 0.14],
+  ["wrong1", "Honk", "honk3", 0.2],
+  ["wrong1", "Reverse", "rev", 0.18],
+  ["wrong2", "cheer", "crowd", 0.12],
+  ["wrong2", "scoops", "whoosh", 0.14],
+  ["wrong3", "cherry", "pop", 0.14],
+  ["wrong3", "Waving", "crowd", 0.08],
+  ["right2", "Handbrake", "clang", 0.06],
+  ["right2", "Hazard", "blinkfx", 0.08],
+  ["right3", "ramp", "servo", 0.1],
+  ["right4", "dances", "crowd", 0.08],
+  ["right5", "drops", "whoosh", 0.1],
+  ["right5", "slice", "thud", 0.12, 0.0],
+  ["right5", "candle", "ding", 0.12],
+  ["right6", "drive", "rev", 0.1],
+  ["right7", "Exam", "fanfare", 0.15]
+ ],
+ "beds": []
+}

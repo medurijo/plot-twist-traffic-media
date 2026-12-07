@@ -404,3 +404,11 @@ episodes – copy the structure of the closest one.
 - Car parts poking through a snow mound (aerial) are a cheap way to show the car is under it; hide them in POV shots.
 - Lying Christmas tree (ep99): stacked cones along local +y with env(y) radius, instanced baubles/bulbs + tinsel tube; tree group rotation.x = PI/2 + pitch (tip to +z, tip-down pitch rests the crown on the road). Car "in the tree" = TREE.matrixWorld * fixed local pose (basis: roof = tree -z), blended from the driving pose; at the top slerp to a nose-up pose. Seen end-on a lying tree reads as a green ball - shoot it from the side/3-4.
 - Lorry cab side mirrors sit right between a front-left camera and the driver's face: check the line to the head (ep99 moved the camera more frontal).
+
+## 36. Lessons (Dec 7 run, ep100/ep101)
+- Fresh container: repo present on a detached HEAD, no fahrschule -> `git fetch -q && git checkout -q main && git pull -q origin main` then setup.sh.
+- Built the two episodes in parallel: a forked sub-agent built ep101 (stills checked) while the main session built ep100; ep101 was queued for rendering as soon as it was approved. Saves ~1 h.
+- Swing bridge (ep100): DECK group rotated about y (central pier); everything on the bridge (hut, keeper, cup, traffic light) is a DECK child, hero placed via DECK.localToWorld(lane, 0, z) with h = theta. Deck-frame cameras (DC/HD helpers) keep the shot stable while the world spins behind. At theta = 90° deck-local (x, z) -> world (z, -x).
+- Cameras placed in deck-local coords can end up INSIDE a passing ship once the deck has turned (white frame): check the world position of deck cameras against the ship lane.
+- Tall ship: square sails must be braced (~0.75 rad) or they read edge-on from the side; sails = PlaneGeometry with a bulge in z.
+- Kokoro timing: "Click. Green light. And off you go, flag flying, tea in the cup holder." -> align_timings mis-assigned the last phrase; fixed by index from the 50 ms envelope.

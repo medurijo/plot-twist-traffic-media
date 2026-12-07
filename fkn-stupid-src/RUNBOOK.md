@@ -147,3 +147,10 @@ Setup in a fresh container: `cd /home/claude && (git -C plot-twist-traffic-media
 - Group rings/crowds right next to the porch end up between camera and hero: put them in the yard away from the main action (ep41 RC x=1.7) and shoot the porch from the other side.
 - Full ep40+ep41 run: TTS 2 min, code ~15 min each, 5–7 still rounds each, renders ~8 min each; whole run ~1.5 h.
 - 'snip' sfx needs a duration arg (['snip', t, .3]) — ep41 audio crashed after the render (patched sc_sfx.json to 'clank', reran audio + mux only).
+- Arms straight up with a small z spread (sL [-2.6..-2.9, 0, ±.5]) CROSS IN FRONT OF THE FACE from front cameras (ep42 toss, ep43 flee/cop) — for 'arms up' panic/cheer beats use sL [-2.3, 0, 1.1] / sR [-2.3, 0, -1.1]. ep43 was re-rendered for this.
+- Portrait frames show only ~±2.3 m sideways at 7 m: when a beat links two people 5 m apart (toss onto the neighbor), move them closer (ep42 NB moved to x 4.7) or shoot along the line between them.
+- A helper standing between the hero and a 3/4 camera blocks him: put him on the side away from the camera (ep42 mailman stuffing from the left, camera from the right).
+- A sitting character on a branch needs the canopy ABOVE his head (seated head top ≈ seat + 2.2 m): ep43 raised the canopy to y≥5 after the cop vanished inside it.
+- Sign stamps add letterbox bars + shake; don't stack a bigShake beat on the same moment and don't put a sign in the last 0.3 s of a line (it only shows until the line ends) — ep43 moved CRIME #3 to the start of the next line.
+- ElevenLabs transcription costs ~165 credits now (not free): one episode ≈ 600 TTS + 165 STT ≈ 770 credits. Dec 7: 4706 left before the run → ~3.1k after; the Starter quota (30k) resets ~Dec 19.
+- Full ep42+ep43 run: TTS 2 min, code ~15 min each, 4–6 still rounds each, renders ~7 min each; whole run ~45 min.

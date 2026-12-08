@@ -412,3 +412,12 @@ episodes – copy the structure of the closest one.
 - Cameras placed in deck-local coords can end up INSIDE a passing ship once the deck has turned (white frame): check the world position of deck cameras against the ship lane.
 - Tall ship: square sails must be braced (~0.75 rad) or they read edge-on from the side; sails = PlaneGeometry with a bulge in z.
 - Kokoro timing: "Click. Green light. And off you go, flag flying, tea in the cup holder." -> align_timings mis-assigned the last phrase; fixed by index from the 50 ms envelope.
+
+## 37. Lessons (Dec 8 run, ep102/ep103)
+- Fresh container again: repo on a detached HEAD, no fahrschule -> `git checkout -q main && git pull -q origin main` then setup.sh.
+- A forked sub-agent built ep103 completely (stills + queue) while main waited; then main built ep102. Fork runs synchronously (~20 min), so start the fork first and plan the other episode meanwhile is not possible – budget ~20 min + own build.
+- Chair lift (ep102): one loop coordinate q (up line, summit bullwheel, down line, valley bullwheel) -> linePos(q); all chairs at q0(t) + i*SP so a time jump in the right branch (cut to the summit) moves every chair consistently. Car on the chair = CH0.localToWorld(0, -HANG, -2.15); scoop = blend from the parked pose with a little hop.
+- Seen from behind, a chair's backrest hides the riders: put the camera ABOVE the backrest top (line-of-sight check) or in front of the chair, high, looking down past the riders to the chair behind (selfie shot).
+- Near the valley station both rope lines are at seat height: any camera within ~5 m of x = ±3 gets a chair in the foreground. Keep slope cameras on the far side (x < -10).
+- A discontinuity between "attached to the chair" and the free path shows as a ghost (motion blur): start the free path exactly at the attached pose (computed at init from chairPose at the detach time).
+- From ep103 (fork): WT prefix traps on one-letter words ("A" matches "across"/"And"); frozen states must be pure functions at a fixed time (parallel parts); a Gaussian bulge on a per-frame tube = car squeezed through a pipe; a full vertical loop must be centred exactly in 9:16.

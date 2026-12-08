@@ -154,3 +154,8 @@ Setup in a fresh container: `cd /home/claude && (git -C plot-twist-traffic-media
 - Sign stamps add letterbox bars + shake; don't stack a bigShake beat on the same moment and don't put a sign in the last 0.3 s of a line (it only shows until the line ends) — ep43 moved CRIME #3 to the start of the next line.
 - ElevenLabs transcription costs ~165 credits now (not free): one episode ≈ 600 TTS + 165 STT ≈ 770 credits. Dec 7: 4706 left before the run → ~3.1k after; the Starter quota (30k) resets ~Dec 19.
 - Full ep42+ep43 run: TTS 2 min, code ~15 min each, 4–6 still rounds each, renders ~7 min each; whole run ~45 min.
+- ElevenLabs: creative_get_flow_run_status already returns per-word timestamps (`words` with start/end) for eleven_v4 speech — write them to words.json and skip creative_transcribe_audio (saves ~165 credits per episode). Dec 8: 3475 credits before the run, ~2280 after.
+- A man stuffed head-first into a slot reads badly (rotated body foreshortens, legs hang): hide the man and show a separate pair of kicking legs (ep45 CLEG) at the slot instead.
+- A horizontal cyl dome on a box: after r z=PI/2 the axis is x → s = [diameter, length/2, diameter] (ep45 first stills had a 'chimney' on the box).
+- Mirror/window POV of the hero: keep him ≥3 m from the eye and move the 2D mullion off his face (ep44).
+- Full ep44+ep45 run: TTS 1 min (no STT), code ~15 min each, 3–5 still rounds each, renders ~6 min each; whole run ~1 h.

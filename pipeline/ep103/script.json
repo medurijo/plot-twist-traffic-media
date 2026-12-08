@@ -1,0 +1,270 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 98,
+  "next": [
+   "THE GIANT CAMPER VAN",
+   "UNFOLDS ACROSS THE ROAD"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "sunDir": [
+    70,
+    75,
+    60
+   ],
+   "sunCol": "#ffdcaa",
+   "hemi": 0.92,
+   "vignette": 0.15,
+   "contrast": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Drive-through at the bank. You pop your paperwork into the little tube. Whoosh. Gone.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "Then the tube goes whoosh again. Much louder. And now, it's sucking in your car. What do you do?",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong1",
+   "text": "Most drivers think: not my car! Reverse! Full throttle!",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong2",
+   "text": "Bad idea. The harder you pull, the harder it sucks. Slurp! You're in the tube.",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong3",
+   "text": "Whoosh, across the whole town. Over the rooftops. A loop. And pop! Straight into the bank vault. Deposited.",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 1.15
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Don't fight it. Engine off. Handbrake on. Hazard lights on.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "The teller looks up from her coffee. Oops. Wrong button. She pressed suck, not send.",
+   "gap": 0.5
+  },
+  {
+   "id": "right4",
+   "text": "Click. The tube lets go. And gently puffs you back into your lane.",
+   "gap": 0.5
+  },
+  {
+   "id": "right5",
+   "text": "To say sorry, the tube sends you a capsule. Inside: a lollipop. A really big one.",
+   "gap": 0.5
+  },
+  {
+   "id": "right6",
+   "text": "And off you go, lollipop on your roof. Paperwork done.",
+   "gap": 0.6
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.3
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the giant camper van unfolds, right across your lane. Follow, so you don't miss it.",
+   "gap": 1.2
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "paperwork",
+   "clack",
+   0.12,
+   0.2
+  ],
+  [
+   "hook1",
+   "Whoosh",
+   "whoosh",
+   0.25,
+   -0.1
+  ],
+  [
+   "hook2",
+   "whoosh",
+   "whoosh",
+   0.35,
+   -0.1
+  ],
+  [
+   "hook2",
+   "louder",
+   "slurp",
+   0.2
+  ],
+  [
+   "wrong1",
+   "Reverse",
+   "rev",
+   0.2,
+   -0.1
+  ],
+  [
+   "wrong2",
+   "harder",
+   "slurp",
+   0.18,
+   0,
+   1
+  ],
+  [
+   "wrong2",
+   "Slurp",
+   "slurp",
+   0.35,
+   -0.05
+  ],
+  [
+   "wrong3",
+   "Whoosh",
+   "whoosh",
+   0.3,
+   -0.05
+  ],
+  [
+   "wrong3",
+   "loop",
+   "whoosh",
+   0.22
+  ],
+  [
+   "wrong3",
+   "pop",
+   "pop",
+   0.35
+  ],
+  [
+   "wrong3",
+   "vault",
+   "thud",
+   0.3
+  ],
+  [
+   "wrong3",
+   "Deposited",
+   "clang",
+   0.2
+  ],
+  [
+   "right2",
+   "Engine",
+   "clack",
+   0.12
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "clang",
+   0.08
+  ],
+  [
+   "right2",
+   "Hazard",
+   "blinkfx",
+   0.08
+  ],
+  [
+   "right3",
+   "Oops",
+   "buzz",
+   0.06
+  ],
+  [
+   "right4",
+   "Click",
+   "clack",
+   0.3
+  ],
+  [
+   "right4",
+   "puffs",
+   "whoosh",
+   0.18
+  ],
+  [
+   "right5",
+   "capsule",
+   "pop",
+   0.25
+  ],
+  [
+   "right5",
+   "lollipop",
+   "boing",
+   0.15
+  ],
+  [
+   "right5",
+   "big",
+   "ding",
+   0.12
+  ],
+  [
+   "right6",
+   "off",
+   "rev",
+   0.1
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "wind",
+   [
+    "hook2"
+   ],
+   [
+    "wrong2"
+   ],
+   0.05
+  ],
+  [
+   "wind",
+   [
+    "right2"
+   ],
+   [
+    "right3"
+   ],
+   0.03
+  ],
+  [
+   "engine",
+   0.0,
+   3.0,
+   0.01
+  ]
+ ]
+}

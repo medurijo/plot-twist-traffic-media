@@ -1,0 +1,55 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 99,
+  "next": ["THE CAR PARK BARRIER", "GOES ROUND AND ROUND"],
+  "gfx": true,
+  "gfxopt": {"sunDir": [90, 75, 110], "sunCol": "#ffd6a0", "hemi": 0.9, "vignette": 0.16, "contrast": 1.08}
+ },
+ "segments": [
+  {"id": "hook1", "text": "Motorway services. Quick coffee break. Then, next to you, a camper van parks.", "gap": 0.35},
+  {"id": "hook2", "text": "And it starts to unfold. A kitchen. A balcony. A garden. Right across your lane. What do you do?", "gap": 0.9},
+  {"id": "wrong1", "text": "Most drivers think: squeeze past! Honk! Go!", "gap": 0.4},
+  {"id": "wrong2", "text": "Bad idea. The awning rolls out, right over you. Click. A little fence pops up around you. Garden gnomes.", "gap": 0.4},
+  {"id": "wrong3", "text": "Now your car is part of the garden. Grandpa hangs his washing on your aerial. The barbecue goes on your bonnet. Two weeks of holiday. On your car.", "gap": 0.9},
+  {"id": "wrong4", "text": "Exam failed.", "gap": 1.15},
+  {"id": "right1", "text": "Here's how you do it properly.", "gap": 0.3},
+  {"id": "right2", "text": "Stop. Engine off. Window down. Wave.", "gap": 0.5},
+  {"id": "right3", "text": "Grandpa waves back from the balcony. You point at the road. He nods. And presses a big red button.", "gap": 0.5},
+  {"id": "right4", "text": "Clack, clack. The roof terrace folds down into a ramp. Up you go, over the camper, past grandma on her sun lounger, and down the other side.", "gap": 0.5},
+  {"id": "right5", "text": "Grandpa sends you off with a present. A little garden gnome.", "gap": 0.5},
+  {"id": "right6", "text": "And off you go, gnome on your roof, waving.", "gap": 0.6},
+  {"id": "right7", "text": "Exam passed.", "gap": 1.3},
+  {"id": "outro", "text": "Next exam question: the car park barrier won't go up. It goes round. Follow, so you don't miss it.", "gap": 1.2}
+ ],
+ "cues": [
+  ["hook1", "camper", "rev", 0.08, 0.1],
+  ["hook2", "unfold", "servo", 0.2],
+  ["hook2", "kitchen", "whoosh", 0.22, -0.15],
+  ["hook2", "balcony", "pop", 0.25, -0.05],
+  ["hook2", "garden", "whoosh", 0.2, -0.15],
+  ["wrong1", "Honk", "honk", 0.3, -0.05],
+  ["wrong1", "Go", "rev", 0.2],
+  ["wrong2", "awning", "whoosh", 0.25],
+  ["wrong2", "Click", "clack", 0.3],
+  ["wrong2", "fence", "pop", 0.25, 0.1],
+  ["wrong2", "gnomes", "boing", 0.18],
+  ["wrong3", "washing", "plink", 0.12],
+  ["wrong3", "barbecue", "sizzle", 0.15, 0.1],
+  ["right2", "Engine", "clack", 0.12],
+  ["right2", "Window", "servo", 0.12],
+  ["right3", "button", "ding", 0.15],
+  ["right4", "Clack", "clang", 0.18],
+  ["right4", "clack", "clang", 0.18, 0, 1],
+  ["right4", "Up", "rev", 0.15],
+  ["right4", "down", "whoosh", 0.18, 0, 1],
+  ["right5", "present", "pop", 0.2],
+  ["right5", "gnome", "boing", 0.18],
+  ["right6", "off", "rev", 0.1],
+  ["right7", "Exam", "fanfare", 0.15]
+ ],
+ "beds": [
+  ["engine", 0.0, 6.0, 0.012],
+  ["wind", ["wrong3"], ["wrong3"], 0.02]
+ ]
+}

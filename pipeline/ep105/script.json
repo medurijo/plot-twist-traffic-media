@@ -1,0 +1,260 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 100,
+  "next": [
+   "THE FAIRGROUND LORRY",
+   "UNFOLDS \u2013 WITH YOU ON IT"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "sunDir": [
+    70,
+    45,
+    -60
+   ],
+   "sunCol": "#ffc98a",
+   "hemi": 0.9,
+   "vignette": 0.15,
+   "contrast": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Leaving the car park. Ticket in. Beep. The barrier is about to go up.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "But it doesn't go up. It goes round. Like a windmill. Faster and faster. What do you do?",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong1",
+   "text": "Most drivers think: time it! Wait for the gap. Full throttle!",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong2",
+   "text": "Bad idea. The arm catches your bumper. Clonk. Now you're going round too. Round and round and round.",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong3",
+   "text": "Then it lets go. You fly over the whole town. And land right back at the car park entrance. Ticket, please.",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 1.15
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Stop. Handbrake on. Don't touch the arm.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "Look at the little booth. The attendant is on an exercise bike. Pedalling like mad. And the bike powers the barrier.",
+   "gap": 0.5
+  },
+  {
+   "id": "right4",
+   "text": "Knock knock. He stops pedalling. The arm slows down. Stops. And lifts. Very politely.",
+   "gap": 0.5
+  },
+  {
+   "id": "right5",
+   "text": "He's a bit sweaty. So he gives your car a sweatband.",
+   "gap": 0.5
+  },
+  {
+   "id": "right6",
+   "text": "And off you go, sweatband on your aerial.",
+   "gap": 0.6
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.3
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the fairground lorry unfolds into a merry-go-round. With you on it. Follow, so you don't miss it.",
+   "gap": 1.2
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "Ticket",
+   "clack",
+   0.12,
+   0.2
+  ],
+  [
+   "hook1",
+   "Beep",
+   "beep",
+   0.2,
+   -0.05
+  ],
+  [
+   "hook2",
+   "round",
+   "servo",
+   0.25,
+   -0.1
+  ],
+  [
+   "hook2",
+   "windmill",
+   "whoosh",
+   0.25
+  ],
+  [
+   "hook2",
+   "Faster",
+   "whoosh",
+   0.3,
+   0,
+   1
+  ],
+  [
+   "wrong1",
+   "Full",
+   "rev",
+   0.2,
+   -0.1
+  ],
+  [
+   "wrong2",
+   "Clonk",
+   "clang",
+   0.25,
+   -0.05
+  ],
+  [
+   "wrong2",
+   "round",
+   "whoosh",
+   0.25,
+   0,
+   0
+  ],
+  [
+   "wrong2",
+   "round",
+   "whoosh",
+   0.25,
+   0,
+   2
+  ],
+  [
+   "wrong3",
+   "lets",
+   "whoosh",
+   0.3
+  ],
+  [
+   "wrong3",
+   "town",
+   "whoosh",
+   0.18
+  ],
+  [
+   "wrong3",
+   "land",
+   "thud",
+   0.35,
+   0.3
+  ],
+  [
+   "wrong3",
+   "Ticket",
+   "beep",
+   0.18
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "clang",
+   0.08
+  ],
+  [
+   "right4",
+   "Knock",
+   "clack",
+   0.35,
+   0,
+   0
+  ],
+  [
+   "right4",
+   "knock",
+   "clack",
+   0.35,
+   0,
+   1
+  ],
+  [
+   "right4",
+   "lifts",
+   "servo",
+   0.18
+  ],
+  [
+   "right5",
+   "sweatband",
+   "boing",
+   0.18
+  ],
+  [
+   "right6",
+   "off",
+   "rev",
+   0.1
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "engine",
+   0.0,
+   3.0,
+   0.01
+  ],
+  [
+   "wind",
+   [
+    "hook2"
+   ],
+   [
+    "wrong2"
+   ],
+   0.04
+  ],
+  [
+   "ticker",
+   [
+    "right3"
+   ],
+   [
+    "right4"
+   ],
+   0.12
+  ]
+ ]
+}

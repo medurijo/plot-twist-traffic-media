@@ -421,3 +421,13 @@ episodes – copy the structure of the closest one.
 - Near the valley station both rope lines are at seat height: any camera within ~5 m of x = ±3 gets a chair in the foreground. Keep slope cameras on the far side (x < -10).
 - A discontinuity between "attached to the chair" and the free path shows as a ghost (motion blur): start the free path exactly at the attached pose (computed at init from chairPose at the detach time).
 - From ep103 (fork): WT prefix traps on one-letter words ("A" matches "across"/"And"); frozen states must be pure functions at a fixed time (parallel parts); a Gaussian bulge on a per-frame tube = car squeezed through a pipe; a full vertical loop must be centred exactly in 9:16.
+
+## 38. Lessons (Dec 9 run, ep104/ep105)
+- Fresh container again (detached HEAD) -> `git fetch -q && git checkout -q main && git pull -q origin main` then setup.sh.
+- Both episodes were built by two forks launched in the SAME message (they run concurrently, ~20-25 min each); main only finalises/publishes. Brief them with the full story beats; both queue jobs, only start watchdog.sh if `pgrep -f watchdog.sh` is empty.
+- render.py serves on a fixed PORT 8765: parallel stills need `PORT=87xx bash sheet.sh ...` or the servers clash.
+- Transparent hero glass makes the roof look like a floating lid in wide shots: swap to clear glass only for driver close-ups.
+- Driving over a vehicle (ep104 ramps/roof): dense 3D polyline + pose from points ±1.38 m along it (axles) -> height/pitch from the wheel contacts. Deck -> ramp flip: rotation.x 0 -> PI + asin(h/L) so it swings over, not through the body.
+- Spinning prop that must hit a moving car exactly (ep105 barrier): integrate the rate table (DT 0.005), scale one segment's rate by f with the 2πk that keeps f closest to 1 so θ(tCatch) = target; same for release/stop angles. Car-to-tip attachment computed once at init.
+- Small flying car over a wide town: camera key "look at the hero from a fixed point" (`HL = (p,fov) => t => [p, HP, fov]`) keeps it centred in 9:16.
+- WT trap: 'The' matched "Leaving the car park" -> pass k.

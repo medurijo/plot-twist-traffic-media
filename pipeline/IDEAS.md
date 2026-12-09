@@ -294,3 +294,7 @@ Q98 bank drive-through, the tube sucks in your car – reverse, full throttle ->
 4. Fairground – a ride trailer unfolds at the services with you on its platform (merry-go-round)
 5. Airport – the baggage-carousel road (close to Q88, later)
 6. Motorway – a mobile crane's outrigger foot lands on your roof (close to Q73, later)
+
+Done (Dec 9 run, posting Dec 10): Q99 camper van unfolds at the motorway services (awning/fence/gnomes garden around your car, washing on the aerial, barbecue on the bonnet / wave, grandpa presses the button, roof decks fold down into ramps, over the camper past grandma, gnome on your roof) (ep104);
+Q100 car park barrier goes round like a windmill (catches your bumper, flung over town back to the ENTRANCE: ticket, please / the attendant pedals an exercise bike that powers it, knock knock, it stops and lifts politely, sweatband on your aerial) (ep105). Q100 announces next: the fairground lorry unfolds into a merry-go-round with you on it (Dec-8 item 4, set it in a town square / fairground car park, not at the services).
+Remaining order (Dec-8 list): 4 fairground merry-go-round (announced), 2 cruise ship gangway (allowed from Dec 13), 6 mobile crane outrigger (later), 5 baggage carousel (later). List runs out soon -> invent new tangible YOU-on-a-moving-structure events (Q95 swing bridge 2.8k day 1 confirms: drawbridge/ferry/swing bridge = best).

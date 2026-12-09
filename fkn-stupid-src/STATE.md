@@ -1,8 +1,8 @@
 # FKN STUPID — state
 
-Next episode number: **ep46**
+Next episode number: **ep48**
 Slots: 15:00 and 21:00 Europe/Berlin (2 per day, from 2026-11-20). Metricool blogId 7460367, tiktok + youtube.
-Next episode type: **absurd everyday** (ep45 was a law episode).
+Next episode type: **absurd everyday** (ep47 was a law episode).
 
 ## Published / scheduled
 | ep | slug | story | type | date/slot |
@@ -51,6 +51,9 @@ Next episode type: **absurd everyday** (ep45 was a law episode).
 | ep43 | branch | neighbor's tree branch hangs over his fence → FUCKING trespassing → hop-saws it off, it BONKs him, bird nest lands on his hat (stays all episode) → vandalism (CRIME #1) → tapes it back on upside down → still trespassing (leaves in his face) → moves the whole FUCKING fence past the tree (CRIME #2 GRAND THEFT FENCE) → tree is on his side ('MINE.') → so is the neighbor in his lawn chair (sunglasses, coffee) → neighbor calls the cops → cop sprints in and runs straight up the trunk, sits on the stub with a donut → he saws down the whole FUCKING tree: TIMBER onto the police car (CRUNCH), cop catapulted into the neighbor's lap (CRIME #3 TIMBERING A COP) → cop: put it back → turbo tape, tree BOINGs up, car pops back, fence THUNKs back (loop) | law | 2026-12-07 21:00 |
 | ep44 | hedge | neighbor's hedge has ONE leaf sticking out (One. Single. FUCKING. Leaf.) → snips it, left side drops → trims the other side → middle too tall → frenzy (zips around it, leaf storm) until one tiny FUCKING cube → neighbor storms out to complain → one hair strand sticking out → SNIP, cube hair → cop hurdles the fence to stop him → his donut isn't round enough → cube donut → sees his own head in the neighbor's window: three FUCKING corners → snip: cube head → perfect row of cubes → overnight everything grows back, leaf boings up (loop) | everyday | 2026-12-08 15:00 |
 | ep45 | overdue | library book one day overdue (DUE DEC 7 / TODAY DEC 8) → fine $0.10 → empty pockets, moth → scribbles the due date with a giant FUCKING crayon to DEC 3000 (CRIME #1 FORGERY) → the book return box opens its eyes, whistles for the library police → cop zips in and SHHHs him → stuffs the cop into the return slot, legs kicking (CRIME #2 RETURNING A COP) → late fee: 40 FUCKING years → he runs, the box hops after him → GULP (CRIME #3 BEING OVERDUE) → hops home, BUUURP → book BONKs his head → DUE: FUCKING YESTERDAY (loop) | law | 2026-12-08 21:00 |
+
+| ep46 | wrap | one corner of a tiny present keeps sticking out (One FUCKING corner, slaps it down, BOING) → puts it in a bigger box and wraps that → Corner (pokes his eye) → wraps his whole car → Corner (HONK, sighs) → cop sprints in to ask what the hell → Wrapped (gift box, bow on his cap, hops). Corner → wraps the whole FUCKING house (neighbor drops his mug) → Corner (chimney RIIIPs through) → wraps himself (spins like a top) → his head had three FUCKING corners (RIP RIP RIP) → DEC 25 MORNING: everything POPs open (confetti, cop zooms off) → except one tiny present (loop: back at the table) | everyday | 2026-12-09 15:00 |
+| ep47 | snowball | neighbor hits him with one snowball (SPLAT, hat flies) → assault with a FUCKING weapon → throws one back, right in the face, neighbor flips legs-up (CRIME #1 ASSAULT WITH A SNOWBALL) → neighbor zip-builds a snow fort → he builds a bigger one (towers, flag) with a FUCKING cannon (CRIME #2 ILLEGAL SNOW CANNON) → first shot: KAPOW, the recoil launches him in a huge arc into his own wall (SPLAT, slides down) → cop sprints in, TWEEEET, stands in the middle → both sides fire (POW POW POW) → cop becomes a FUCKING snowman (CRIME #3 SNOWMANNING A COP) → carrot nose (BOOP) → peace handshake over the fence → but the neighbor had one more snowball behind his back (loop) | law | 2026-12-09 21:00 |
 
 ## Notes
 - Wider camera framing requested 2026-11-20 (fov 1.1–1.2, more of the scene visible).

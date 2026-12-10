@@ -1,8 +1,8 @@
 # FKN STUPID — state
 
-Next episode number: **ep48**
+Next episode number: **ep50**
 Slots: 15:00 and 21:00 Europe/Berlin (2 per day, from 2026-11-20). Metricool blogId 7460367, tiktok + youtube.
-Next episode type: **absurd everyday** (ep47 was a law episode).
+Next episode type: **absurd everyday** (ep49 was a law episode).
 
 ## Published / scheduled
 | ep | slug | story | type | date/slot |
@@ -54,6 +54,8 @@ Next episode type: **absurd everyday** (ep47 was a law episode).
 
 | ep46 | wrap | one corner of a tiny present keeps sticking out (One FUCKING corner, slaps it down, BOING) → puts it in a bigger box and wraps that → Corner (pokes his eye) → wraps his whole car → Corner (HONK, sighs) → cop sprints in to ask what the hell → Wrapped (gift box, bow on his cap, hops). Corner → wraps the whole FUCKING house (neighbor drops his mug) → Corner (chimney RIIIPs through) → wraps himself (spins like a top) → his head had three FUCKING corners (RIP RIP RIP) → DEC 25 MORNING: everything POPs open (confetti, cop zooms off) → except one tiny present (loop: back at the table) | everyday | 2026-12-09 15:00 |
 | ep47 | snowball | neighbor hits him with one snowball (SPLAT, hat flies) → assault with a FUCKING weapon → throws one back, right in the face, neighbor flips legs-up (CRIME #1 ASSAULT WITH A SNOWBALL) → neighbor zip-builds a snow fort → he builds a bigger one (towers, flag) with a FUCKING cannon (CRIME #2 ILLEGAL SNOW CANNON) → first shot: KAPOW, the recoil launches him in a huge arc into his own wall (SPLAT, slides down) → cop sprints in, TWEEEET, stands in the middle → both sides fire (POW POW POW) → cop becomes a FUCKING snowman (CRIME #3 SNOWMANNING A COP) → carrot nose (BOOP) → peace handshake over the fence → but the neighbor had one more snowball behind his back (loop) | law | 2026-12-09 21:00 |
+| ep48 | sprinkler | sprinkler misses one dry spot (jet hops over it) → One dry, little, FUCKING spot (tumbleweed, cactus BOINGs up) → zips the sprinkler onto the spot (THUNK) → it sprays all around, misses again, swings into his face (SPLOOSH, hat flies) → cranks the spigot to MAX (hose balloons) → max jet blasts the neighbor off his porch over his house → takes off like a FUCKING helicopter (4 rotor jets, his hat lands on top) → cop sprints in, TWEEET → jet washes him down the street (sliding on his back) → overnight the yard becomes a lake (duck, rain) → except one spot: a dry island with the cactus → climbs on, splashes water on it: PSSSHHT, still FUCKING dry → morning: water gone, sprinkler lands back on the lawn, hat BOOPs onto his head, hose reconnects (loop) | everyday | 2026-12-10 15:00 |
+| ep49 | carolers | 3 carolers sing at his door → disturbing the FUCKING peace → sings back, LOUDER (sound rings, their Santa hats fly, CRIME #1 DISTURBING THE PEACE) → they bring a bigger choir (9 zip in, riser, x counter) → he brings a FUCKING megaphone (BOING) → JINGLE BELLS blast: choir bends back, hats fly, neighbor's window explodes, towel neighbor flies out (CRIME #2 ASSAULT WITH A MEGAPHONE) → cop sprints in, TWEEEET → cop joins the choir, sings → in harmony (sync sway, sparkles, bird on his cap) → he zips around them wrapping the whole FUCKING choir in police tape (CRIME #3 KIDNAPPING A CHOIR) → silent night (night, he sips cocoa on the step, bundle hums) → NEXT NIGHT card: 3 carolers zip back to his door (loop) | law | 2026-12-10 21:00 |
 
 ## Notes
 - Wider camera framing requested 2026-11-20 (fov 1.1–1.2, more of the scene visible).

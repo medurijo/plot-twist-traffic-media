@@ -166,3 +166,9 @@ Setup in a fresh container: `cd /home/claude && (git -C plot-twist-traffic-media
 - Cameras on the road side must stay out of parked cars' boxes (ep46 L6 first camera sat inside the wrapped car).
 - A tall prop (snowman, tower) between a street camera and a beat behind it: raise the camera (y 8+) so the sight line passes above it (ep47 handshake).
 - Full ep46+ep47 run: TTS 1 min, code ~15 min each, 4–7 still rounds each, renders ~7 min each; whole run ~30 min. Credits Dec 9: 2280 → ~1120 left (quota resets ~Dec 19) — the next run (Dec 10) can afford one more pair (~1150) only barely; check usage first.
+- Credits Dec 10: 1120 before the run → 984 for the pair (estimate_only both scripts first: 539 + 457) → ~120 left until the reset (~Dec 19). **Dec 11–18: not enough ElevenLabs credits for new narration** unless the quota resets/upgrades — check account_get_usage first; if < ~450, stop before generating and tell the user (German).
+- Keep scripts short when credits are low: ~11–13 lines ≈ 450–540 credits.
+- 'horn' megaphone / 'cone' / 'ball' meshes must be registered per episode with R.mesh (ep49 body top).
+- Choir/crowd episodes: place the hero at the door on one side and the crowd on the other, all turned ~0.5 rad toward a front-LEFT camera (S0E [-1.2,5.8,6.0]) so neither blocks the other (ep49 first S0 from the right hid the hero behind the carolers).
+- CRIME signs cover the top ~45 % of the frame: never put a sign over a beat that happens high in frame (ep49 moved CRIME #2 off the window-explosion shot to the start of the next line).
+- Full ep48+ep49 run: TTS 1 min, code ~20 min each, 3–5 still rounds each, renders ~7 min each.

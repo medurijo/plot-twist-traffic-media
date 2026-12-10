@@ -482,26 +482,28 @@ for CC in CCs:  # [seg, word, endSeg] (or a list of them): normal music pauses, 
             for k in range(4): add(music, t + 3 * cb + k * cb / 4, bp(tone(140 - k * 15, 0.2, "sine"), 60, 600) * env(0.2, 0.001, 0.08) * 2.5, 0.6)
         t += 4 * cb; bar += 1
 OR = json.load(open(os.path.join(EP, "script.json"))).get("meta", {}).get("organ")
-if OR:  # [seg, word, endSeg]: normal music pauses, a carousel organ waltz plays
-    o0 = WT(OR[0], OR[1]) - 0.1; o1 = S(OR[2])["start"] - 0.1
-    if len(OR) > 5: o1 = min(o1, o0 + OR[5])
-    OG = OR[4] if len(OR) > 4 else 1.0
-    i0, i1 = int(o0 * SR), int(o1 * SR); fi = int(0.3 * SR); rp = np.ones(N); rp[i0:i1] = 0
-    rp[max(0, i0 - fi):i0] = np.linspace(1, 0, min(fi, i0)); rp[i1:i1 + fi] = np.linspace(0, 1, len(rp[i1:i1 + fi])); music *= rp
-    def pipe(f, d):
-        x = tt(d); s = np.sin(2*np.pi*f*x) + 0.5*np.sin(2*np.pi*2*f*x) + 0.25*np.sin(2*np.pi*3*f*x) + 0.15*np.sin(2*np.pi*4*f*x)
-        return s * np.minimum(1, x / 0.02) * np.minimum(1, (d - x) / 0.05) * (1 + 0.05*np.sin(2*np.pi*6*x))
-    mel = [76, 79, 84, 83, 81, 79, 77, 76, 74, 76, 77, 79, 81, 79, 76, 72]
-    chords = [[48, 55, 64], [43, 55, 62], [48, 55, 64], [43, 53, 59]]
-    t = o0; k = 0; speed = 1.0
-    while t < o1 - 0.1:
-        acc = 1 + 0.9 * max(0, (t - o0) / max(1e-3, o1 - o0) - 0.45) / 0.55 * (1 if OR[3:] and OR[3] else 0)
-        bb = (60 / 168) / acc
-        ch = chords[(k // 6) % 4]
-        if k % 3 == 0: add(music, t, pipe(n2f(ch[0]), bb * 0.9) * np.minimum(1, (o1 - t) / 0.6), 0.55 * OG)
-        else: add(music, t, pipe(n2f(ch[1]), bb * 0.6) + pipe(n2f(ch[2]), bb * 0.6), 0.28 * OG)
-        add(music, t, pipe(n2f(mel[k % 16]), bb * 0.95), 0.42 * OG)
-        t += bb; k += 1
+ORs = (OR if (OR and isinstance(OR[0], list)) else [OR]) if OR else []
+for OR in ORs:
+    if True:  # [seg, word, endSeg]: normal music pauses, a carousel organ waltz plays
+        o0 = WT(OR[0], OR[1]) - 0.1; o1 = S(OR[2])["start"] - 0.1
+        if len(OR) > 5: o1 = min(o1, o0 + OR[5])
+        OG = OR[4] if len(OR) > 4 else 1.0
+        i0, i1 = int(o0 * SR), int(o1 * SR); fi = int(0.3 * SR); rp = np.ones(N); rp[i0:i1] = 0
+        rp[max(0, i0 - fi):i0] = np.linspace(1, 0, min(fi, i0)); rp[i1:i1 + fi] = np.linspace(0, 1, len(rp[i1:i1 + fi])); music *= rp
+        def pipe(f, d):
+            x = tt(d); s = np.sin(2*np.pi*f*x) + 0.5*np.sin(2*np.pi*2*f*x) + 0.25*np.sin(2*np.pi*3*f*x) + 0.15*np.sin(2*np.pi*4*f*x)
+            return s * np.minimum(1, x / 0.02) * np.minimum(1, (d - x) / 0.05) * (1 + 0.05*np.sin(2*np.pi*6*x))
+        mel = [76, 79, 84, 83, 81, 79, 77, 76, 74, 76, 77, 79, 81, 79, 76, 72]
+        chords = [[48, 55, 64], [43, 55, 62], [48, 55, 64], [43, 53, 59]]
+        t = o0; k = 0; speed = 1.0
+        while t < o1 - 0.1:
+            acc = 1 + 0.9 * max(0, (t - o0) / max(1e-3, o1 - o0) - 0.45) / 0.55 * (1 if OR[3:] and OR[3] else 0)
+            bb = (60 / 168) / acc
+            ch = chords[(k // 6) % 4]
+            if k % 3 == 0: add(music, t, pipe(n2f(ch[0]), bb * 0.9) * np.minimum(1, (o1 - t) / 0.6), 0.55 * OG)
+            else: add(music, t, pipe(n2f(ch[1]), bb * 0.6) + pipe(n2f(ch[2]), bb * 0.6), 0.28 * OG)
+            add(music, t, pipe(n2f(mel[k % 16]), bb * 0.95), 0.42 * OG)
+            t += bb; k += 1
 venv = np.convolve(np.abs(voice), np.ones(4800)/4800, mode="same")
 music *= 1 - 0.55 * np.clip(venv / 0.05, 0, 1)
 sfx *= 1 - 0.45 * np.clip(venv / 0.05, 0, 1)  # keep the narrator on top

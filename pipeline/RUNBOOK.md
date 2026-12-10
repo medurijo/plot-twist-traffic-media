@@ -431,3 +431,9 @@ episodes – copy the structure of the closest one.
 - Spinning prop that must hit a moving car exactly (ep105 barrier): integrate the rate table (DT 0.005), scale one segment's rate by f with the 2πk that keeps f closest to 1 so θ(tCatch) = target; same for release/stop angles. Car-to-tip attachment computed once at init.
 - Small flying car over a wide town: camera key "look at the hero from a fixed point" (`HL = (p,fov) => t => [p, HP, fov]`) keeps it centred in 9:16.
 - WT trap: 'The' matched "Leaving the car park" -> pass k.
+
+## 39. Lessons (Dec 10 run, ep106/ep107)
+- Two forks in one message again (ep106 ~26 min, ep107 ~18 min incl. stills, commit, queue, thumbnail); separate stills ports (PORT=8771/8772); the first fork to queue starts watchdog.sh, the second sees it running.
+- mix_ep.py `meta.organ` now also takes a list of ranges (carousel organ music in several parts, ep106).
+- A towel "sail" stretched between open doors cuts through the car body: hoist it on a mast through the sunroof instead (ep107).
+- Keep scripts tighter: ep106 came out 76.5 s even after trimming – aim for ~6 short lines in wrong2/3 and right3-6.

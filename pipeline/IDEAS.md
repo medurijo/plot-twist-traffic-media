@@ -298,3 +298,15 @@ Q98 bank drive-through, the tube sucks in your car – reverse, full throttle ->
 Done (Dec 9 run, posting Dec 10): Q99 camper van unfolds at the motorway services (awning/fence/gnomes garden around your car, washing on the aerial, barbecue on the bonnet / wave, grandpa presses the button, roof decks fold down into ramps, over the camper past grandma, gnome on your roof) (ep104);
 Q100 car park barrier goes round like a windmill (catches your bumper, flung over town back to the ENTRANCE: ticket, please / the attendant pedals an exercise bike that powers it, knock knock, it stops and lifts politely, sweatband on your aerial) (ep105). Q100 announces next: the fairground lorry unfolds into a merry-go-round with you on it (Dec-8 item 4, set it in a town square / fairground car park, not at the services).
 Remaining order (Dec-8 list): 4 fairground merry-go-round (announced), 2 cruise ship gangway (allowed from Dec 13), 6 mobile crane outrigger (later), 5 baggage carousel (later). List runs out soon -> invent new tangible YOU-on-a-moving-structure events (Q95 swing bridge 2.8k day 1 confirms: drawbridge/ferry/swing bridge = best).
+
+Done (Dec 10 run, posting Dec 11): Q101 fairground lorry unfolds into a merry-go-round with you on it (town-square fair, blue hour; wrong: full throttle -> operator: TURBO, chair-swing ride over the fair, chains let go, top shelf of the shooting gallery, FIRST PRIZE, a little boy wins you with three shots / right: engine off, window down, enjoy the ride, bob with the horses, girl waves, honk along with the organ, stops at the exit, ramp down, giant candyfloss on your aerial) (ep106);
+Q102 floating bridge on a lake, a wave, your piece breaks loose and drifts (wrong: full throttle -> wheels turn the raft into a paddle steamer, backwards up the water-ski ramp, splash into the boat hire: pedalo No. 13 / right: handbrake, engine off, hazards, doors wide, beach towel hoisted as a sail, breeze + ducks take you back, click, drivers cheer, keeper's sailor hat) (ep107). Q102 announces next: the car train leaves while you're still driving onto it (Dec-10 item 1).
+Remaining older items: Dec-8 list 2 cruise ship gangway (allowed from Dec 13), 6 mobile crane outrigger (later), 5 baggage carousel (later).
+
+## New list (Dec 10): YOU on a moving structure (bridge/ferry family = most reliable winners; never two of the same category in a row)
+1. Railway – the car train (motorail) leaves while you're still driving along the top deck (announced)
+2. Harbour – the cruise ship gangway lands on your roof (from Dec 13)
+3. Car park – the automated parking tower (paternoster) takes your car with you in it
+4. Canal – the boat lift / lock fills up with you in it (car floats up with the boats)
+5. Mountain – the funicular / rack railway platform tilts and takes you up the mountain
+6. Airport – the baggage-carousel road (later)

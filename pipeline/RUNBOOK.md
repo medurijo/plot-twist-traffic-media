@@ -437,3 +437,9 @@ episodes – copy the structure of the closest one.
 - mix_ep.py `meta.organ` now also takes a list of ranges (carousel organ music in several parts, ep106).
 - A towel "sail" stretched between open doors cuts through the car body: hoist it on a mast through the sunroof instead (ep107).
 - Keep scripts tighter: ep106 came out 76.5 s even after trimming – aim for ~6 short lines in wrong2/3 and right3-6.
+
+## 40. Lessons (Dec 11 run, ep108/ep109)
+- Two forks in one message again (ep109 ~18 min, ep108 ~23 min incl. stills, commit, queue, thumbnail); renders ~2 parts per 4 min with 2 runners -> both episodes done ~75 min after queueing. Schedule the first finished episode immediately.
+- Keep STATE/IDEAS edits uncommitted while forks push: `git stash && git pull --rebase origin main && git push && git stash pop` around the media commits.
+- Car train (ep108): a train that is faster than the hero makes the car slide BACKWARDS along the deck (wheels spin forward) – reads better than "racing ahead". Wagon-gap thuds timed by hand from the envelope.
+- Canal lock (ep109): keeper close-ups from the lock edge get the stone wall in the bottom of the frame – acceptable, but raise the camera if it matters.

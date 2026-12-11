@@ -58,5 +58,6 @@ Next episode type: **absurd everyday** (ep49 was a law episode).
 | ep49 | carolers | 3 carolers sing at his door → disturbing the FUCKING peace → sings back, LOUDER (sound rings, their Santa hats fly, CRIME #1 DISTURBING THE PEACE) → they bring a bigger choir (9 zip in, riser, x counter) → he brings a FUCKING megaphone (BOING) → JINGLE BELLS blast: choir bends back, hats fly, neighbor's window explodes, towel neighbor flies out (CRIME #2 ASSAULT WITH A MEGAPHONE) → cop sprints in, TWEEEET → cop joins the choir, sings → in harmony (sync sway, sparkles, bird on his cap) → he zips around them wrapping the whole FUCKING choir in police tape (CRIME #3 KIDNAPPING A CHOIR) → silent night (night, he sips cocoa on the step, bundle hums) → NEXT NIGHT card: 3 carolers zip back to his door (loop) | law | 2026-12-10 21:00 |
 
 ## Notes
+- 2026-12-11: NO episodes — ElevenLabs had only 124 credits left (need ~600 per episode); quota resets 2026-12-18 12:14 Berlin. Slots 15:00/21:00 stayed empty. ep50 is still next.
 - Wider camera framing requested 2026-11-20 (fov 1.1–1.2, more of the scene visible).
 - Liked most: mosquito episode (animations, wobble), fast-running cop (newspaper ep).

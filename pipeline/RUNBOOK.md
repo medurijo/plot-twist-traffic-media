@@ -443,3 +443,8 @@ episodes – copy the structure of the closest one.
 - Keep STATE/IDEAS edits uncommitted while forks push: `git stash && git pull --rebase origin main && git push && git stash pop` around the media commits.
 - Car train (ep108): a train that is faster than the hero makes the car slide BACKWARDS along the deck (wheels spin forward) – reads better than "racing ahead". Wagon-gap thuds timed by hand from the envelope.
 - Canal lock (ep109): keeper close-ups from the lock edge get the stone wall in the bottom of the frame – acceptable, but raise the camera if it matters.
+
+## 41. Lessons (Dec 12 run, ep110/ep111)
+- Two forks in one message again (ep110 ~15 min, ep111 ~20 min); both episodes rendered ~55 min after queueing.
+- Hero car colour must contrast with the big vehicles it rides on: ep111 fork picked a white car on white/grey decks and a blue wagon 2 -> main switched it to yellow before the ep111 parts started (only safe while none of that episode's parts is done/running). Check the hero colour vs. every vehicle/platform in the stills.
+- The finalized mp4 lands in epNN/out/ (finalize4.sh cds there).

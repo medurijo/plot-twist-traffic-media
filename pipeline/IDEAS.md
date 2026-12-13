@@ -318,3 +318,14 @@ Remaining order (Dec-10 list): 2 cruise ship gangway (announced), 3 automated pa
 Done (Dec 12 run, posting Dec 13): Q105 cruise-ship gangway lands on your roof and the ship leaves (wrong: hooked, dragged off the quay, winched up between the lifeboats: LIFEBOAT No. 7, next stop: the Caribbean / right: engine off, handbrake, hazards, officer sees it, lifts the gangway gently, passengers wave + throw streamers, car wrapped in streamers, bon voyage) (ep110);
 Q106 car funicular at the valley station (wrong: reverse off, sledge down the rails, the other wagon comes down, bonk: NEW COUNTERWEIGHT / right: handbrake, first gear, enjoy the view, hikers + goat wave, top: conductor yodels, alpine hat with feather) (ep111). Q106 announces next: the parking tower takes your car with you still in it (Dec-10 item 3).
 Remaining order: Dec-10 list 3 automated parking tower (announced), 6 baggage carousel (later); Dec-8 list 6 mobile crane outrigger (later). Need new ideas soon: ONE giant machine/object with an instantly readable threat (perf note Dec 12) - e.g. a giant road sweeper-sized vacuum cleaner at the car wash, a wrecking ball swinging over the roadworks, a giant bowling alley pinsetter at the car park, a runaway hot-air balloon basket scooping cars, a ship lift on the canal.
+
+Done (Dec 13 run, posting Dec 14): Q107 robot parking tower takes your car with you still in it (wrong: honk/rev -> sliding-puzzle shuffle, popped out on the roof with the pigeons, PICK-UP TIME: 3 YEARS / right: engine off, wave at the robot eye -> heart eye, VIP box with a view, coffee on the bonnet, VIP GUEST - FREE) (ep112);
+Q108 wrecking ball comes loose and rolls down the old-town street at you (wrong: race it -> market stalls, STRIKE into ten roadworks barrels / right: stop behind the speed bump -> the ball hops over your roof into the sand pile, hard hat on your roof) (ep113). Q108 announces next: a hot-air balloon lands on your roof and takes off again (Dec-13 item 1).
+
+## New list (Dec 13): Q103 car train 9.4k = best ever -> more RAIL + one giant tangible thing with an instant threat (never two of the same category in a row)
+1. Countryside – a hot-air balloon lands on your roof and takes off again (announced)
+2. Railway – level crossing: the train stops and its car-carrier wagon opens right in front of you / a snow-plough train / a rack railway that collects cars
+3. Railway – the station: your car ends up on the platform as the high-speed train doors open (passengers board your car)
+4. Town – a runaway giant bowling pinsetter / giant vacuum cleaner at the car wash
+5. Railway – the turntable at the old engine shed turns with you on it
+Remaining older items: Dec-10 list 6 baggage carousel (later); Dec-8 list 6 mobile crane outrigger (later).

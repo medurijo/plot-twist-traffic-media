@@ -448,3 +448,14 @@ episodes – copy the structure of the closest one.
 - Two forks in one message again (ep110 ~15 min, ep111 ~20 min); both episodes rendered ~55 min after queueing.
 - Hero car colour must contrast with the big vehicles it rides on: ep111 fork picked a white car on white/grey decks and a blue wagon 2 -> main switched it to yellow before the ep111 parts started (only safe while none of that episode's parts is done/running). Check the hero colour vs. every vehicle/platform in the stills.
 - The finalized mp4 lands in epNN/out/ (finalize4.sh cds there).
+
+## 42. Lessons (Dec 13 run, ep112/ep113)
+- Fresh container: repo on a detached HEAD, no fahrschule -> `git checkout -q main && git pull -q` then setup.sh. Two forks in one message again (~20 min each incl. stills, commit, queue, thumbnail).
+- Analytics: TikTok per-video metrics = getAnalyticsDataByMetrics with TKPO01 (date), TKPO05 (caption), TKPO07 (views), TKPO08 (likes), TKPO09 (comments).
+- espeak reads a lone "VIP." as "vip"; "VIP guest" gives V-I-P – test tricky words with espeak-ng before TTS.
+- Sliding-puzzle shuffle (ep112): several holes, each round every hole takes one unused neighbouring tile; one planner hole steers the hero by searching outward from its target cell; geometric round lengths = speeds up.
+- Robot rail/head between camera and car hides the car: shoot from above or a driver-seat POV (hide the hero, draw the windscreen frame in the HUD).
+- Giant ball rolling at the car (ep113): camera at the lane side ~2.5 m off the car line, telephoto fov 26-28, 12-16 m in front -> car in front, ball beside/above it. Straight in front, the car hides the ball.
+- Hill street: one smooth height function HG(z) = G*(softplus(z+130) - softplus(z-80)) for road, houses, stalls, cameras -> flat plaza at the bottom without seams.
+- "EXAM PASSED" stamp can cover the final gag prop (hard hat on the roof): frame the car lower.
+- mix_ep.py has no click/clank cues (use pop/ding). align_timings.py can make timings worse – keep its result only where it beats the envelope.

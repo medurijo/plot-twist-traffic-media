@@ -1,0 +1,265 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 109,
+  "next": [
+   "THE RAILWAY TURNTABLE",
+   "TURNS WITH YOU ON IT"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "sunDir": [
+    50,
+    100,
+    45
+   ],
+   "sunCol": "#ffe2b8",
+   "hemi": 0.9,
+   "vignette": 0.16,
+   "contrast": 1.08
+  },
+  "rewindTo": 8.45
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Sunday morning. A country road. Fields, cows, blue sky.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "Then, a shadow. A hot-air balloon lands on your roof. And takes off again. With you. What do you do?",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong1",
+   "text": "Most drivers think: get it off! Honk! Wipers! Rev the engine!",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong2",
+   "text": "The pilot gets a fright. Full burner. Whoosh! Up you go, higher than the clouds.",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong3",
+   "text": "Too heavy! So he drops the ballast. Sandbag. Sandbag. Your car. You land on the church tower. Now you're the weathervane.",
+   "gap": 1.0
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 1.15
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Stay calm. Wheels down. Handbrake on. Now, you're the anchor.",
+   "gap": 0.45
+  },
+  {
+   "id": "right3",
+   "text": "The balloon can't go up. It just bobs above you, like a party balloon.",
+   "gap": 0.4
+  },
+  {
+   "id": "right4",
+   "text": "The pilot is lost. So you hold your map out of the window. That way!",
+   "gap": 0.4
+  },
+  {
+   "id": "right5",
+   "text": "You drive, slowly. The balloon floats behind you, to the landing field. Kids wave.",
+   "gap": 0.4
+  },
+  {
+   "id": "right6",
+   "text": "The pilot lands. Thank you! A glass of apple juice. And a little balloon for your aerial.",
+   "gap": 0.6
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.3
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the railway turntable turns, with you on it. Follow, so you don't miss it.",
+   "gap": 1.2
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "cows",
+   "moo",
+   0.14,
+   0.1
+  ],
+  [
+   "hook2",
+   "lands",
+   "thud",
+   0.2,
+   0.25
+  ],
+  [
+   "hook2",
+   "takes",
+   "burner",
+   0.14
+  ],
+  [
+   "wrong1",
+   "Honk",
+   "honk3",
+   0.16
+  ],
+  [
+   "wrong1",
+   "Rev",
+   "rev",
+   0.18
+  ],
+  [
+   "wrong2",
+   "Full",
+   "burner",
+   0.2
+  ],
+  [
+   "wrong2",
+   "Whoosh",
+   "whoosh",
+   0.22
+  ],
+  [
+   "wrong3",
+   "Sandbag",
+   "whoosh",
+   0.12,
+   0.05,
+   0
+  ],
+  [
+   "wrong3",
+   "Sandbag",
+   "whoosh",
+   0.12,
+   0.05,
+   1
+  ],
+  [
+   "wrong3",
+   "car",
+   "whoosh",
+   0.18
+  ],
+  [
+   "wrong3",
+   "land",
+   "clang",
+   0.2,
+   0.1
+  ],
+  [
+   "wrong3",
+   "weathervane",
+   "squeak",
+   0.12
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "clack",
+   0.16,
+   0.1
+  ],
+  [
+   "right2",
+   "anchor",
+   "clang",
+   0.1
+  ],
+  [
+   "right3",
+   "bobs",
+   "boing",
+   0.12
+  ],
+  [
+   "right4",
+   "map",
+   "shutter",
+   0.1
+  ],
+  [
+   "right4",
+   "way",
+   "ding",
+   0.12
+  ],
+  [
+   "right5",
+   "Kids",
+   "crowd",
+   0.1
+  ],
+  [
+   "right6",
+   "juice",
+   "pop",
+   0.12
+  ],
+  [
+   "right6",
+   "aerial",
+   "ding",
+   0.12
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ],
+  [
+   "right6",
+   "Thank",
+   "ding",
+   0.1
+  ]
+ ],
+ "beds": [
+  [
+   "engine",
+   0.0,
+   4.0,
+   0.01
+  ],
+  [
+   "wind",
+   [
+    "wrong2"
+   ],
+   [
+    "wrong3"
+   ],
+   0.04
+  ],
+  [
+   "wind",
+   [
+    "right3"
+   ],
+   [
+    "right5"
+   ],
+   0.025
+  ]
+ ]
+}

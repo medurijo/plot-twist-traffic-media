@@ -1,0 +1,53 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 110,
+  "next": ["THE CAR WASH VACUUM", "SUCKS UP YOUR CAR"],
+  "gfx": true,
+  "gfxopt": {"sunDir": [-80, 55, 70], "sunCol": "#ffcf96", "hemi": 0.9, "vignette": 0.16, "contrast": 1.08}
+ },
+ "segments": [
+  {"id": "hook1", "text": "A shortcut through the old railway yard. You stop on a big round bridge, to check the map.", "gap": 0.35},
+  {"id": "hook2", "text": "Then a bell rings. The bridge starts to turn. And a steam train comes puffing straight at you. What do you do?", "gap": 0.9},
+  {"id": "wrong1", "text": "Most drivers think: get off! Full throttle!", "gap": 0.4},
+  {"id": "wrong2", "text": "But the bridge is still turning. Wrong track. You shoot straight into the engine shed. Stall number seven.", "gap": 0.4},
+  {"id": "wrong3", "text": "Clunk. The doors close. Next morning, you're in the railway museum. Sign: old car, do not touch.", "gap": 1.0},
+  {"id": "wrong4", "text": "Exam failed.", "gap": 1.15},
+  {"id": "right1", "text": "Here's how you do it properly.", "gap": 0.3},
+  {"id": "right2", "text": "Stay on the bridge. Handbrake on. Hazard lights on.", "gap": 0.45},
+  {"id": "right3", "text": "The steam train sees your blinkers. It stops, and waits. Puff. Puff.", "gap": 0.4},
+  {"id": "right4", "text": "One full turn. Wheee! The keeper waves from his hut.", "gap": 0.35},
+  {"id": "right5", "text": "And the bridge stops, exactly at your road. Clunk.", "gap": 0.45},
+  {"id": "right6", "text": "You roll off. The train toots twice. And blows a perfect smoke ring, right over your roof.", "gap": 0.6},
+  {"id": "right7", "text": "Exam passed.", "gap": 1.3},
+  {"id": "outro", "text": "Next exam question: the vacuum cleaner at the car wash sucks up your whole car. Follow, so you don't miss it.", "gap": 1.2}
+ ],
+ "cues": [
+  ["hook2", "bell", "bell", 0.3],
+  ["hook2", "turn", "clang", 0.12, -0.1],
+  ["hook2", "steam", "toot", 0.16],
+  ["wrong1", "Full", "rev", 0.22, -0.1],
+  ["wrong2", "Wrong", "buzz", 0.1],
+  ["wrong2", "shoot", "whoosh", 0.2],
+  ["wrong3", "Clunk", "clang", 0.3],
+  ["wrong3", "morning", "rooster", 0.1, -0.2],
+  ["wrong3", "touch", "ding", 0.12],
+  ["right2", "Handbrake", "clack", 0.25],
+  ["right2", "Hazard", "blinkfx", 0.08],
+  ["right3", "stops", "squeak", 0.12],
+  ["right3", "Puff", "chuff", 0.35, 0, 0],
+  ["right3", "Puff", "chuff", 0.35, 0, 1],
+  ["right4", "Wheee", "whoosh", 0.15],
+  ["right5", "Clunk", "clang", 0.3],
+  ["right6", "toots", "toot2", 0.25],
+  ["right6", "ring", "pop", 0.12],
+  ["right6", "roof", "ding", 0.12],
+  ["right7", "Exam", "fanfare", 0.15]
+ ],
+ "beds": [
+  ["engine", 0.0, 3.0, 0.01],
+  ["lava", ["hook2"], ["wrong2"], 0.04],
+  ["chuff", ["hook2"], ["hook2"], 0.06],
+  ["lava", ["right4"], ["right5"], 0.04]
+ ]
+}

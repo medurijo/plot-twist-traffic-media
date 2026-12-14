@@ -398,6 +398,18 @@ def bleat_sfx(d=0.9):
     s = np.sign(np.sin(2*np.pi*np.cumsum(f)/SR)) * vib
     return bp(s, 400, 3000) * np.minimum(1, x/0.04) * np.minimum(1, (d - x)/0.25) * 0.5
 LIB["snip"] = snip_sfx; LIB["bleat"] = bleat_sfx
+def toot_sfx(d=0.75):
+    x = tt(d); s_ = sum(np.sin(2*np.pi*f*x*(1 + 0.004*np.sin(2*np.pi*5*x))) for f in (311, 392, 466, 622)) / 4
+    s_ = s_ + 0.25 * bp(rng.standard_normal(len(x)), 800, 4000); return s_ * np.minimum(1, x/0.05) * np.minimum(1, (d - x)/0.12) * 0.6
+def toot2_sfx():
+    o = np.zeros(int(1.3*SR)); a = toot_sfx(0.45); o[:len(a)] += a; b = toot_sfx(0.6); j = int(0.6*SR); o[j:j+len(b)] += b[:len(o)-j]; return o
+def chuff1_sfx(d=0.28):
+    x = tt(d); return bp(rng.standard_normal(len(x)), 150, 2200) * np.exp(-x*14) * 1.4
+def chuff_bed(d):
+    out = np.zeros(int(d*SR)); t_ = 0.0
+    while t_ < d - 0.3: c = chuff1_sfx(); i = int(t_*SR); out[i:i+len(c)] += c[:len(out)-i] * (0.6 + 0.4*((int(t_/0.4)) % 2)); t_ += 0.4
+    return out
+LIB["toot"] = toot_sfx; LIB["toot2"] = toot2_sfx; LIB["chuff"] = chuff1_sfx
 SC = json.load(open(os.path.join(EP, "script.json")))
 for cue in SC.get("cues", []):
     seg, word, name, g = cue[:4]; off = cue[4] if len(cue) > 4 else 0
@@ -407,7 +419,7 @@ for bed in SC.get("beds", []):
     ta = TL["segs"][a_[0]]["start"] if isinstance(a_, list) else a_; tb = TL["segs"][b_[0]]["end"] if isinstance(b_, list) else b_
     d = max(0.5, tb - ta)
     if kind == "ticker": ticker(ta, tb, g); continue
-    sig = {"lava": lambda d: lp(rng.standard_normal(int(d*SR)), 180) * 2.5, "ufo": ufo_hum, "purr": purr, "engine": lambda d: engine(d, 45, 55, 400), "march": march_bed, "clack": clack_bed, "sneak": sneak_bed, "gallop": gallop_bed, "wind": lambda d: lp(rng.standard_normal(int(d*SR)), 600) * 0.8}[kind](d)
+    sig = {"lava": lambda d: lp(rng.standard_normal(int(d*SR)), 180) * 2.5, "ufo": ufo_hum, "purr": purr, "engine": lambda d: engine(d, 45, 55, 400), "march": march_bed, "clack": clack_bed, "sneak": sneak_bed, "gallop": gallop_bed, "chuff": chuff_bed, "wind": lambda d: lp(rng.standard_normal(int(d*SR)), 600) * 0.8}[kind](d)
     add(sfx, ta, sig * np.minimum(1, tt(d)/0.5)[:len(sig)] * np.minimum(1, (d - tt(d))/0.5)[:len(sig)], g)
 for blp in SC.get("bloops", []):  # [start, end, rate, gain]
     t_ = blp[0]

@@ -329,3 +329,6 @@ Q108 wrecking ball comes loose and rolls down the old-town street at you (wrong:
 4. Town – a runaway giant bowling pinsetter / giant vacuum cleaner at the car wash
 5. Railway – the turntable at the old engine shed turns with you on it
 Remaining older items: Dec-10 list 6 baggage carousel (later); Dec-8 list 6 mobile crane outrigger (later).
+
+Done (Dec 14 run, posting Dec 15): Q109 hot-air balloon lands on your roof and takes off with you (ep114); Q110 railway turntable turns with you on it, steam train puffing at you (ep115, Dec-13 item 5). Q110 announces next: the vacuum cleaner at the car wash sucks up your whole car (Dec-13 item 4).
+Remaining order: Dec-13 item 4 car wash vacuum (announced), item 2 level crossing (train stops, car-carrier wagon / snow-plough train - avoid copying Q96/Q103), item 3 station platform (high-speed train doors open at your car); Dec-10 6 baggage carousel (later); Dec-8 6 mobile crane outrigger (later). Rail ideas should alternate with non-rail ones.

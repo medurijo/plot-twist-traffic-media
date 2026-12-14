@@ -459,3 +459,8 @@ episodes – copy the structure of the closest one.
 - Hill street: one smooth height function HG(z) = G*(softplus(z+130) - softplus(z-80)) for road, houses, stalls, cameras -> flat plaza at the bottom without seams.
 - "EXAM PASSED" stamp can cover the final gag prop (hard hat on the roof): frame the car lower.
 - mix_ep.py has no click/clank cues (use pop/ding). align_timings.py can make timings worse – keep its result only where it beats the envelope.
+
+## 43. Lessons (Dec 14 run, ep114/ep115)
+- Two forks in one message again (~18 min each incl. stills, commit, queue, thumbnail). ep114 fork kept its hand timing fixes in `ep114/fix_timings.py` (rerun it after any TTS re-run, before timeline2).
+- mix_ep.py has new `toot`, `toot2`, `chuff` cues and a `chuff` bed (steam train, ep115).
+- Picking from IDEAS: skip items that would repeat a recent gag (car-carrier wagon ramp ≈ Q96 cake float / Q103 car train) and take the next fitting one; note it in IDEAS.

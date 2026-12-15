@@ -1,0 +1,378 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 112,
+  "fmt": 3,
+  "ambient": "town",
+  "quiz": {
+   "opts": [
+    "DRIVE OFF",
+    "LOCK THE DOORS",
+    "CHECK THEIR TICKETS"
+   ],
+   "wrong": 0,
+   "right": 2
+  },
+  "next": [
+   "THE CARGO PLANE TAKES OFF",
+   "WITH YOUR CAR ON THE RAMP"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "sunDir": [
+    60,
+    95,
+    75
+   ],
+   "sunCol": "#fff0d8",
+   "hemi": 0.95,
+   "vignette": 0.14,
+   "contrast": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "The train doors open. And everyone boards your car.",
+   "gap": 0.25
+  },
+  {
+   "id": "hook2",
+   "text": "What do you do?",
+   "gap": 0.35
+  },
+  {
+   "id": "quiz",
+   "text": "A. Drive off. B. Lock the doors. C. Check their tickets.",
+   "gap": 2.1
+  },
+  {
+   "id": "wrong1",
+   "text": "Most drivers pick A. Full throttle!",
+   "gap": 0.3
+  },
+  {
+   "id": "wrong2",
+   "text": "Straight into the train. Squeeze! And now you're stuck.",
+   "gap": 0.3
+  },
+  {
+   "id": "wrong3",
+   "text": "Next stop: Paris. Three hundred kilometres an hour. Sideways.",
+   "gap": 0.5
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 0.8
+  },
+  {
+   "id": "right1",
+   "text": "The answer is C.",
+   "gap": 0.25
+  },
+  {
+   "id": "right2",
+   "text": "Toot toot! Tickets, please!",
+   "gap": 0.35
+  },
+  {
+   "id": "right3",
+   "text": "They all check. Oops. Wrong train.",
+   "gap": 0.3
+  },
+  {
+   "id": "right4",
+   "text": "So out they climb. In one neat line.",
+   "gap": 0.5
+  },
+  {
+   "id": "right5",
+   "text": "Doors close. And it even leaves on time!",
+   "gap": 0.3
+  },
+  {
+   "id": "right6",
+   "text": "The conductor gives you his cap.",
+   "gap": 0.4
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 0.7
+  },
+  {
+   "id": "outro",
+   "text": "Next question: the cargo plane takes off, with your car on the ramp. Follow!",
+   "gap": 0.3
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "doors",
+   "hiss",
+   0.12,
+   -0.5
+  ],
+  [
+   "hook1",
+   "everyone",
+   "boing",
+   0.14,
+   0.1
+  ],
+  [
+   "hook1",
+   "boards",
+   "boing",
+   0.14,
+   0.35
+  ],
+  [
+   "hook2",
+   "What",
+   "pop",
+   0.15
+  ],
+  [
+   "wrong1",
+   "Full",
+   "rev",
+   0.22
+  ],
+  [
+   "wrong2",
+   "Straight",
+   "whoosh",
+   0.25,
+   -0.1
+  ],
+  [
+   "wrong2",
+   "train",
+   "thud",
+   0.35,
+   -0.1
+  ],
+  [
+   "wrong2",
+   "Squeeze",
+   "squeak",
+   0.2
+  ],
+  [
+   "wrong2",
+   "Squeeze",
+   "pop",
+   0.35,
+   0.02
+  ],
+  [
+   "wrong2",
+   "And",
+   "clang",
+   0.1,
+   0.1
+  ],
+  [
+   "wrong2",
+   "now",
+   "clang",
+   0.07,
+   0.15
+  ],
+  [
+   "wrong3",
+   "Next",
+   "whistle",
+   0.12,
+   -0.3
+  ],
+  [
+   "wrong3",
+   "Three",
+   "whoosh",
+   0.25,
+   -0.2
+  ],
+  [
+   "wrong3",
+   "Sideways",
+   "honk",
+   0.12,
+   0.75
+  ],
+  [
+   "right2",
+   "Toot",
+   "toot",
+   0.16
+  ],
+  [
+   "right2",
+   "Toot",
+   "toot",
+   0.18,
+   0,
+   1
+  ],
+  [
+   "right2",
+   "Tickets",
+   "pop",
+   0.2,
+   -0.1
+  ],
+  [
+   "right3",
+   "check",
+   "swipe",
+   0.15,
+   -0.2
+  ],
+  [
+   "right3",
+   "Oops",
+   "bloop",
+   0.25
+  ],
+  [
+   "right4",
+   "out",
+   "pop",
+   0.2
+  ],
+  [
+   "right4",
+   "they",
+   "pop",
+   0.18
+  ],
+  [
+   "right4",
+   "climb",
+   "pop",
+   0.18
+  ],
+  [
+   "right4",
+   "climb",
+   "pop",
+   0.16,
+   0.3
+  ],
+  [
+   "right5",
+   "Doors",
+   "hiss",
+   0.14
+  ],
+  [
+   "right5",
+   "close",
+   "thud",
+   0.18,
+   0.25
+  ],
+  [
+   "right5",
+   "leaves",
+   "whistle",
+   0.14,
+   -0.45
+  ],
+  [
+   "right5",
+   "leaves",
+   "whoosh",
+   0.2,
+   0.3
+  ],
+  [
+   "right6",
+   "cap",
+   "boing",
+   0.16
+  ],
+  [
+   "right6",
+   "cap",
+   "chime",
+   0.16,
+   0.15
+  ],
+  [
+   "outro",
+   "Next",
+   "whoosh",
+   0.22,
+   0.3
+  ],
+  [
+   "outro",
+   "takes",
+   "hiss",
+   0.1,
+   -0.15
+  ],
+  [
+   "outro",
+   "off",
+   "pop",
+   0.14
+  ],
+  [
+   "outro",
+   "with",
+   "pop",
+   0.14
+  ],
+  [
+   "outro",
+   "car",
+   "pop",
+   0.14
+  ],
+  [
+   "outro",
+   "ramp",
+   "pop",
+   0.14
+  ]
+ ],
+ "beds": [
+  [
+   "clack",
+   [
+    "wrong3"
+   ],
+   [
+    "wrong4"
+   ],
+   0.16
+  ],
+  [
+   "wind",
+   [
+    "wrong3"
+   ],
+   [
+    "wrong4"
+   ],
+   0.1
+  ],
+  [
+   "sneak",
+   [
+    "right4"
+   ],
+   [
+    "right4"
+   ],
+   0.12
+  ]
+ ]
+}

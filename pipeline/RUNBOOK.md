@@ -494,3 +494,11 @@ Goal: better retention + comments. Reference episode: pipeline/ep116 (Q111 car w
 - ep116 keeps its hand timing pads in `ep116/fix_timings.py` (run ONCE after tts, before timeline2 – running it twice doubles the pads).
 - DoF (BokehPass) turned the transparent 2D sky black – fixed in common.js; mix_ep.py brand() buffer was too short for the sad motif – fixed; new `vacuum` bed.
 - Examiner mascot reads well bottom-left; the red WRONG vignette + smoke can make the frame milky/pink – keep smoke light in wrong-part close-ups.
+
+## 45. Lessons (Dec 15 evening run, ep117/Q112, second FORMAT 3 episode)
+- ep117 has a reusable cartoon crowd: `makePerson({skin, shirt, pants, hair, hairStyle, chef, sunhat, beanie, glasses, tache, tie, bag, plant, ...})` + `pose(u, {pos, yaw, sit, walk, armL/armR [raise, forward], mood: happy|shock, roll, ticket, squash})`. People leaning out of a car window = whole person rolled ~55 deg about the hip (a head/arm alone looks detached).
+- Reusable high-speed train: flat walls with a door notch + `loft()` roof/nose, sliding doors, LED sign, window texture swap for waving passengers. Train moves as one group; the countryside is just a camera cut further down the same track (x 200..600).
+- "One neat line": give each person a merge time at one merge point and back-solve the start time (EX table) -> evenly spaced queue from any seat.
+- Loop: the outro lands every actor in the state of t = 0 (loop time lt = t - TOTAL for the walkers) and the camera ends on CAM0; compare stills at TOTAL-0.01 and 0.
+- EXAM PASSED stamp sits at y ~760, so the final gag prop must be at y >= 900 (raise the camera look target).
+- `python3 timeline2.py ep | head` dies with BrokenPipe; harmless, the file is written first.

@@ -332,3 +332,13 @@ Remaining older items: Dec-10 list 6 baggage carousel (later); Dec-8 list 6 mobi
 
 Done (Dec 14 run, posting Dec 15): Q109 hot-air balloon lands on your roof and takes off with you (ep114); Q110 railway turntable turns with you on it, steam train puffing at you (ep115, Dec-13 item 5). Q110 announces next: the vacuum cleaner at the car wash sucks up your whole car (Dec-13 item 4).
 Remaining order: Dec-13 item 4 car wash vacuum (announced), item 2 level crossing (train stops, car-carrier wagon / snow-plough train - avoid copying Q96/Q103), item 3 station platform (high-speed train doors open at your car); Dec-10 6 baggage carousel (later); Dec-8 6 mobile crane outrigger (later). Rail ideas should alternate with non-rail ones.
+
+Done (Dec 15 run, posting Dec 16 18:00): Q112 high-speed train opens its doors, everyone boards your car (Dec-13 item 3) (ep117). Q112 announces next: the cargo plane takes off with your car on the ramp (Dec-15 item 1).
+
+## New list (Dec 15, FORMAT 3: the twist must be readable in frame 1; Q103 car train 15k -> YOU on/in a BIG moving vehicle first, never two of the same category in a row)
+1. Airport - the cargo plane takes off with your car on its open ramp (announced). Wrong idea: floor it off the ramp -> parachute/cow pasture/lands on another plane; right idea: handbrake, you're the last row -> stewardess, tomato juice, holiday island
+2. Town - the giant ferris wheel breaks loose and rolls down the road at you (one giant thing, instant threat; a gondola scoops you up)
+3. Railway - level crossing: the goods train's crane loads your car onto a wagon / the snow-plough train (keep away from Q96/Q103/Q112)
+4. Motorway - the mobile crane's outrigger foot lands on your roof (old Dec-8 item 6)
+5. Airport - the baggage carousel road, you go round with the suitcases (old Dec-10 item 6; not right after item 1)
+6. Holiday - the car rooftop tent of the camper in front opens like a parachute and pulls the traffic along

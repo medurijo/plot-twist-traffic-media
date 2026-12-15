@@ -488,3 +488,9 @@ Goal: better retention + comments. Reference episode: pipeline/ep116 (Q111 car w
 - Two forks in one message again (~18 min each incl. stills, commit, queue, thumbnail). ep114 fork kept its hand timing fixes in `ep114/fix_timings.py` (rerun it after any TTS re-run, before timeline2).
 - mix_ep.py has new `toot`, `toot2`, `chuff` cues and a `chuff` bed (steam train, ep115).
 - Picking from IDEAS: skip items that would repeat a recent gag (car-carrier wagon ramp ≈ Q96 cake float / Q103 car train) and take the next fitting one; note it in IDEAS.
+
+## 44. Lessons (Dec 15, first FORMAT 3 episode ep116/Q111, built live with the user)
+- Length: even trimmed, Q111 came out 47.7 s at Kokoro speed 1.12 (`SPEED=1.12 python3 tts.py epNN`). Write shorter (wrong2/wrong3 one line each, right2-6 two to six words) to hit 40-45 s.
+- ep116 keeps its hand timing pads in `ep116/fix_timings.py` (run ONCE after tts, before timeline2 – running it twice doubles the pads).
+- DoF (BokehPass) turned the transparent 2D sky black – fixed in common.js; mix_ep.py brand() buffer was too short for the sad motif – fixed; new `vacuum` bed.
+- Examiner mascot reads well bottom-left; the red WRONG vignette + smoke can make the frame milky/pink – keep smoke light in wrong-part close-ups.

@@ -54,7 +54,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeVertices, mergeGeometries as mergeGeos } from 'three/addons/utils/BufferGeometryUtils.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 // GFX mode: outdoor sky environment, finer shadows, ambient occlusion, bloom, colour grading + vignette
 export const GFX = new URLSearchParams(location.search).has('gfx') || !!META.gfx;
 export const GFXOPT = Object.assign({ ao: true, bloom: 0, bloomThr: 0.96, bloomRad: 0.25, vignette: 0.26, sat: 1.14, contrast: 1.13, warm: 0, aoHalf: true, hemi: 0.55, sunBoost: 1.45, skyDome: false, sky2d: true, sunDir: [110, 60, 80], sunCol: '#ffd9a8', envInt: 0.7 }, META.gfxopt || {}, JSON.parse(new URLSearchParams(location.search).get('gfxopt') || '{}'));
@@ -84,7 +85,9 @@ if (GFX) {
   if (!GFXOPT.roomEnv) { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(envScene, 0.02).texture; }
   sun.shadow.mapSize.set(4096, 4096); hemi.intensity *= GFXOPT.hemi; sun.intensity *= GFXOPT.sunBoost; sun.color.set(GFXOPT.sunCol); hemi.color.set('#e4efff'); hemi.groundColor.set('#6e6a3c');
 }
-export let composer = null, aoPass = null;
+export let composer = null, aoPass = null, dofPass = null;
+// depth of field (meta.gfxopt.dof = true): call setFocus(distance m, strength 0..1) every frame in update(); strength 0 = sharp
+export function setFocus(dist, k = 1) { if (!dofPass) return; dofPass.uniforms.focus.value = dist; dofPass.uniforms.aperture.value = 0.0028 * k; dofPass.uniforms.maxblur.value = 0.009 * k; dofPass.enabled = k > 0.01; }
 if (GFX) {
   const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
   composer = new EffectComposer(renderer, rt); composer.setPixelRatio(1); composer.setSize(W, H);
@@ -97,6 +100,7 @@ if (GFX) {
       aoPass.updateGtaoMaterial({ samples: 8 }); aoPass.updatePdMaterial({ samples: 8 }); }
     composer.addPass(aoPass); }
   if (GFXOPT.bloom > 0) composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), GFXOPT.bloom, GFXOPT.bloomRad, GFXOPT.bloomThr));
+  if (GFXOPT.dof) { dofPass = new BokehPass(scene, camera, { focus: 12, aperture: 0.0025, maxblur: 0.008 }); composer.addPass(dofPass); }
   composer.addPass(new OutputPass());
 }
 // gradient sky dome tinted from the current scene.background colour (keeps per-episode day/night changes)
@@ -335,9 +339,11 @@ function carGeos() {
   b.quadraticCurveTo(1.85, 0.95, 2.1, 0.8); b.quadraticCurveTo(2.25, 0.72, 2.2, 0.48); b.lineTo(2.12, 0.30);
   b.lineTo(1.84, 0.30); b.absarc(1.38, 0.30, 0.46, 0, Math.PI, false); b.lineTo(-0.92, 0.30); b.absarc(-1.38, 0.30, 0.46, 0, Math.PI, false); b.lineTo(-2.12, 0.30);
   const body = sideExtrude(b, 1.84, 0.09, 12);
+  if (LOOK2) { const bp = body.attributes.position; for (let i = 0; i < bp.count; i++) { const y = bp.getY(i), u = clamp((y - 0.66) / 0.36, -1, 1); bp.setX(i, bp.getX(i) * (1 - 0.05 * u * u)); } body.computeVertexNormals(); }
   const gh = new THREE.Shape(); gh.moveTo(-1.3, 0.97); gh.lineTo(-0.98, 1.42); gh.quadraticCurveTo(-0.85, 1.5, -0.6, 1.5); gh.lineTo(0.42, 1.5); gh.quadraticCurveTo(0.6, 1.49, 0.7, 1.42); gh.lineTo(1.08, 0.97); gh.lineTo(-1.3, 0.97);
   const glass = sideExtrude(gh, 1.56, 0.05, 8);
-  const roofShape = roundRectShape(1.5, 1.18, 0.28); const roof = topExtrude(roofShape, 0.08, 0.03); roof.translate(0, 1.565, 0.06);
+  if (LOOK2) { const gp = glass.attributes.position; for (let i = 0; i < gp.count; i++) { const y = gp.getY(i); gp.setX(i, gp.getX(i) * lerp(1, 0.85, clamp((y - 0.97) / 0.53))); } glass.computeVertexNormals(); }
+  const roofShape = roundRectShape(1.5, 1.18, 0.28); const roof = topExtrude(roofShape, 0.08, 0.03); roof.translate(0, 1.565, 0.06); if (LOOK2) roof.scale(0.88, 1, 1);
   const lamp = new THREE.CapsuleGeometry(0.07, 0.3, 4, 8); lamp.rotateZ(Math.PI / 2);
   const bump = new THREE.BoxGeometry(1.7, 0.18, 0.18);
   CAR_GEO = { body, glass, roof, lamp, bump, grille: new THREE.BoxGeometry(0.85, 0.16, 0.05), tail: new THREE.BoxGeometry(1.45, 0.07, 0.05), mirror: new THREE.BoxGeometry(0.22, 0.12, 0.14), ind: new THREE.BoxGeometry(0.16, 0.08, 0.06) };
@@ -362,9 +368,17 @@ export function makeCar(color, opts = {}) {
   if (LOOK2) { // door seams, side skirt, chrome strip, number plates
     const seam = STD('#0d0e10', { roughness: 0.7 }), chrome = STD('#d9dde3', { metalness: 1, roughness: 0.18 }), plate = new THREE.MeshStandardMaterial({ color: '#f4f4ee', roughness: 0.5 });
     for (const s of [-1, 1]) { add(new THREE.BoxGeometry(0.012, 0.6, 0.012), seam, s * 0.925, 0.66, -0.98); add(new THREE.BoxGeometry(0.012, 0.6, 0.012), seam, s * 0.925, 0.66, 0.42);
-      add(new THREE.BoxGeometry(0.02, 0.09, 2.3), seam, s * 0.9, 0.36, -0.02); add(new THREE.BoxGeometry(0.014, 0.025, 1.9), chrome, s * 0.928, 0.93, -0.25);
+      add(new THREE.BoxGeometry(0.02, 0.09, 2.3), seam, s * 0.9, 0.36, -0.02); add(new THREE.BoxGeometry(0.014, 0.025, 1.9), chrome, s * 0.9, 0.93, -0.25);
       add(new THREE.BoxGeometry(0.014, 0.03, 0.16), seam, s * 0.93, 0.8, -0.62); add(new THREE.BoxGeometry(0.014, 0.03, 0.16), seam, s * 0.93, 0.8, 0.78); }
+    const liner = STD('#141518', { roughness: 0.85 }); const arch = new THREE.TorusGeometry(0.47, 0.05, 6, 24, Math.PI); arch.rotateY(Math.PI / 2);
+    for (const s of [-1, 1]) for (const z of [-1.38, 1.38]) add(arch, liner, s * 0.885, 0.3, z);
+    const drl = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#eaf4ff', emissiveIntensity: 1.2, toneMapped: false });
+    for (const s of [-1, 1]) { add(new THREE.BoxGeometry(0.34, 0.028, 0.03), drl, s * 0.6, 0.64, -2.19); add(new THREE.BoxGeometry(0.1, 0.06, 0.02), new THREE.MeshStandardMaterial({ color: '#b00010', roughness: 0.3 }), s * 0.72, 0.45, 2.25); }
+    add(new THREE.BoxGeometry(0.8, 0.025, 0.02), chrome, 0, 0.64, -2.235);
     add(new THREE.BoxGeometry(0.52, 0.12, 0.02), plate, 0, 0.42, -2.27); add(new THREE.BoxGeometry(0.52, 0.12, 0.02), plate, 0, 0.5, 2.25); }
+  if (LOOK2) { // lamps/bumpers/plates were buried inside the bevelled body: push everything at the ends out by 0.1 m, bigger headlights
+    for (const m of bodyG.children) { if (Math.abs(m.position.z) > 2.0) m.position.z += Math.sign(m.position.z) * 0.1; if (m.geometry === G.lamp) m.scale.set(1.25, 1.35, 1.35); }
+    hl.emissiveIntensity = 0.6; }
   const wheels = [];
   for (const [x, z] of [[-0.84, -1.38], [0.84, -1.38], [-0.84, 1.38], [0.84, 1.38]]) { const w = makeWheel(); w.position.set(x, 0.34, z); g.add(w); wheels.push(w); }
   if (opts.antenna) { const a = add(new THREE.CylinderGeometry(0.02, 0.02, 1.4, 5), trim, 0.5, 2.2, 0.9); add(new THREE.SphereGeometry(0.08, 8, 6), STD('#ff3b30'), 0.5, 2.9, 0.9); g.userData.antenna = a; }
@@ -524,6 +538,7 @@ for (const [id, s] of Object.entries(TL.segs)) {
 }
 chunks.forEach((c, i) => { c.t0 = c[0].s; c.t1 = (i + 1 < chunks.length && chunks[i + 1][0].s - c[c.length - 1].e < 0.6) ? chunks[i + 1][0].s : c[c.length - 1].e + 0.35; });
 export function captions(t, y = 1185) {
+  if (FMT3 && TL.segs.quiz && t >= TL.segs.quiz.start - 0.05 && t < S('wrong1').start - 0.1) return;
   const c = chunks.find(c => t >= c.t0 && t < c.t1); if (!c) return;
   const size = 76; ctx.save(); ctx.font = `900 ${size}px Inter`; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   const sp = ctx.measureText(' ').width; const ws = c.map(w => ctx.measureText(w.w).width); const total = ws.reduce((a, b) => a + b, 0) + sp * (c.length - 1);
@@ -594,6 +609,169 @@ export function pathLine(pointsWorld, alpha) {
   ctx.restore();
 }
 
+
+// ================= FORMAT 3 (Dec 2026): quiz A/B/C, examiner mascot, loopable ending =================
+// meta.fmt = 3, meta.quiz = { opts: ['FLOOR IT', 'HONK AT IT', 'FEED IT THE MATS'], wrong: 0, right: 2 }
+// segment 'quiz' reads "A. ... B. ... C. ..." (cards replace the captions), its gap (~2.4 s) is the comment countdown.
+export const FMT3 = META.fmt === 3;
+const QZ = META.quiz || { opts: ['?', '?', '?'], wrong: 0, right: 1 };
+const LET = ['A', 'B', 'C'];
+function letterTimes() { // start time of the spoken letters A/B/C in the quiz segment
+  const s = TL.segs.quiz; if (!s) return [0, 0, 0];
+  const out = []; let k = 0;
+  for (const w of s.words) { const c = w.w.replace(/[^A-Za-z]/g, ''); if (k < 3 && c.toUpperCase() === LET[k] && c.length === 1) { out.push(w.s); k++; } }
+  while (out.length < 3) out.push(s.start + out.length * 1.2);
+  return out;
+}
+const QT = FMT3 ? letterTimes() : [0, 0, 0];
+// ---- examiner mascot (2D, drawn in the HUD): mood 'hmm' | 'fail' | 'pass'
+export function drawExaminer(x, y, s, mood, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  const skin = '#f1c7a0', suit = '#24324f', blinkC = (t * 0.7 % 1) > 0.93;
+  const shake = mood === 'fail' ? Math.sin(t * 18) * 0.12 : 0, bob = Math.sin(t * 6) * 3;
+  // body
+  ctx.fillStyle = suit; ctx.beginPath(); ctx.moveTo(-150, 260); ctx.quadraticCurveTo(-150, 90, -60, 70); ctx.lineTo(60, 70); ctx.quadraticCurveTo(150, 90, 150, 260); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-42, 70); ctx.lineTo(0, 150); ctx.lineTo(42, 70); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#e11d2e'; ctx.beginPath(); ctx.moveTo(-10, 78); ctx.lineTo(10, 78); ctx.lineTo(16, 140); ctx.lineTo(0, 160); ctx.lineTo(-16, 140); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffd60a'; ctx.beginPath(); ctx.arc(-95, 150, 13, 0, 7); ctx.fill(); // badge
+  // clipboard (left hand)
+  ctx.save(); ctx.translate(-118, 205); ctx.rotate(-0.18);
+  ctx.fillStyle = '#9a6a3a'; rr(-62, -80, 124, 160, 12); ctx.fill(); ctx.fillStyle = '#fff'; rr(-52, -62, 104, 134, 6); ctx.fill();
+  ctx.fillStyle = '#777'; rr(-24, -90, 48, 20, 6); ctx.fill();
+  ctx.strokeStyle = '#bbb'; ctx.lineWidth = 5; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-20, -38 + i * 28); ctx.lineTo(40, -38 + i * 28); ctx.stroke(); }
+  for (let i = 0; i < 4; i++) { ctx.strokeStyle = '#999'; ctx.lineWidth = 4; ctx.strokeRect(-42, -46 + i * 28, 14, 14); }
+  if (mood === 'fail') { ctx.strokeStyle = '#e11d2e'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-40, -50); ctx.lineTo(40, 60); ctx.moveTo(40, -50); ctx.lineTo(-40, 60); ctx.stroke(); }
+  if (mood === 'pass') { ctx.strokeStyle = '#16a34a'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(-34, 4); ctx.lineTo(-6, 36); ctx.lineTo(40, -40); ctx.stroke(); }
+  ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(58, 40, 20, 0, 7); ctx.fill();
+  ctx.restore();
+  // right arm: thumbs up (pass) / pen (hmm) / hand on forehead (fail)
+  ctx.lineCap = 'round'; ctx.strokeStyle = suit; ctx.lineWidth = 46;
+  if (mood === 'pass') { ctx.beginPath(); ctx.moveTo(120, 120); ctx.quadraticCurveTo(190, 80, 185, -10 + bob); ctx.stroke();
+    ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(185, -30 + bob, 30, 0, 7); ctx.fill(); rr(172, -100 + bob, 26, 62, 13); ctx.fill(); }
+  else if (mood === 'fail') { ctx.beginPath(); ctx.moveTo(120, 120); ctx.quadraticCurveTo(170, 40, 60, -30); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.moveTo(120, 120); ctx.quadraticCurveTo(170, 150, 120, 200); ctx.stroke(); ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(110, 205, 24, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#e11d2e'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(100, 220); ctx.lineTo(70, 165); ctx.stroke(); }
+  // head
+  ctx.save(); ctx.translate(0, -40); ctx.rotate(shake + (mood === 'hmm' ? -0.08 : 0));
+  ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(-92, 10, 22, 0, 7); ctx.arc(92, 10, 22, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 0, 95, 108, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#9aa0a8'; ctx.beginPath(); ctx.ellipse(-80, -30, 26, 40, 0.3, 0, 7); ctx.ellipse(80, -30, 26, 40, -0.3, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(-28, -78, 26, 12, -0.3, 0, 7); ctx.fill();
+  // glasses + eyes
+  for (const sx of [-1, 1]) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sx * 38, -8, 30, 0, 7); ctx.fill();
+    if (blinkC) { ctx.strokeStyle = '#222'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(sx * 38 - 16, -8); ctx.lineTo(sx * 38 + 16, -8); ctx.stroke(); }
+    else { const px = mood === 'hmm' ? -6 : 0, py = mood === 'fail' ? 6 : 0; ctx.fillStyle = '#1c1c22'; ctx.beginPath(); ctx.arc(sx * 38 + px, -6 + py, 12, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sx * 38 + px + 4, -10 + py, 4, 0, 7); ctx.fill(); }
+    ctx.strokeStyle = '#222'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(sx * 38, -8, 31, 0, 7); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(-8, -10); ctx.lineTo(8, -10); ctx.stroke();
+  // eyebrows
+  ctx.strokeStyle = '#6d7178'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+  const eb = mood === 'fail' ? [[-60, -48, -18, -36], [18, -36, 60, -48]] : mood === 'pass' ? [[-62, -56, -16, -60], [16, -60, 62, -56]] : [[-62, -52, -16, -52], [16, -66, 62, -58]];
+  for (const [a, b, c, d] of eb) { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); }
+  // nose, moustache, mouth
+  ctx.fillStyle = '#e3a882'; ctx.beginPath(); ctx.ellipse(0, 26, 16, 20, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#7c8088'; ctx.beginPath(); ctx.ellipse(-24, 52, 30, 13, 0.2, 0, 7); ctx.ellipse(24, 52, 30, 13, -0.2, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#7a2b22'; ctx.lineWidth = 8;
+  ctx.beginPath(); if (mood === 'pass') ctx.arc(0, 62, 26, 0.2, Math.PI - 0.2); else if (mood === 'fail') ctx.arc(0, 92, 22, Math.PI + 0.4, -0.4); else { ctx.moveTo(-14, 76); ctx.lineTo(16, 72); } ctx.stroke();
+  if (mood === 'fail') { ctx.fillStyle = '#8fd3ff'; ctx.beginPath(); ctx.moveTo(78, -60); ctx.quadraticCurveTo(96, -30, 80, -22); ctx.quadraticCurveTo(64, -30, 78, -60); ctx.fill(); }
+  ctx.restore();
+  if (mood === 'fail') { ctx.strokeStyle = suit; ctx.lineWidth = 46; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(110, 40); ctx.lineTo(60, -95); ctx.stroke(); ctx.fillStyle = skin; ctx.beginPath(); ctx.ellipse(40, -108, 44, 26, -0.3, 0, 7); ctx.fill(); }
+  ctx.restore();
+}
+function examinerAt(t, a, b, mood, x = 230) {
+  if (t < a - 0.05 || t > b) return;
+  const inn = easeOut(clamp((t - a) / 0.35)), out = ramp(t, b - 0.35, b);
+  drawExaminer(x, 1920 - 330 * back(clamp((t - a) / 0.4)) + 420 * out, 1.0, mood, t);
+}
+function quizHud(t) {
+  const q0 = TL.segs.quiz.start, q1 = S('wrong1').start - 0.1;
+  bigText(['WHAT DO', 'YOU DO?'], 520, t, WT('hook2', 'What') - 0.05, q1, 104, i => i ? YEL : '#fff');
+  const reveal = (i) => { // after the countdown: the wrong option (wrong part) / right option (right part) keeps its card
+    return 0; };
+  for (let i = 0; i < 3; i++) {
+    const a = QT[i] - 0.08; if (t < a || t > q1) continue;
+    const k = back(clamp((t - a) / 0.35)), f = 1 - ramp(t, q1 - 0.3, q1);
+    ctx.save(); ctx.globalAlpha = f; ctx.translate(W / 2, 760 + i * 150); ctx.scale(k, k);
+    ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6; ctx.fillStyle = 'rgba(255,255,255,0.96)'; rr(-430, -60, 860, 120, 60); ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.fillStyle = [BLUE, '#ff9f0a', '#a855f7'][i]; ctx.beginPath(); ctx.arc(-370, 0, 46, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '900 58px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(LET[i], -370, 3);
+    ctx.fillStyle = '#111'; ctx.textAlign = 'left'; ctx.font = '900 54px Inter';
+    const txt = QZ.opts[i]; const mw = 700; const tw = ctx.measureText(txt).width; ctx.save(); ctx.translate(-305, 3); if (tw > mw) ctx.scale(mw / tw, 1); ctx.fillText(txt, 0, 0); ctx.restore();
+    ctx.restore();
+  }
+  // countdown after the quiz line: comment prompt + shrinking ring
+  const c0 = TL.segs.quiz.end + 0.05;
+  if (t > c0 && t < q1) {
+    const u = clamp((t - c0) / (q1 - c0)), f = win(t, c0, q1, 0.2);
+    pill('COMMENT A, B OR C 👇', W / 2, 1230, '#e11d2e', '#fff', 50, f, back(clamp((t - c0) / 0.35)));
+    ctx.save(); ctx.globalAlpha = f; ctx.translate(W / 2, 1390);
+    ctx.lineWidth = 16; ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.arc(0, 0, 62, 0, 7); ctx.stroke();
+    ctx.strokeStyle = YEL; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, 62, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - u)); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = '900 64px Inter'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 10; ctx.strokeStyle = '#000';
+    const n = String(Math.max(1, Math.ceil((1 - u) * 3))); ctx.strokeText(n, 0, 4); ctx.fillText(n, 0, 4); ctx.restore();
+  }
+}
+function standardHud3(t) {
+  const wrongA = win(t, S('wrong1').start - 0.1, tRew0, 0.3);
+  if (wrongA > 0) {
+    const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.7);
+    g.addColorStop(0, 'rgba(255,0,0,0)'); g.addColorStop(1, `rgba(190,0,0,${0.24 * wrongA})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  const tagA = win(t, 0.0, TL.segs.quiz.start, 0.3);
+  pill(`PLOT TWIST TRAFFIC  ·  Q${META.q || 1}`, W / 2, 250, 'rgba(0,0,0,0.6)', '#fff', 40, tagA);
+  if (wrongA > 0) pill(`${LET[QZ.wrong]}: ${QZ.opts[QZ.wrong]}`, W / 2, 250, RED, '#fff', 56, wrongA, back((t - S('wrong1').start) / 0.4), iconX);
+  const rightA = win(t, S('right1').start - 0.1, S('outro').start - 0.2, 0.3);
+  if (rightA > 0) pill(`${LET[QZ.right]}: ${QZ.opts[QZ.right]}`, W / 2, 250, GREEN, '#fff', 56, rightA, back((t - S('right1').start) / 0.4), iconCheck);
+  quizHud(t);
+  examinerAt(t, TL.segs.quiz.start, S('wrong1').start - 0.1, 'hmm', 190);
+  stamp('EXAM FAILED', t, WT('wrong4', 'Exam'), tRew0 + 0.1, RED);
+  examinerAt(t, WT('wrong4', 'Exam') + 0.15, tRew0 + 0.1, 'fail');
+  stamp('EXAM PASSED', t, WT('right7', 'Exam'), S('outro').start - 0.1, GREEN, -0.08);
+  examinerAt(t, WT('right7', 'Exam') + 0.15, S('outro').start - 0.1, 'pass');
+  drawConfetti(t, WT('right7', 'Exam'));
+  const oa = win(t, S('outro').start - 0.1, TOTAL + 1, 0.4);
+  if (oa > 0) {
+    const k = back((t - S('outro').start) / 0.45), nx = META.next || ['NEXT', 'EPISODE'];
+    ctx.save(); ctx.globalAlpha = oa; ctx.translate(W / 2, 560); ctx.scale(k * 0.9, k * 0.9);
+    ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 30; ctx.fillStyle = 'rgba(12,14,20,0.88)'; rr(-450, -170, 900, 340, 40); ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = YEL; ctx.font = '900 46px Inter'; ctx.fillText('NEXT EXAM QUESTION', 0, -100);
+    ctx.fillStyle = '#fff'; ctx.font = '900 72px Inter';
+    ctx.save(); const mw = Math.max(...nx.map(s => ctx.measureText(s).width)); const sc = Math.min(1, 820 / mw); ctx.scale(sc, sc);
+    ctx.fillText(nx[0], 0, -5 / sc); ctx.fillText(nx[1], 0, 80 / sc); ctx.restore(); ctx.restore();
+  }
+  // loopable: no fade from/to black (last shot should match the first shot)
+}
+// ================= camera / motion helpers =================
+export function speedLines(t, a, b, k = 1, cx = W / 2, cy = H * 0.45) { // radial streaks for fast moments
+  const f = win(t, a, b, 0.2) * k; if (f <= 0) return;
+  ctx.save(); ctx.globalAlpha = 0.55 * f; ctx.strokeStyle = '#fff'; ctx.lineCap = 'round';
+  for (let i = 0; i < 46; i++) { const an = hash(i) * Math.PI * 2, ph = (t * (2.2 + hash(i + 9) * 2) + hash(i + 4)) % 1, r0 = 380 + ph * 900, len = 120 + hash(i + 2) * 260;
+    ctx.lineWidth = 3 + hash(i + 5) * 7; ctx.beginPath(); ctx.moveTo(cx + Math.cos(an) * r0, cy + Math.sin(an) * r0); ctx.lineTo(cx + Math.cos(an) * (r0 + len), cy + Math.sin(an) * (r0 + len)); ctx.stroke(); }
+  ctx.restore();
+}
+export const punch = (t, t0, amt = 0.12, d = 0.45) => 1 - amt * Math.sin(Math.PI * clamp((t - t0) / d)) ** 2; // multiply fov: quick zoom-in punch
+export const shakeAt = (t, t0, amt = 0.25, d = 0.6) => (t < t0 || t > t0 + d) ? 0 : amt * Math.exp(-(t - t0) / (d * 0.35)); // pass as applyCam shake
+export function blinkLid(t, seed = 0, period = 3.1) { const u = ((t + hash(seed) * period) % period) / period; return u > 0.96 ? Math.sin((u - 0.96) / 0.04 * Math.PI) : 0; } // 0 open .. 1 closed
+// particle bursts as a pure function of t: list of { p:[x,y,z], t0, n, col, size, spread, up, life, grav }
+export function makeBursts(list) {
+  const tex = canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 2, 32, 32, 31); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
+  const sprites = [];
+  list.forEach((b, bi) => { for (let i = 0; i < (b.n || 14); i++) { const m = new THREE.SpriteMaterial({ map: tex, color: b.col || '#cbb89a', transparent: true, depthWrite: false, opacity: 0 }); const sp = new THREE.Sprite(m); sp.userData.noAO = true; scene.add(sp);
+    sprites.push({ sp, b, d: [(hash(bi * 97 + i) - 0.5) * 2, hash(bi * 97 + i + 50), (hash(bi * 97 + i + 99) - 0.5) * 2], k: hash(bi * 97 + i + 7) }); } });
+  return { update(t) { for (const s of sprites) { const b = s.b, u = t - b.t0, life = (b.life || 1.2) * (0.7 + 0.6 * s.k);
+    if (u < 0 || u > life) { s.sp.visible = false; continue; } s.sp.visible = true; const v = u / life, sp = b.spread || 2.2;
+    s.sp.position.set(b.p[0] + s.d[0] * sp * Math.sqrt(v), b.p[1] + s.d[1] * (b.up || 1.4) * Math.sqrt(v) - (b.grav || 0) * u * u, b.p[2] + s.d[2] * sp * Math.sqrt(v));
+    const sz = (b.size || 1.2) * (0.5 + v * 1.3); s.sp.scale.set(sz, sz, sz); s.sp.material.opacity = (b.op || 0.75) * (1 - v) * Math.min(1, u / 0.08); } } };
+}
+// grass tufts along road edges: edgeTufts(xL, xR, z0, z1, n) puts tufts just outside both road edges (road along z)
+export function edgeTufts(xL, xR, z0, z1, n = 1400, seed = 5) {
+  const g = new THREE.ConeGeometry(0.06, 0.55, 3, 1); g.translate(0, 0.27, 0); const parts = [];
+  for (let k = 0; k < 5; k++) { const c = g.clone(); c.rotateZ((k - 2) * 0.22); c.rotateY(k * 1.3); c.translate((k - 2) * 0.05, 0, ((k * 7) % 5 - 2) * 0.04); parts.push(c); }
+  const tg = mergeGeos(parts); const R = rng(seed), list = [];
+  for (let i = 0; i < n; i++) { const side = i % 2 ? xR : xL, sg = i % 2 ? 1 : -1; const off = Math.pow(R(), 1.8) * 2.4 + 0.15;
+    list.push([side + sg * off, 0, z0 + R() * (z1 - z0), R() * 6, 0.7 + R() * 0.9, 0.6 + R() * 0.9, 0.7 + R() * 0.9]); }
+  const m = instanced(tg, L('#5e9a3a'), list, false); m.userData.noAO = true; return m;
+}
+
 // ---------------- frame driver ----------------
 export function start(update, hud) {
   window.renderAt = (t, q = 0.9, clean = false) => {
@@ -614,7 +792,7 @@ export function start(update, hud) {
     gfxVignette();
     if (!clean) { rewindFx(t);
     if (!rewinding) hud(t);
-    standardHud(t);
+    if (FMT3) standardHud3(t); else standardHud(t);
     captions(t); }
     return out.toDataURL('image/jpeg', q);
   };

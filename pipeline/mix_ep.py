@@ -425,6 +425,47 @@ for blp in SC.get("bloops", []):  # [start, end, rate, gain]
     t_ = blp[0]
     while t_ < blp[1]: add(sfx, t_, bloop(), blp[3] * (0.5 + rng.random()*0.5)); t_ += rng.random() * 2 / blp[2]
 
+# ---------------- format 3: brand jingle, quiz countdown, sad trombone, ambience ----------------
+FMT3 = TL.get("meta", {}).get("fmt") == 3
+def brand(up=True, g=1.0):  # Plot Twist Traffic motif: honk-honk + bright pluck arpeggio (down + minor = failed)
+    out = np.zeros(int(1.6 * SR))
+    h = honk(2) * 0.55; out[:len(h)] += h[:len(out)]
+    notes = [72, 76, 79, 84] if up else [67, 66, 65, 64]
+    for k, n in enumerate(notes):
+        f = 440 * 2 ** ((n - 69) / 12); d = 0.5 if k < 3 else 0.9
+        if up: sig = tone(f, d, "sine", r=0.35) + 0.35 * tone(2 * f, d, "sine", r=0.2) + 0.2 * tone(3 * f, d, "sine", r=0.1)
+        else:
+            x = tt(d); vib = 1 + (0.03 * np.sin(2 * np.pi * 6 * x) if k == 3 else 0); ph = np.cumsum(f * vib) / SR
+            sig = lp(2 * (ph % 1) - 1, 1400) * np.minimum(1, x / 0.03) * np.minimum(1, (d - x) / 0.12) * 0.8
+        i = int((0.72 + k * (0.13 if up else 0.32)) * SR); seg = sig[: len(out) - i]; out[i:i + len(seg)] += seg
+    return out * g
+if FMT3:
+    add(sfx, 0.0, honk(2)[: int(0.75 * SR)] * 0.6, 0.35)                     # brand honk-honk on the very first frame
+    qz = S("quiz"); c0, c1 = qz["end"] + 0.05, S("wrong1")["start"] - 0.1
+    for k, lt in enumerate([w["s"] for w in qz["words"] if w["w"].strip(".,:!?").upper() in ("A", "B", "C") and len(w["w"].strip(".,:!?")) == 1][:3]):
+        add(sfx, lt - 0.05, pop(), 0.3)
+    tk = c0; k = 0
+    while tk < c1 - 0.15: add(sfx, tk, click(0.04, 5000 if k % 2 == 0 else 2500), 0.35); tk += 0.5; k += 1
+    add(sfx, c1 - 0.05, plink(1760), 0.4); add(sfx, c1 - 0.05, plink(2349), 0.3)
+    add(sfx, WT("wrong4", "Exam") + 0.25, brand(False), 0.32)                 # sad trombone motif
+    add(sfx, WT("right7", "Exam") + 0.25, brand(True), 0.3)                   # happy motif
+    add(sfx, S("outro")["start"] - 0.25, honk(2)[: int(0.75 * SR)], 0.2)
+    amb = TL.get("meta", {}).get("ambient", "country")
+    if amb != "none":
+        x = np.arange(N) / SR
+        wind = lp(rng.standard_normal(N), 500) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * x + 1.3) * np.sin(2 * np.pi * 0.047 * x)) * 0.9
+        sfx += wind * 0.05
+        if amb == "country":
+            tb = 0.8
+            while tb < TOTAL - 1:
+                f0 = 2800 + rng.random() * 1800
+                for j in range(2 + rng.integers(0, 3)):
+                    d = 0.07 + rng.random() * 0.05; xx = tt(d); fch = f0 * (1 + 0.25 * np.sin(np.pi * xx / d))
+                    add(sfx, tb + j * 0.11, np.sin(2 * np.pi * np.cumsum(fch) / SR) * np.sin(np.pi * xx / d), 0.025)
+                tb += 1.6 + rng.random() * 2.6
+        if amb == "town":
+            sfx += lp(rng.standard_normal(N), 180) * 0.12 * (0.7 + 0.3 * np.sin(2 * np.pi * 0.07 * x))
+
 # ---------------- music ----------------
 bpm = 104; beat = 60 / bpm
 def pluck(f, d=0.5):
@@ -517,9 +558,10 @@ for OR in ORs:
             add(music, t, pipe(n2f(mel[k % 16]), bb * 0.95), 0.42 * OG)
             t += bb; k += 1
 venv = np.convolve(np.abs(voice), np.ones(4800)/4800, mode="same")
+if FMT3: i0, i1 = int(c0 * SR), int(c1 * SR); music[i0:i1] *= 0.35
 music *= 1 - 0.55 * np.clip(venv / 0.05, 0, 1)
 sfx *= 1 - 0.45 * np.clip(venv / 0.05, 0, 1)  # keep the narrator on top
-fadeout = np.clip((TOTAL - np.arange(N)/SR) / 1.2, 0, 1)
+fadeout = np.clip((TOTAL - np.arange(N)/SR) / (0.35 if FMT3 else 1.2), 0, 1)
 mix = (voice + sfx * 0.8 + music * 0.30) * fadeout
 mix = mix / (np.abs(mix).max() + 1e-9) * 0.95
 wavfile.write(os.path.join(EP, "audio/mix.wav"), SR, (mix * 32767).astype(np.int16))

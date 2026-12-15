@@ -1,9 +1,11 @@
 # Plot Twist Traffic – state
 
-Last published Q: **110** (Q107/Q108 posted 2026-12-14; Q109 posts 2026-12-15 15:30, Q110 posts 2026-12-15 18:00)
+Last published Q: **111** (Q109/Q110 post 2026-12-15; Q111 (first FORMAT 3 episode, made live with the user on Dec 15) posts 2026-12-16 15:30 -> the Dec 15 evening run only fills 2026-12-16 18:00 with Q112)
 Note: the 2026-11-16 18:00 slot stayed empty (previous run only finished Q52; Q53 sources were lost and rebuilt on Nov 16 evening).
-Next episode folder: ep116 = Q111
-Announced in last outro (must be next video): **The vacuum cleaner at the car wash sucks up your whole car** (IDEAS Dec-13 list item 4, town/car wash)
+Next episode folder: ep117 = Q112
+Announced in last outro (must be next video): **The high-speed train opens its doors, right at your car** (IDEAS Dec-13 list item 3, railway station platform)
+FORMAT 3 from Q111 on (RUNBOOK §2b): quiz A/B/C, 35-45 s, twist visible in frame 1, loop ending, examiner mascot, LOOK2.
+VOICE: still Kokoro bm_george. User wants to pick a new ElevenLabs voice together once credits reset (Dec 18) – do not switch on your own.
 Note: pipeline/ep72_test_explainer = a Q67 TEST in a serious explainer style with an ElevenLabs voice (made 23 Nov by another session, never scheduled). The published Q67 follows the RUNBOOK (old twist style, Kokoro bm_george).
 CONTENT (user 18 Nov): fewer animals, back to crazy semi-realistic events (see RUNBOOK §2 CONTENT SWITCH, IDEAS Nov-18 list).
 STYLE: from Q34 back to the OLD opening style (no driving-tip/rule intro), see RUNBOOK §2. Opening references: ep32, ep31.

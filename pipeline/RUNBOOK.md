@@ -63,6 +63,12 @@ episodes – copy the structure of the closest one.
   shadows, AO darkening or the vignette. Fixes: raise fill (`gfxopt.hemi` 0.7–0.9), rotate `sunDir` so
   the key subject faces the sun, lower `vignette`, add a small local PointLight on the subject, or
   move the camera. Readability beats mood.
+- **LOOK2 (user, 15 Dec 2026: "realistischer", option: more out of the current pipeline):** every new episode sets
+  `"look2": true` in `meta.gfxopt` (next to the other gfxopt values). It turns on: painted cumulus clouds in the 2D sky,
+  fog tinted to the horizon colour, richer grass/asphalt textures, large-scale ground colour patches + distant hazy hills
+  (makeLandscape), lumpy round tree crowns, clear-coat car paint, door seams/side skirt/chrome strip/number plates on makeCar.
+  Switch parts off per scene with `"clouds": false` (night, space, indoor, scenes with their own clouds), `"hills": false`,
+  `"fogSky": false` (scenes that set their own fog colour). Check stills: clouds must not sit behind HUD/headline text.
 - SFX must NEVER cover the narrator. Camera smooth and wide, subject always readable; no
   flicker, no objects blocking shots (check pillars/hedges/houses in stills).
 

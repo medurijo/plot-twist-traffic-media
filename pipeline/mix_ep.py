@@ -419,7 +419,7 @@ for bed in SC.get("beds", []):
     ta = TL["segs"][a_[0]]["start"] if isinstance(a_, list) else a_; tb = TL["segs"][b_[0]]["end"] if isinstance(b_, list) else b_
     d = max(0.5, tb - ta)
     if kind == "ticker": ticker(ta, tb, g); continue
-    sig = {"lava": lambda d: lp(rng.standard_normal(int(d*SR)), 180) * 2.5, "ufo": ufo_hum, "purr": purr, "engine": lambda d: engine(d, 45, 55, 400), "march": march_bed, "clack": clack_bed, "sneak": sneak_bed, "gallop": gallop_bed, "chuff": chuff_bed, "wind": lambda d: lp(rng.standard_normal(int(d*SR)), 600) * 0.8}[kind](d)
+    sig = {"lava": lambda d: lp(rng.standard_normal(int(d*SR)), 180) * 2.5, "ufo": ufo_hum, "purr": purr, "engine": lambda d: engine(d, 45, 55, 400), "march": march_bed, "clack": clack_bed, "sneak": sneak_bed, "gallop": gallop_bed, "chuff": chuff_bed, "wind": lambda d: lp(rng.standard_normal(int(d*SR)), 600) * 0.8, "vacuum": lambda d: bp(rng.standard_normal(int(d*SR)), 500, 5000) * 0.9 + lp(2 * ((np.cumsum(np.full(int(d*SR), 185.0) * (1 + 0.01 * np.sin(2 * np.pi * 3 * tt(d)))) / SR) % 1) - 1, 1200) * 0.35}[kind](d)
     add(sfx, ta, sig * np.minimum(1, tt(d)/0.5)[:len(sig)] * np.minimum(1, (d - tt(d))/0.5)[:len(sig)], g)
 for blp in SC.get("bloops", []):  # [start, end, rate, gain]
     t_ = blp[0]
@@ -428,7 +428,7 @@ for blp in SC.get("bloops", []):  # [start, end, rate, gain]
 # ---------------- format 3: brand jingle, quiz countdown, sad trombone, ambience ----------------
 FMT3 = TL.get("meta", {}).get("fmt") == 3
 def brand(up=True, g=1.0):  # Plot Twist Traffic motif: honk-honk + bright pluck arpeggio (down + minor = failed)
-    out = np.zeros(int(1.6 * SR))
+    out = np.zeros(int(2.6 * SR))
     h = honk(2) * 0.55; out[:len(h)] += h[:len(out)]
     notes = [72, 76, 79, 84] if up else [67, 66, 65, 64]
     for k, n in enumerate(notes):

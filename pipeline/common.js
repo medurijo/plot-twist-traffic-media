@@ -100,7 +100,10 @@ if (GFX) {
       aoPass.updateGtaoMaterial({ samples: 8 }); aoPass.updatePdMaterial({ samples: 8 }); }
     composer.addPass(aoPass); }
   if (GFXOPT.bloom > 0) composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), GFXOPT.bloom, GFXOPT.bloomRad, GFXOPT.bloomThr));
-  if (GFXOPT.dof) { dofPass = new BokehPass(scene, camera, { focus: 12, aperture: 0.0025, maxblur: 0.008 }); composer.addPass(dofPass); }
+  if (GFXOPT.dof) { dofPass = new BokehPass(scene, camera, { focus: 12, aperture: 0.0025, maxblur: 0.008 });
+    // keep the alpha of the blurred colour (transparent GFX sky behind the render), the stock shader forces alpha 1 -> black sky
+    dofPass.materialBokeh.fragmentShader = dofPass.materialBokeh.fragmentShader.replace('gl_FragColor.a = 1.0;', 'gl_FragColor.a = col.a / 41.0;'); dofPass.materialBokeh.needsUpdate = true;
+    composer.addPass(dofPass); }
   composer.addPass(new OutputPass());
 }
 // gradient sky dome tinted from the current scene.background colour (keeps per-episode day/night changes)

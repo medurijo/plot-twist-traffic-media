@@ -1,0 +1,200 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 111,
+  "fmt": 3,
+  "ambient": "town",
+  "quiz": {
+   "opts": [
+    "FLOOR IT",
+    "PULL THE PLUG",
+    "FEED IT YOUR MATS"
+   ],
+   "wrong": 0,
+   "right": 2
+  },
+  "next": [
+   "THE HIGH-SPEED TRAIN",
+   "OPENS ITS DOORS AT YOUR CAR"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "sunDir": [
+    60,
+    100,
+    70
+   ],
+   "sunCol": "#fff0d8",
+   "hemi": 0.9,
+   "vignette": 0.14,
+   "contrast": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Car wash vacuum. Turbo mode. And it's sucking in your whole car.",
+   "gap": 0.25
+  },
+  {
+   "id": "hook2",
+   "text": "What do you do?",
+   "gap": 0.35
+  },
+  {
+   "id": "quiz",
+   "text": "A. Floor it. B. Pull the plug. C. Feed it your floor mats.",
+   "gap": 2.1
+  },
+  {
+   "id": "wrong1",
+   "text": "Most drivers pick A. Full throttle!",
+   "gap": 0.3
+  },
+  {
+   "id": "wrong2",
+   "text": "But the vacuum wins. Slurp! Up the hose, round and round.",
+   "gap": 0.3
+  },
+  {
+   "id": "wrong3",
+   "text": "Into the dust bag. With crumbs, a sock, and three lost coins.",
+   "gap": 0.5
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 0.8
+  },
+  {
+   "id": "right1",
+   "text": "The answer is C.",
+   "gap": 0.25
+  },
+  {
+   "id": "right2",
+   "text": "Feed it your floor mats. One. Two. Three. Four.",
+   "gap": 0.3
+  },
+  {
+   "id": "right3",
+   "text": "And the old sandwich from under the seat.",
+   "gap": 0.3
+  },
+  {
+   "id": "right4",
+   "text": "Now it's full. Burp!",
+   "gap": 0.35
+  },
+  {
+   "id": "right5",
+   "text": "It lets go, and puts you down. Gently.",
+   "gap": 0.3
+  },
+  {
+   "id": "right6",
+   "text": "The cleanest car in town.",
+   "gap": 0.4
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 0.7
+  },
+  {
+   "id": "outro",
+   "text": "Next question: the high-speed train opens its doors at your car. Follow!",
+   "gap": 0.3
+  }
+ ],
+ "cues": [
+  [
+   "wrong1",
+   "throttle",
+   "rev",
+   0.2
+  ],
+  [
+   "wrong2",
+   "Slurp",
+   "slurp",
+   0.25
+  ],
+  [
+   "wrong3",
+   "coins",
+   "plink",
+   0.2
+  ],
+  [
+   "right2",
+   "One",
+   "pop",
+   0.25
+  ],
+  [
+   "right2",
+   "Two",
+   "pop",
+   0.25
+  ],
+  [
+   "right2",
+   "Three",
+   "pop",
+   0.25
+  ],
+  [
+   "right2",
+   "Four",
+   "pop",
+   0.25
+  ],
+  [
+   "right3",
+   "sandwich",
+   "chomp",
+   0.2
+  ],
+  [
+   "right4",
+   "Burp",
+   "burp",
+   0.35
+  ],
+  [
+   "right5",
+   "Gently",
+   "ding",
+   0.15
+  ],
+  [
+   "right6",
+   "cleanest",
+   "chime",
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "vacuum",
+   0.0,
+   [
+    "wrong3"
+   ],
+   0.05
+  ],
+  [
+   "vacuum",
+   [
+    "right1"
+   ],
+   [
+    "right4"
+   ],
+   0.05
+  ]
+ ]
+}

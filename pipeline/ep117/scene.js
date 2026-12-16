@@ -1,8 +1,6 @@
-// Episode 112 (FORMAT 3): the high-speed train opens its doors on the platform - and everyone boards YOUR car.
-// quiz: A drive off / B lock the doors / C check their tickets.
-// wrong (A): full throttle -> the passengers stay hanging in the air, you shoot through the train doors, stuck crossways, 300 km/h to Paris, sideways.
-// right (C): toot toot, tickets please -> oops, wrong train -> everyone climbs out in one neat line, doors close, the train leaves on time,
-//            the conductor puts his cap on your roof. Outro: the next train rushes in (the wind blows the cap back), doors open, they all jump aboard -> first frame.
+// Episode 112 (classic format, LOOK2 graphics): dropping off a friend at the station - the high-speed train opens its doors and everyone gets into YOUR car.
+// wrong: full throttle -> the passengers stay hanging in the air, you shoot through the train doors, stuck crossways, 300 km/h to Paris, sideways.
+// right: toot toot, tickets please -> oops, wrong train -> out in one neat line, doors close, leaves on time, the conductor's cap lands on your roof.
 import {
   THREE, W, H, S, WT, TOTAL, clamp, lerp, ease, easeOut, easeIn, ramp, win, back, hash, rng, tRew0, tRew1,
   scene, camera, ctx, canvasTex, L, STD, makeCar, sun, makeLandscape, plane, box,
@@ -13,7 +11,7 @@ if (aoPass) aoPass.overrideVisibility = function () { const c = this._visibility
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z); const PI = Math.PI;
 
 // ---------------- timing ----------------
-const tOpen = WT('hook1', 'open'), tEvery = WT('hook1', 'everyone'), tWhat = WT('hook2', 'What'), tQuiz = S('quiz').start, tQ1 = S('wrong1').start - 0.1;
+const tEvery = WT('hook2', 'everyone'), tWhat = WT('hook2', 'What'), tQ1 = S('wrong1').start - 0.1;
 const tFull = WT('wrong1', 'Full'), tThrot = WT('wrong1', 'throttle'), tStraight = WT('wrong2', 'Straight'), tSqueeze = WT('wrong2', 'Squeeze'), tAnd = WT('wrong2', 'And'), tStuck = WT('wrong2', 'stuck');
 const tNext = WT('wrong3', 'Next'), tParis = WT('wrong3', 'Paris'), tThree = WT('wrong3', 'Three'), tSide = WT('wrong3', 'Sideways');
 const tToot = WT('right2', 'Toot'), tToot2 = WT('right2', 'Toot', 1), tTick = WT('right2', 'Tickets'), tCheck = WT('right3', 'check'), tOops = WT('right3', 'Oops'), tWrongT = WT('right3', 'Wrong');
@@ -25,7 +23,8 @@ const tHit = tStraight + 0.72;        // nose in the doorway
 const tPop = tSqueeze + 0.02;         // pops in crossways
 const tDep = tNext - 0.15;            // train departs (wrong)
 const tFast = tThree - 0.1;           // cut to the countryside
-const tArr0 = tOutro - 0.1, tArr1 = tOutro + 1.75, tOD = tArr1 + 0.02; // next train rolls in, doors open
+const tArr0 = WT('hook1', 'just') - 0.2, tArr1 = WT('hook1', 'in') + 0.35, tOD = WT('hook2', 'doors') + 0.1; // the train pulls in, doors open
+const HK = t => t < tWhat && t < tRew0;  // hook: arriving + boarding
 
 // ---------------- world ----------------
 scene.background = new THREE.Color('#86c3f2'); scene.fog.near = 300; scene.fog.far = 1150;
@@ -199,13 +198,13 @@ const SLOT = [
   { p: [1.42, 1.5, 0.3], ty: 'win', yaw: 0.12 }, { p: [-1.42, 1.5, 0.42], ty: 'win', yaw: -0.1 }, { p: [-1.42, 1.55, -0.42], ty: 'win', yaw: -0.15 }, { p: [0.45, 1.0, 1.72], ty: 'sit', yaw: 0.25 },
   { p: [-0.45, 0.97, -1.55], ty: 'stand', yaw: 0.2 }, { p: [0.5, 0.97, -1.5], ty: 'stand', yaw: 0.3 }, { p: [1.75, 0, -2.1], ty: 'ground', yaw: 0.2 }, { p: [-1.75, 0, -1.1], ty: 'ground', yaw: 0.6 },
 ];
-const BOARD_T = [0, 0, 0, 0, 0, 0, 0, 0, tEvery + 0.1, WT('hook1', 'boards') + 0.35, tWhat + 0.1, tWhat + 0.9]; // loop time at which walkers 8-11 are aboard
+const BOARD_T = [0, 0, 0, 0, 0, 0, 0, 0, tEvery + 1.25, tEvery + 1.7, -99, tWhat + 0.3]; // time at which walkers 8-11 are aboard
 const poly = pts => { const c = [0]; for (let i = 1; i < pts.length; i++) c.push(c[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); return { pts, c, len: c[c.length - 1] }; };
 function polyAt(p, s) { s = clamp(s, 0, p.len); let i = 1; while (i < p.c.length - 1 && p.c[i] < s) i++; const u = (s - p.c[i - 1]) / Math.max(1e-6, p.c[i] - p.c[i - 1]), a = p.pts[i - 1], b = p.pts[i]; return { x: lerp(a[0], b[0], u), z: lerp(a[1], b[1], u), yaw: Math.atan2(b[0] - a[0], b[1] - a[1]) }; }
 const VW = 2.5; // boarding walk speed
 const BPATH = { 8: poly([[-0.5, -7.9], [-0.5, -5.4], [-0.5, -3.3]]), 9: poly([[0.5, -7.9], [0.5, -5.6], [0.6, -3.2]]), 10: poly([[0.2, -8.2], [0.4, -5.6], [1.6, -3.6], [1.75, -2.1]]), 11: poly([[-0.3, -8.4], [-0.4, -5.8], [-1.8, -3.2], [-1.75, -1.1]]) };
 // leaving (right way): merge into one line at (0,-3.5)
-const EXO = [10, 9, 8, 3, 2, 0, 4, 7, 1, 5, 6, 11], VX = 6.2, M0 = tOut + 0.28, DM = 0.128;
+const EXO = [10, 9, 8, 3, 2, 0, 4, 7, 1, 5, 6, 11], VX = 6.2, M0 = tOut + 0.28, DM = 0.138;
 const EX = {}; EXO.forEach((id, k) => { const s = SLOT[id]; const left = id === 5 || id === 6 || id === 11; let g0;
   if (s.ty === 'ground') g0 = [s.p[0], s.p[2]]; else if (id === 8) g0 = [1.5, -2.6]; else if (id === 7 || id === 1) g0 = [1.0, 2.9]; else g0 = [left ? -1.8 : 1.9, clamp(s.p[2], -1.4, 2.4)];
   const MP = [2.1, -1.7]; const pts = [g0]; if (left) pts.push([-1.8, 2.9], [1.6, 2.9], [2.1, 2.2]); else if (id === 7 || id === 1) pts.push([2.1, 2.2]); pts.push(MP);
@@ -215,21 +214,22 @@ const EX = {}; EXO.forEach((id, k) => { const s = SLOT[id]; const left = id === 
 const ZIN = ZT + 0.03;
 function carZ(t, right) { if (right || t < tGo) return 0; if (t < tHit) return lerp(0, -5.9, easeIn((t - tGo) / (tHit - tGo))); if (t < tPop) return -5.9 - 0.12 * (t - tHit) / (tPop - tHit) + 0.02 * Math.sin(t * 70); const u = clamp((t - tPop) / 0.16); return lerp(-6.02, ZIN, easeOut(u)); }
 function trainX(t, right) {
-  if (t >= tOutro - 0.12) { const u = clamp((t - tArr0) / (tArr1 - tArr0)); return -150 * Math.pow(1 - u, 2.3); }
+  if (HK(t)) { const u = clamp((t - tArr0) / (tArr1 - tArr0)); return -150 * Math.pow(1 - u, 2.3); }
   if (right) { const a = Math.max(0, t - (tLeaves - 0.25)); return Math.min(400, 26 * a * a + 4 * a); }
   if (t < tDep) return 0; if (t < tFast) { const a = t - tDep; return 7 * a * a * a + 4 * a * a; } return 190 + 82 * (t - tFast);
 }
 function doorOpen(t, right) {
-  if (t >= tOutro - 0.12) return ease(ramp(t, tOD - 0.1, tOD + 0.3));
+  if (HK(t)) return ease(ramp(t, tOD - 0.1, tOD + 0.3));
   if (right) return 1 - ramp(t, tDoors + 0.02, tDoors + 0.5);
   if (t < tAnd - 0.1) return 1; const stop = 0.70; const a = t - (tAnd - 0.1); if (a < 0.22) return lerp(1, stop, a / 0.22); if (a < 0.9) return stop + 0.14 * Math.abs(Math.sin((a - 0.22) / 0.34 * PI)) * (1 - (a - 0.22) / 0.9); return stop;
 }
-// outro: they jump aboard like popcorn
-const JT = i => tOD + 0.22 + [0.0, 0.75, 0.15, 0.3, 0.45, 0.6, 0.9, 1.0][i], JD = 0.6;
-function loadAt(t, right) { let n = 0; if (t >= tOutro - 0.12) { for (let i = 0; i < 8; i++) n += ramp(t, JT(i) + JD - 0.02, JT(i) + JD + 0.12); return n; }
+// hook: they jump aboard like popcorn
+const JT = i => tEvery - 0.35 + [0.0, 0.75, 0.15, 0.3, 0.45, 0.6, 0.9, 1.0][i], JD = 0.6;
+function loadAt(t, right) { let n = 0;
   if (right) { for (const id of EXO) if (SLOT[id].ty !== 'ground') n += 1 - ramp(t, EX[id].t0, EX[id].t0 + 0.15); return n; }
-  if (t > tGo) return 10 * (1 - ramp(t, tGo, tGo + 0.15)); n = 8 + ramp(t, BOARD_T[8] - 0.02, BOARD_T[8] + 0.12) + ramp(t, BOARD_T[9] - 0.02, BOARD_T[9] + 0.12); return n; }
-function bounce(t, right) { let b = 0; const hit = (t0, a) => { const u = t - t0; if (u > 0 && u < 0.7) b += a * Math.exp(-u * 6) * Math.cos(u * 22); }; if (t >= tOutro) for (let i = 0; i < 8; i++) hit(JT(i) + JD, -0.07); else if (!right) { hit(BOARD_T[8], -0.08); hit(BOARD_T[9], -0.08); } else hit(tToot, 0.04); return b; }
+  if (t > tGo) return 10 * (1 - ramp(t, tGo, tGo + 0.15));
+  for (let i = 0; i < 8; i++) n += ramp(t, JT(i) + JD - 0.02, JT(i) + JD + 0.12); return n + ramp(t, BOARD_T[8] - 0.02, BOARD_T[8] + 0.12) + ramp(t, BOARD_T[9] - 0.02, BOARD_T[9] + 0.12); }
+function bounce(t, right) { let b = 0; const hit = (t0, a) => { const u = t - t0; if (u > 0 && u < 0.7) b += a * Math.exp(-u * 6) * Math.cos(u * 22); }; if (!right) { for (let i = 0; i < 8; i++) hit(JT(i) + JD, -0.07); hit(BOARD_T[8], -0.08); hit(BOARD_T[9], -0.08); } else hit(tToot, 0.04); return b; }
 
 // ---------------- pose people ----------------
 const _v = V3(0, 0, 0), _q = new THREE.Quaternion(), _e = new THREE.Euler();
@@ -257,9 +257,9 @@ function boardPose(i, lt) { const p = BPATH[i], TA = BOARD_T[i], hop = SLOT[i].t
 function people(t, right) {
   gt = t;
   for (let i = 0; i < 12; i++) { const u = P[i]; let o;
-    if (t >= tOutro - 0.12) { const lt = t - TOTAL;
-      if (i >= 8) { o = boardPose(i, lt); o.vis = t > tOD - 0.1; }
-      else { const a = (t - JT(i)) / JD; o = slotPose(i, t); if (a < 0) { o.vis = t > tOD - 0.1 && a > -0.9; o.pos = V3(-0.75 + (i % 4) * 0.5, 0.2, -7.4 - (i > 3 ? 0.7 : 0)); o.sit = 0; o.win = false; o.roll = 0; o.headRoll = 0; o.crate = false; o.squash = 1 - 0.2 * ramp(a, -0.5, 0); } else if (a < 1) { const st = V3(-0.75 + (i % 4) * 0.5, 0.2, -7.4 - (i > 3 ? 0.7 : 0)); const e = o.pos.clone(); o.pos.lerpVectors(st, e, a); o.pos.y += (i < 4 ? 1.9 : 2.3) * 4 * a * (1 - a) * (1 - 0.25 * a); o.crate = false; if (o.win) { o.win = a > 0.8 ? o.win : false; o.roll *= a * a; o.headRoll = 0; } o.sit = o.sit ? ramp(a, 0.5, 1) : 0; o.armL = o.armR = [2.4 + 0.3 * Math.sin(t * 20), 0]; o.tilt = 0.25 * Math.sin(a * PI); if (o.pos.z < -6.2) o.pos.y = Math.min(o.pos.y, 0.75); }
+    if (HK(t)) {
+      if (i >= 8) { o = boardPose(i, t); o.vis = i === 10 || t > tOD - 0.1; }
+      else { const a = (t - JT(i)) / JD; o = slotPose(i, t); if (a < 0) { o.vis = t > tOD - 0.1; o.pos = V3(-0.75 + (i % 4) * 0.5, 0.2, -7.4 - (i > 3 ? 0.7 : 0)); o.sit = 0; o.win = false; o.roll = 0; o.headRoll = 0; o.crate = false; o.squash = 1 - 0.2 * ramp(a, -0.5, 0); } else if (a < 1) { const st = V3(-0.75 + (i % 4) * 0.5, 0.2, -7.4 - (i > 3 ? 0.7 : 0)); const e = o.pos.clone(); o.pos.lerpVectors(st, e, a); o.pos.y += (i < 4 ? 1.9 : 2.3) * 4 * a * (1 - a) * (1 - 0.25 * a); o.crate = false; if (o.win) { o.win = a > 0.8 ? o.win : false; o.roll *= a * a; o.headRoll = 0; } o.sit = o.sit ? ramp(a, 0.5, 1) : 0; o.armL = o.armR = [2.4 + 0.3 * Math.sin(t * 20), 0]; o.tilt = 0.25 * Math.sin(a * PI); if (o.pos.z < -6.2) o.pos.y = Math.min(o.pos.y, 0.75); }
         else if (a < 1.6) o.squash = 1 - 0.22 * Math.sin((a - 1) / 0.6 * PI); } }
     else if (right) { const x = EX[i];
       if (t < x.t0) { const raise = ramp(t, S('right3').start - 0.15 + i * 0.03, tCheck + i * 0.03), shock = t > tOops - 0.08; const extra = {}; if (raise > 0) { const down = ramp(t, tWrongT + 0.5, tWrongT + 0.9) * 0.2; extra.armR = [lerp(0.3, 2.25 - down, raise), 0.45]; extra.ticket = raise > 0.3; extra.winArm = true; extra.look = shock ? -0.15 : 0.25; extra.nod = shock ? 0 : -0.3; }
@@ -279,8 +279,8 @@ function people(t, right) {
   // conductor + cap
   const home = V3(2.75, 0.03, -5.0), giv = V3(1.62, 0.03, -1.15); let c = { pos: home.clone(), yaw: 0.1 }; const onCar = () => carW(0, 1.6, 0.05);
   let capOn = 1; // 1 head, 0 car
-  if (t >= tOutro - 0.12) { const u = ramp(t, tOutro + 0.15, tOutro + 0.7); c.armR = [2.4, 0.2]; if (t > tOutro + 0.95) c.armR = null; capOn = ramp(t, tOutro + 0.25, tOutro + 0.95); c.look = -0.3 * u; if (t > tOD && t < TOTAL - 0.5) c.mood = 'shock'; if (t > TOTAL - 0.7) { c.mood = 'shock'; } c.armL = [0.5 + 1.1 * ramp(t, TOTAL - 0.6, TOTAL - 0.2), 0.3]; if (t > TOTAL - 0.6) c.armR = [0.5 + 1.1 * ramp(t, TOTAL - 0.6, TOTAL - 0.2), 0.3]; }
-  else if (right) { const tw0 = tCond - 0.75, tw1 = tCond + 0.35; if (t < tDoors - 0.3) { c.mood = 'happy'; c.armR = t > tOut ? [1.9 + 0.2 * Math.sin(t * 7), 0.4] : null; c.look = 0.2; } else if (t < tw0) { c.armR = [2.5, 0.3]; c.yaw = -2.4; c.armL = [2.5, 0.3]; c.armR = null; }
+  if (t < tGo && !right && t < tFull - 0.1) { c.armR = t < tOD ? [2.5 + 0.25 * Math.sin(t * 7), 0.2] : null; c.look = -0.15; if (t > tEvery - 0.2) { c.mood = 'shock'; c.armL = [1.5, 0.3]; c.armR = [1.5, 0.3]; } }
+  else if (right) { const tw0 = tCond - 0.75, tw1 = tCond + 0.85; if (t < tDoors - 0.3) { c.mood = 'happy'; c.armR = t > tOut ? [1.9 + 0.2 * Math.sin(t * 7), 0.4] : null; c.look = 0.2; } else if (t < tw0) { c.armR = [2.5, 0.3]; c.yaw = -2.4; c.armL = [2.5, 0.3]; c.armR = null; }
     else { const p = poly([[home.x, home.z], [2.5, -2.6], [giv.x, giv.z]]); const s = p.len * ramp(t, tw0, tw1), q = polyAt(p, s); c.pos.set(q.x, 0.03, q.z); const at = ramp(t, tw1 - 0.1, tw1 + 0.2); c.yaw = q.yaw + wrap(0.1 - q.yaw) * at; c.walk = t < tw1 ? s * 5.5 : null; const gv = ramp(t, tCap - 0.75, tCap - 0.45); capOn = 1 - ramp(t, tCap - 0.45, tCap - 0.02); c.armR = [lerp(0.2, 2.6, gv) - 1.2 * ramp(t, tCap, tCap + 0.3), 0.4]; if (t > tCap + 0.35) { c.armR = [2.35, 0.75]; } } }
   else { c.mood = 'shock'; c.armL = [1.6, 0.3]; c.armR = [1.6 + 0.2 * Math.sin(t * 8), 0.3]; if (t > tGo + 0.3) { c.yaw = -1.9; } if (t > tFast) c.vis = false; }
   pose(CON, c); CON.g.updateMatrixWorld(true); const hp = CON.head.localToWorld(V3(0, 0.2, 0)); const hq = CON.head.getWorldQuaternion(new THREE.Quaternion());
@@ -303,9 +303,8 @@ const cut = (t0, f) => [[t0, f, 'cut'], [t0 + 0.04, f]];
 const DEP = t => { const x = trainX(t, false); return [V3(-4.6, 3.8, 5.6), V3(0.2 + 15 * (1 - Math.exp(-x / 14)), 1.6, -6.0), 50]; };
 const CAM0 = [[5.3, 4.4, 10.8], [0.15, 1.65, -2.4], 48];
 const camKeys = [
-  [0.0, A(...CAM0)], [tWhat - 0.3, A([4.8, 3.9, 9.6], [0.15, 1.7, -2.0], 48)],
-  ...cut(tWhat - 0.25, A([3.6, 2.7, 7.2], [0.15, 1.75, 0], 45)), [tQuiz - 0.15, A([3.2, 2.6, 6.6], [0.15, 1.75, 0], 45)],
-  ...cut(tQuiz - 0.1, A([-5.4, 4.4, 8.2], [-0.2, 1.6, -2.0], 48)), [tQ1, A([-4.8, 4.2, 7.6], [-0.2, 1.6, -2.0], 48)],
+  [0.0, A([5.9, 4.6, 11.6], [0.0, 2.0, -2.6], 50)], [tOD - 0.1, A([5.4, 4.4, 10.8], [-0.05, 1.9, -2.4], 50)], [tWhat - 0.2, A([4.8, 3.9, 9.6], [-0.05, 1.8, -2.0], 50)],
+  ...cut(tWhat - 0.15, A([3.9, 3.1, 8.4], [0.15, 2.35, 0], 47)), [tQ1, A([3.6, 3.0, 7.7], [0.15, 2.35, 0], 47)],
   ...cut(tQ1 + 0.05, A([4.0, 1.5, 5.8], [0, 1.45, 0], 46)), [tGo - 0.1, A([3.7, 1.5, 5.5], [0, 1.45, 0], 46)],
   ...cut(tGo - 0.06, A([7.4, 4.2, 7.4], [0.2, 1.7, -2.0], 50)), [tHit, A([6.8, 3.9, 6.2], [0.2, 1.5, -3.6], 50)],
   ...cut(tHit + 0.12, A([4.0, 3.0, 0.2], [-0.2, 1.4, -6.4], 47)), [tAnd - 0.15, A([3.7, 2.8, -0.2], [-0.2, 1.4, -6.4], 46)],
@@ -317,13 +316,12 @@ const camKeys = [
   ...cut(S('right3').start - 0.1, A([3.3, 3.0, 6.4], [0, 1.95, 0], 44)), [S('right3').end, A([2.8, 2.8, 5.5], [0, 1.95, 0], 43)],
   ...cut(tOut - 0.12, A([8.6, 5.6, 4.4], [0.5, 1.0, -2.0], 50)), [tDoors - 0.15, A([8.0, 5.2, 2.8], [1.0, 1.0, -4.1], 50)],
   ...cut(tDoors - 0.1, A([4.8, 3.1, 4.0], [0.3, 1.75, -6.6], 50)), [tLeaves, A([4.6, 3.0, 3.7], [0.3, 1.75, -6.6], 50)], [tCond - 0.35, A([4.6, 3.0, 3.7], [1.3, 1.75, -6.6], 50)],
-  ...cut(tCond - 0.3, A([4.3, 2.9, 6.8], [0.65, 1.95, -0.2], 46)), [tOutro - 0.15, A([4.0, 2.8, 6.4], [0.65, 1.95, -0.2], 46)],
-  ...cut(tOutro - 0.1, A([6.6, 4.8, 12.2], [0.3, 1.8, -2.8], 47)), [TOTAL, A(...CAM0)],
+  ...cut(tCond - 0.3, A([4.3, 2.9, 6.8], [0.65, 1.95, -0.2], 46)), [tOutro - 0.15, A([4.0, 2.8, 6.4], [0.65, 1.95, -0.2], 46)], [TOTAL, A([5.0, 3.5, 8.4], [0.7, 2.5, -0.3], 47)],
 ];
 for (let i = 1; i < camKeys.length; i++) if (camKeys[i][0] < camKeys[i - 1][0]) console.warn('camKeys out of order at', i, camKeys[i][0]);
 function cam(t) {
   let i = 0; while (i < camKeys.length - 1 && camKeys[i + 1][0] <= t) i++; const a = camKeys[i], b = camKeys[Math.min(i + 1, camKeys.length - 1)];
-  const Aa = a[1](t), B = b[1](t); const v = clamp((t - a[0]) / Math.max(1e-6, b[0] - a[0])); const u = (b === a || b[2] === 'cut') ? 0 : a[0] >= tOutro - 0.2 ? v * (2 - v) : ease(v);
+  const Aa = a[1](t), B = b[1](t); const v = clamp((t - a[0]) / Math.max(1e-6, b[0] - a[0])); const u = (b === a || b[2] === 'cut') ? 0 : ease(v);
   return { p: Aa[0].lerp(B[0], u), l: Aa[1].lerp(B[1], u), fov: lerp(Aa[2], B[2], u) };
 }
 function applyC(c, t, shake) { const ph = t / TOTAL * PI * 2; camera.position.copy(c.p).add(V3(0.25 * Math.sin(ph) + shake * Math.sin(t * 61), 0.15 * Math.sin(2 * ph) + shake * Math.sin(t * 47 + 1), shake * Math.sin(t * 53 + 2))); camera.lookAt(c.l);
@@ -334,10 +332,10 @@ const fillL = new THREE.PointLight('#fff1dc', 0, 22, 1.2); scene.add(fillL);
 // ---------------- update ----------------
 let screen = {};
 function update(t) {
-  const right = isRight(t), x = trainX(t, right); TX = x; TR.position.x = x; TR.visible = !(right && t < tOutro - 0.12 && x > 330);
+  const right = isRight(t), x = trainX(t, right); TX = x; TR.position.x = x; TR.visible = !(right  && x > 330);
   EIF.visible = !right && t >= tFast; const d = doorOpen(t, right); DOORS[0].near.forEach((m, i) => { m.position.x = (i ? 1 : -1) * (DW / 2 + d * (DW - 0.04)); });
   const fo = !right && t > tPop ? 0.92 : 0; DOORS[0].far.forEach((m, i) => { m.position.x = (i ? 1 : -1) * (DW / 2 + fo * DW); m.rotation.y = fo ? (i ? -1 : 1) * 0.18 : 0; });
-  wallMain.map = right && t > tDoors - 0.15 && t < tOutro - 0.12 ? TXW[Math.floor(t * 5) % 2] : TX0;
+  wallMain.map = right && t > tDoors - 0.15  ? TXW[Math.floor(t * 5) % 2] : TX0;
   // hero
   const z = carZ(t, right), inT = !right && t >= tPop; hero.position.set(inT ? x : 0, inT ? 0.14 * ramp(t, tPop, tPop + 0.1) : 0, z); hero.rotation.set(0, 0, 0);
   const rv = !right && t > tFull - 0.05 && t < tPop, ld = loadAt(t, right), bn = bounce(t, right); const sag = -0.012 * ld + bn;
@@ -348,14 +346,14 @@ function update(t) {
   const hz = !right && t > tAnd - 0.1 && Math.floor(t * 2.6) % 2 === 0; hero.userData.bl.L.emissiveIntensity = hero.userData.bl.R.emissiveIntensity = hz ? 3 : 0;
   hero.userData.hl.emissiveIntensity = inT ? 2.2 : right && (Math.abs(t - tToot - 0.1) < 0.14 || Math.abs(t - tToot2 - 0.1) < 0.14) ? 3 : 0.6; hero.updateMatrixWorld(true);
   // conductor arm
-  const ar = right && t < tOutro - 0.12 ? ramp(t, tTick - 0.25, tTick + 0.05) * (1 - ramp(t, tOut + 0.1, tOut + 0.5)) : 0; ARM.visible = ar > 0.02; ARM.scale.setScalar(0.3 + 1.0 * ar); ARM.rotation.set(0.1 * Math.sin(t * 6), 0.4, -0.42 - 0.9 * (1 - ar)); const ckl = Math.abs(Math.sin((t - tTick) * 9)); PUN.forEach(p => p.rotation.z = -p.userData.s * 0.25 * ckl);
+  const ar = right  ? ramp(t, tTick - 0.25, tTick + 0.05) * (1 - ramp(t, tOut + 0.1, tOut + 0.5)) : 0; ARM.visible = ar > 0.02; ARM.scale.setScalar(0.3 + 1.0 * ar); ARM.rotation.set(0.1 * Math.sin(t * 6), 0.4, -0.42 - 0.9 * (1 - ar)); const ckl = Math.abs(Math.sin((t - tTick) * 9)); PUN.forEach(p => p.rotation.z = -p.userData.s * 0.25 * ckl);
   people(t, right); BURSTS.update(right || t < tRew0 ? t : -9);
   // camera
   const cc = cam(t); camera.fov = cc.fov * (!right ? punch(t, tPop - 0.03, 0.16) * punch(t, tSide - 0.1, 0.08) * (t < 1 ? 1 : punch(t, tEvery, 0.05)) : punch(t, tToot, 0.06, 0.25) * punch(t, tToot2, 0.06, 0.25) * punch(t, tOops - 0.05, 0.12)); camera.updateProjectionMatrix();
-  const shake = right ? (t > tOutro - 0.12 ? 0.05 * win(t, tOutro, tArr1 - 0.3, 0.3) : shakeAt(t, tCap, 0.05, 0.3)) : shakeAt(t, tHit, 0.12, 0.4) + shakeAt(t, tPop, 0.25, 0.6) + (t > tFast ? 0.025 : 0) + (rv && t < tGo ? 0.02 : 0);
+  const shake = right ? shakeAt(t, tCap, 0.05, 0.3) : 0.035 * win(t, tArr0 + 0.3, tArr1 - 0.2, 0.4) + shakeAt(t, tHit, 0.12, 0.4) + shakeAt(t, tPop, 0.25, 0.6) + (t > tFast ? 0.025 : 0) + (rv && t < tGo ? 0.02 : 0);
   applyC(cc, t, shake); camera.updateMatrixWorld(true);
   const dark = !right && ((t > tAnd && t < tDep) || t > tSide - 0.16); fillL.intensity = dark ? 60 : 0; fillL.position.set(x + 3.5, 4.2, -15);
-  if (!right && t > tWhat - 0.25 && t < tQuiz - 0.1) setFocus(camera.position.distanceTo(V3(0, 1.8, 0.6)), 0.55); else if (right && t > S('right3').start - 0.1 && t < tOut - 0.12) setFocus(camera.position.distanceTo(V3(0, 1.9, 0.6)), 0.55); else if (right && t > tCond - 0.3 && t < tOutro - 0.1) setFocus(camera.position.distanceTo(V3(0, 1.5, 0.3)), 0.5); else setFocus(10, 0);
+  if (!right && t > tWhat - 0.15 && t < tQ1) setFocus(camera.position.distanceTo(V3(0, 1.8, 0.6)), 0.55); else if (right && t > S('right3').start - 0.1 && t < tOut - 0.12) setFocus(camera.position.distanceTo(V3(0, 1.9, 0.6)), 0.55); else if (right && t > tCond - 0.3 && t < tOutro - 0.1) setFocus(camera.position.distanceTo(V3(0, 1.5, 0.3)), 0.5); else setFocus(10, 0);
   screen = { arm: project(ARM.getWorldPosition(V3(0, 0, 0)).add(V3(0.5, 1.75, 0))), con: project(CON.g.position.clone().add(V3(0, 2.3, 0))), car: project(V3(hero.position.x, 1.7, hero.position.z)), eif: project(EIF.position.clone().add(V3(0, 130, 0))), kid: project(P[3].g.position.clone().add(V3(0, 1.6, 0))), nose: project(V3(x, 1.2, -10)) };
 }
 
@@ -368,7 +366,7 @@ function bubble(text, p, a, b, size = 46) { if (!p || !p.ok) return; const f = w
   ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 2); ctx.restore(); }
 function hud(t) {
   gT = t; const right = isRight(t);
-  if (t < tWhat && t < tRew0) pill('YOUR CAR: FULLY BOARDED', W / 2, 400, '#e65100', '#fff', 48, t < 0.05 ? 1 : win(t, -0.5, tWhat - 0.2, 0.2), 1, iconWarn);
+  P_('YOUR CAR: FULLY BOARDED', '#e65100', tEvery + 0.9, tWhat - 0.1, 48, iconWarn);
   if (!right && t < tRew0) {
     floatText('VROOOM!', W / 2 + 60, 560, t, tFull + 0.05, tGo - 0.1, 120, YEL, -0.08);
     floatText('HUH?', W / 2 - 150, 620, t, tGo + 0.3, tHit + 0.1, 100, '#ffffff', -0.08);

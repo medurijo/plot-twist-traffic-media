@@ -83,7 +83,7 @@ User: "Du solltest nichts an der Art Video aendern, nur die Grafik. Also nicht d
 - The KIND of video stays exactly as it was up to Q110 (reference for structure/pacing: pipeline/ep115, ep114, ep108): hook1 everyday line -> hook2 twist + "What do you do?" -> wrong1-4 -> rewind -> right1-7 -> outro "Next exam question: ... Follow, so you don't miss it.", ~55-70 s, same voice.
 - Do NOT use: `meta.fmt = 3`, `meta.quiz` / a quiz segment / A-B-C cards / "COMMENT A, B OR C", countdown, examiner mascot, brand jingle, loop ending, shortened 35-45 s scripts, "The answer is C.". Post text: "Would you have passed? Comment your answer" (no A/B/C); thumbnail without "A, B OR C?".
 - ONLY the graphics get better, in every episode: `meta.gfxopt.look2 = true` (+ `"dof": true` for close-ups), the LOOK2 car model, detailed sets and characters (ep117 crowd/train), and these common.js helpers where they fit: `punch(t, t0)`, `shakeAt(t, t0)`, `speedLines(t, a, b)`, `makeBursts([...])`, `setFocus(dist, k)`, `edgeTufts(xL, xR, z0, z1)`, `blinkLid(t, seed)`; squash & stretch and changing faces on reactions.
-- ep116 and the first ep117 version were FORMAT 3; use them only as a reference for graphics/helpers, not for structure, HUD or script. Any later mention of FORMAT 3 in the lessons/IDEAS/STATE is history.
+- REFERENCE for this mix: pipeline/ep117 (Q112, rebuilt: classic script/HUD + new graphics, 54 s). ep116 was FORMAT 3; use it only for graphics/helpers, not for structure, HUD or script. Any later mention of FORMAT 3 in the lessons/IDEAS/STATE is history.
 - Do not change the kind of video again without the user asking for it.
 
 ## 3. Build an episode (commands from /home/claude/fahrschule)

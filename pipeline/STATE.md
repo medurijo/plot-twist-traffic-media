@@ -1,6 +1,6 @@
 # Plot Twist Traffic – state
 
-Last published Q: **112** (Q111 posts 2026-12-16 15:30, Q112 posts 2026-12-16 18:00; the Dec 15 evening run made only Q112 because 15:30 was already filled with Q111)
+Last published Q: **112** (Q111 posts 2026-12-16 15:30, Q112 was rebuilt on Dec 16 in the CLASSIC format at the user's request and posts 2026-12-16 18:30; the Dec 15 evening run made only Q112 because 15:30 was already filled with Q111)
 Note: the 2026-11-16 18:00 slot stayed empty (previous run only finished Q52; Q53 sources were lost and rebuilt on Nov 16 evening).
 Next episode folder: ep118 = Q113
 Announced in last outro (must be next video): **The cargo plane takes off, with your car on the ramp** (IDEAS Dec-15 list item 1)
@@ -191,4 +191,4 @@ Schedule: every day 15:30 + 18:00 Europe/Berlin. Daily run produces the NEXT day
 - ep114 | Q109 | Then, a shadow. A hot-air balloon lands, right on your roof. And takes off again. With you. What do you do?
 - ep115 | Q110 | Then a bell rings. The bridge starts to turn. And a steam train comes puffing straight at you. What do you do?
 - ep116 | Q111 | (FORMAT 3) The car wash vacuum. Turbo mode. And now it's sucking in your whole car. What do you do? A. Floor it. B. Pull the plug. C. Feed it your floor mats.
-- ep117 | Q112 | (FORMAT 3) The train doors open. And everyone boards your car. What do you do? A. Drive off. B. Lock the doors. C. Check their tickets.
+- ep117 | Q112 | (classic + LOOK2) The doors open. And everyone gets into your car. Everyone. What do you do?

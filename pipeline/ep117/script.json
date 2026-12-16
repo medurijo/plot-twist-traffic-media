@@ -2,17 +2,6 @@
  "voice": "bm_george",
  "meta": {
   "q": 112,
-  "fmt": 3,
-  "ambient": "town",
-  "quiz": {
-   "opts": [
-    "DRIVE OFF",
-    "LOCK THE DOORS",
-    "CHECK THEIR TICKETS"
-   ],
-   "wrong": 0,
-   "right": 2
-  },
   "next": [
    "THE CARGO PLANE TAKES OFF",
    "WITH YOUR CAR ON THE RAMP"
@@ -35,108 +24,76 @@
  "segments": [
   {
    "id": "hook1",
-   "text": "The train doors open. And everyone boards your car.",
-   "gap": 0.25
+   "text": "You're at the station, just dropping off a friend. The high-speed train pulls in.",
+   "gap": 0.3
   },
   {
    "id": "hook2",
-   "text": "What do you do?",
-   "gap": 0.35
-  },
-  {
-   "id": "quiz",
-   "text": "A. Drive off. B. Lock the doors. C. Check their tickets.",
-   "gap": 2.1
+   "text": "The doors open. And everyone gets into your car. Everyone. What do you do?",
+   "gap": 0.9
   },
   {
    "id": "wrong1",
-   "text": "Most drivers pick A. Full throttle!",
-   "gap": 0.3
+   "text": "Most drivers think: just drive off! Full throttle!",
+   "gap": 0.35
   },
   {
    "id": "wrong2",
    "text": "Straight into the train. Squeeze! And now you're stuck.",
-   "gap": 0.3
+   "gap": 0.35
   },
   {
    "id": "wrong3",
    "text": "Next stop: Paris. Three hundred kilometres an hour. Sideways.",
-   "gap": 0.5
+   "gap": 0.7
   },
   {
    "id": "wrong4",
    "text": "Exam failed.",
-   "gap": 0.8
+   "gap": 1.1
   },
   {
    "id": "right1",
-   "text": "The answer is C.",
-   "gap": 0.25
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
   },
   {
    "id": "right2",
    "text": "Toot toot! Tickets, please!",
-   "gap": 0.35
+   "gap": 0.5
   },
   {
    "id": "right3",
    "text": "They all check. Oops. Wrong train.",
-   "gap": 0.3
+   "gap": 0.5
   },
   {
    "id": "right4",
    "text": "So out they climb. In one neat line.",
-   "gap": 0.5
+   "gap": 1.0
   },
   {
    "id": "right5",
    "text": "Doors close. And it even leaves on time!",
-   "gap": 0.3
+   "gap": 0.5
   },
   {
    "id": "right6",
-   "text": "The conductor gives you his cap.",
-   "gap": 0.4
+   "text": "The conductor is so impressed, he gives you his cap.",
+   "gap": 0.6
   },
   {
    "id": "right7",
    "text": "Exam passed.",
-   "gap": 0.7
+   "gap": 1.2
   },
   {
    "id": "outro",
-   "text": "Next question: the cargo plane takes off, with your car on the ramp. Follow!",
-   "gap": 0.3
+   "text": "Next exam question: the cargo plane takes off, with your car on the ramp. Follow, so you don't miss it.",
+   "gap": 1.1
   }
  ],
  "cues": [
-  [
-   "hook1",
-   "doors",
-   "hiss",
-   0.12,
-   -0.5
-  ],
-  [
-   "hook1",
-   "everyone",
-   "boing",
-   0.14,
-   0.1
-  ],
-  [
-   "hook1",
-   "boards",
-   "boing",
-   0.14,
-   0.35
-  ],
-  [
-   "hook2",
-   "What",
-   "pop",
-   0.15
-  ],
   [
    "wrong1",
    "Full",
@@ -305,45 +262,81 @@
    0.15
   ],
   [
-   "outro",
-   "Next",
+   "hook1",
+   "high-speed",
    "whoosh",
-   0.22,
+   0.2,
+   -0.3
+  ],
+  [
+   "hook1",
+   "in",
+   "squeak",
+   0.06
+  ],
+  [
+   "hook2",
+   "doors",
+   "hiss",
+   0.14,
+   0.1
+  ],
+  [
+   "hook2",
+   "everyone",
+   "pop",
+   0.16,
+   -0.3
+  ],
+  [
+   "hook2",
+   "everyone",
+   "pop",
+   0.16,
+   0
+  ],
+  [
+   "hook2",
+   "everyone",
+   "pop",
+   0.16,
    0.3
   ],
   [
-   "outro",
-   "takes",
-   "hiss",
-   0.1,
-   -0.15
+   "hook2",
+   "everyone",
+   "pop",
+   0.16,
+   0.6
   ],
   [
-   "outro",
-   "off",
-   "pop",
-   0.14
+   "hook2",
+   "everyone",
+   "boing",
+   0.12,
+   1.25
   ],
   [
-   "outro",
-   "with",
-   "pop",
-   0.14
+   "hook2",
+   "everyone",
+   "boing",
+   0.12,
+   1.7
   ],
   [
-   "outro",
-   "car",
-   "pop",
-   0.14
-  ],
-  [
-   "outro",
-   "ramp",
-   "pop",
-   0.14
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
   ]
  ],
  "beds": [
+  [
+   "clack",
+   0.6,
+   4.6,
+   0.1
+  ],
   [
    "clack",
    [

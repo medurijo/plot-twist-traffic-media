@@ -78,23 +78,13 @@ episodes – copy the structure of the closest one.
   Default = event/object/weather/vehicle twist, NOT an animal. An animal episode is allowed only occasionally
   (at most ~1 in 4), never two in a row. Old-style one-line twist opening (see above) stays.
 
-## 2b. FORMAT 3 (user, 15 Dec 2026: "mach alles davon") – binding for every new episode from Q111
-Goal: better retention + comments. Reference episode: pipeline/ep116 (Q111 car wash vacuum).
-- `meta.fmt = 3`, `meta.gfxopt.look2 = true` (+ `"dof": true` when there are close-ups), `meta.ambient` = "country" | "town" | "none".
-- `meta.quiz = {"opts": ["FLOOR IT", "PULL THE PLUG", "FEED IT THE MATS"], "wrong": 0, "right": 2}` – short option texts (<= ~22 chars).
-- LENGTH 35–45 s (hard max 48 s). Segments (ids are fixed, keep all of them):
-  hook1 = ONE line, and the absurd twist is ALREADY VISIBLE in the very first frame (no calm establishing shot, no "Sunday morning…");
-  hook2 = 1 short line ending in "What do you do?";
-  quiz = "A. … B. … C. …" (spoken letters as single words; cards replace captions), gap ~2.4 s = comment countdown (3-2-1 ring, "COMMENT A, B OR C");
-  wrong1 = "Most drivers pick A." (+ the action), wrong2/wrong3 = 1–2 short lines each, wrong4 = "Exam failed.";
-  right1 = "Here's how you do it properly." (or "The answer is C."), right2–right6 = very short lines (some may be 2–4 words), right7 = "Exam passed.";
-  outro = "Next question: <next>. Follow!" (short).
-- The wrong part shows option `wrong`, the right part option `right` (pills are automatic). The right option must be the absurd-charming one.
-- LOOP: the last shot (outro) repeats the composition of the first frame (same camera, same place) so the video loops seamlessly; there is no fade to/from black in fmt 3.
-- Examiner mascot (2D, automatic): appears at the quiz (hmm), "Exam failed" (head shake, red X) and "Exam passed" (thumbs up). Keep the bottom-left ~420x520 px free at those moments (no gag props there).
-- Mix (automatic in fmt 3): brand honk-honk on frame 1, pops on A/B/C, tick-tock countdown, sad-trombone / happy brand motif after the stamps, wind (+ birds for country, traffic hum for town).
-- Motion & detail helpers in common.js (use several per episode): `punch(t, t0)` (multiply fov: zoom punch on the gag word), `shakeAt(t, t0)` (pass as applyCam shake), `speedLines(t, a, b)` (HUD, fast moments), `makeBursts([{p, t0, n, col, size, spread, up, life, grav}])` (dust/smoke/sparkle puffs, call `.update(t)`), `setFocus(dist, k)` (depth of field on close-ups, k 0 = sharp; needs gfxopt.dof), `edgeTufts(xL, xR, z0, z1)` (grass tufts along a road along z), `blinkLid(t, seed)` (character blinks: 0 open..1 closed). Characters: blink + eyebrow/mouth changes on reactions, squash & stretch on jumps/scares.
-- makeCar in LOOK2 = upgraded model (tapered body/glasshouse, headlights + DRL, grille, wheel-arch liners, seams, plates, tail bar). Same API as before.
+## 2b. CLASSIC FORMAT + BETTER GRAPHICS (user, 16 Dec 2026, binding; replaces the withdrawn "FORMAT 3")
+User: "Du solltest nichts an der Art Video aendern, nur die Grafik. Also nicht diese Abstimmung am Anfang zum Beispiel."
+- The KIND of video stays exactly as it was up to Q110 (reference for structure/pacing: pipeline/ep115, ep114, ep108): hook1 everyday line -> hook2 twist + "What do you do?" -> wrong1-4 -> rewind -> right1-7 -> outro "Next exam question: ... Follow, so you don't miss it.", ~55-70 s, same voice.
+- Do NOT use: `meta.fmt = 3`, `meta.quiz` / a quiz segment / A-B-C cards / "COMMENT A, B OR C", countdown, examiner mascot, brand jingle, loop ending, shortened 35-45 s scripts, "The answer is C.". Post text: "Would you have passed? Comment your answer" (no A/B/C); thumbnail without "A, B OR C?".
+- ONLY the graphics get better, in every episode: `meta.gfxopt.look2 = true` (+ `"dof": true` for close-ups), the LOOK2 car model, detailed sets and characters (ep117 crowd/train), and these common.js helpers where they fit: `punch(t, t0)`, `shakeAt(t, t0)`, `speedLines(t, a, b)`, `makeBursts([...])`, `setFocus(dist, k)`, `edgeTufts(xL, xR, z0, z1)`, `blinkLid(t, seed)`; squash & stretch and changing faces on reactions.
+- ep116 and the first ep117 version were FORMAT 3; use them only as a reference for graphics/helpers, not for structure, HUD or script. Any later mention of FORMAT 3 in the lessons/IDEAS/STATE is history.
+- Do not change the kind of video again without the user asking for it.
 
 ## 3. Build an episode (commands from /home/claude/fahrschule)
 1. `mkdir epNN && cp ep38/scene.html epNN/` ; write `epNN/script.json`

@@ -335,7 +335,7 @@ Remaining order: Dec-13 item 4 car wash vacuum (announced), item 2 level crossin
 
 Done (Dec 15 run, posting Dec 16 18:00): Q112 high-speed train opens its doors, everyone boards your car (Dec-13 item 3) (ep117). Q112 announces next: the cargo plane takes off with your car on the ramp (Dec-15 item 1).
 
-## New list (Dec 15, FORMAT 3: the twist must be readable in frame 1; Q103 car train 15k -> YOU on/in a BIG moving vehicle first, never two of the same category in a row)
+## New list (Dec 15; classic format, see RUNBOOK 2b; Q103 car train 15k -> YOU on/in a BIG moving vehicle first, never two of the same category in a row)
 1. Airport - the cargo plane takes off with your car on its open ramp (announced). Wrong idea: floor it off the ramp -> parachute/cow pasture/lands on another plane; right idea: handbrake, you're the last row -> stewardess, tomato juice, holiday island
 2. Town - the giant ferris wheel breaks loose and rolls down the road at you (one giant thing, instant threat; a gondola scoops you up)
 3. Railway - level crossing: the goods train's crane loads your car onto a wagon / the snow-plough train (keep away from Q96/Q103/Q112)

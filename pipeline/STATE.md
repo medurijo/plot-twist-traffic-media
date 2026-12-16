@@ -4,7 +4,7 @@ Last published Q: **112** (Q111 posts 2026-12-16 15:30, Q112 posts 2026-12-16 18
 Note: the 2026-11-16 18:00 slot stayed empty (previous run only finished Q52; Q53 sources were lost and rebuilt on Nov 16 evening).
 Next episode folder: ep118 = Q113
 Announced in last outro (must be next video): **The cargo plane takes off, with your car on the ramp** (IDEAS Dec-15 list item 1)
-FORMAT 3 from Q111 on (RUNBOOK §2b): quiz A/B/C, 35-45 s, twist visible in frame 1, loop ending, examiner mascot, LOOK2.
+FORMAT: CLASSIC structure as up to Q110 (user 16 Dec: no A/B/C quiz, nothing about the kind of video changes) + better graphics (LOOK2). FORMAT 3 is withdrawn, see RUNBOOK 2b.
 VOICE: still Kokoro bm_george. User wants to pick a new ElevenLabs voice together once credits reset (Dec 18) – do not switch on your own.
 Note: pipeline/ep72_test_explainer = a Q67 TEST in a serious explainer style with an ElevenLabs voice (made 23 Nov by another session, never scheduled). The published Q67 follows the RUNBOOK (old twist style, Kokoro bm_george).
 CONTENT (user 18 Nov): fewer animals, back to crazy semi-realistic events (see RUNBOOK §2 CONTENT SWITCH, IDEAS Nov-18 list).

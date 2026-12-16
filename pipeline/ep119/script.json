@@ -1,0 +1,365 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 114,
+  "next": [
+   "YOUR FERRY STARTS TO DIVE",
+   "IT'S A SUBMARINE"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true, "hills": false,
+   "sunDir": [
+    -70,
+    80,
+    60
+   ],
+   "sunCol": "#ffe9c4",
+   "hemi": 0.95,
+   "vignette": 0.14,
+   "contrast": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Sunday drive along the seafront. Sea on the left. Big wheel on the right.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "Then, ping! One gondola drops off. The big wheel breaks loose. And rolls straight at you. What do you do?",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong1",
+   "text": "Easy. Reverse! Full throttle!",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong2",
+   "text": "But the wheel is faster. Clonk! A gondola scoops you up. Over the top!",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong3",
+   "text": "And it drops you in the giant ice-cream cone. Flavour of the day: car.",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 1.1
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Stop. Handbrake. And look closely: one gondola is missing.",
+   "gap": 0.45
+  },
+  {
+   "id": "right3",
+   "text": "So stay exactly in the middle. And don't move.",
+   "gap": 2.2
+  },
+  {
+   "id": "right4",
+   "text": "Not a scratch.",
+   "gap": 0.7
+  },
+  {
+   "id": "right5",
+   "text": "The wheel rolls down the beach, into the sea. And stops right where the view is best. Another round, please!",
+   "gap": 0.6
+  },
+  {
+   "id": "right6",
+   "text": "And the missing gondola? That one's yours.",
+   "gap": 0.8
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.2
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: your car ferry starts to dive. It's a submarine. Follow, so you don't miss it.",
+   "gap": 1.1
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "Sea",
+   "waves",
+   0.12,
+   -0.3
+  ],
+  [
+   "hook1",
+   "Big",
+   "chime",
+   0.1
+  ],
+  [
+   "hook2",
+   "ping",
+   "ding",
+   0.35
+  ],
+  [
+   "hook2",
+   "ping",
+   "clang",
+   0.12,
+   0.02
+  ],
+  [
+   "hook2",
+   "drops",
+   "tilt",
+   0.1
+  ],
+  [
+   "hook2",
+   "off",
+   "thud",
+   0.4,
+   0.12
+  ],
+  [
+   "hook2",
+   "off",
+   "boing",
+   0.14,
+   0.2
+  ],
+  [
+   "hook2",
+   "breaks",
+   "crack",
+   0.3
+  ],
+  [
+   "hook2",
+   "loose",
+   "thud",
+   0.5,
+   0.12
+  ],
+  [
+   "hook2",
+   "rolls",
+   "whoosh",
+   0.25
+  ],
+  [
+   "hook2",
+   "What",
+   "thud",
+   0.2,
+   -0.1
+  ],
+  [
+   "wrong1",
+   "Full",
+   "rev",
+   0.25
+  ],
+  [
+   "wrong2",
+   "But",
+   "whoosh",
+   0.25
+  ],
+  [
+   "wrong2",
+   "Clonk",
+   "clang",
+   0.3
+  ],
+  [
+   "wrong2",
+   "Clonk",
+   "thud",
+   0.4
+  ],
+  [
+   "wrong2",
+   "scoops",
+   "whoosh",
+   0.2
+  ],
+  [
+   "wrong2",
+   "Over",
+   "tilt",
+   0.16
+  ],
+  [
+   "wrong3",
+   "drops",
+   "whoosh",
+   0.3
+  ],
+  [
+   "wrong3",
+   "cone",
+   "splat",
+   0.5,
+   0.1
+  ],
+  [
+   "wrong3",
+   "Flavour",
+   "jingle",
+   0.1,
+   0.1
+  ],
+  [
+   "wrong3",
+   "car",
+   "pop",
+   0.35,
+   0.5
+  ],
+  [
+   "wrong3",
+   "car",
+   "ding",
+   0.2,
+   0.55
+  ],
+  [
+   "right2",
+   "Stop",
+   "squeak",
+   0.12
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "pop",
+   0.3
+  ],
+  [
+   "right2",
+   "one",
+   "chime",
+   0.16
+  ],
+  [
+   "right3",
+   "move",
+   "whoosh",
+   0.35,
+   0.5
+  ],
+  [
+   "right3",
+   "move",
+   "thud",
+   0.3,
+   0.35
+  ],
+  [
+   "right3",
+   "move",
+   "thud",
+   0.35,
+   1.75
+  ],
+  [
+   "right3",
+   "move",
+   "clang",
+   0.06,
+   1.2
+  ],
+  [
+   "right4",
+   "Not",
+   "chime",
+   0.16,
+   0.1
+  ],
+  [
+   "right5",
+   "rolls",
+   "whoosh",
+   0.2
+  ],
+  [
+   "right5",
+   "sea",
+   "splat",
+   0.3,
+   0.2
+  ],
+  [
+   "right5",
+   "sea",
+   "waves",
+   0.16,
+   0.1
+  ],
+  [
+   "right5",
+   "Another",
+   "crowd",
+   0.2,
+   -0.2
+  ],
+  [
+   "right6",
+   "That",
+   "whoosh",
+   0.2,
+   -0.1
+  ],
+  [
+   "right6",
+   "yours",
+   "thud",
+   0.35,
+   0
+  ],
+  [
+   "right6",
+   "yours",
+   "boing",
+   0.14,
+   0.05
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "engine",
+   0.2,
+   4.6,
+   0.1
+  ],
+  [
+   "clack",
+   [
+    "right2"
+   ],
+   [
+    "right2"
+   ],
+   0.05
+  ]
+ ]
+}

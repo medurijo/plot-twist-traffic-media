@@ -1,0 +1,436 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 113,
+  "next": [
+   "THE BIG WHEEL BREAKS LOOSE",
+   "AND ROLLS STRAIGHT AT YOU"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "sunDir": [
+    38,
+    52,
+    -85
+   ],
+   "sunCol": "#fff0d8",
+   "hemi": 0.95,
+   "vignette": 0.14,
+   "contrast": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "No ferry to the island today. So your car flies cargo. You reverse up the ramp.",
+   "gap": 0.3
+  },
+  {
+   "id": "hook2",
+   "text": "Then the engines roar. The plane takes off. And you're still on the ramp. What do you do?",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong1",
+   "text": "Easy. Full throttle, off the ramp!",
+   "gap": 0.75
+  },
+  {
+   "id": "wrong2",
+   "text": "But a strap catches your bumper. And now you're water-skiing. Backwards. At three hundred kilometres an hour.",
+   "gap": 0.7
+  },
+  {
+   "id": "wrong3",
+   "text": "Then the strap snaps. And you end up in lost luggage.",
+   "gap": 1.3
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 1.1
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Handbrake. Engine off. Hazards on.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "The loadmaster turns round. Oh! A passenger. Click, click. Strapped in.",
+   "gap": 0.6
+  },
+  {
+   "id": "right4",
+   "text": "And now you have the best window seat in the world.",
+   "gap": 1.5
+  },
+  {
+   "id": "right5",
+   "text": "Tomato juice? With ice, of course.",
+   "gap": 0.8
+  },
+  {
+   "id": "right6",
+   "text": "Touchdown. Ramp down. And you roll straight onto the beach.",
+   "gap": 0.9
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.2
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the big wheel breaks loose, and rolls straight at you. Follow, so you don't miss it.",
+   "gap": 1.1
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "You",
+   "beep",
+   0.06,
+   0.15
+  ],
+  [
+   "hook1",
+   "You",
+   "beep",
+   0.06,
+   0.75
+  ],
+  [
+   "hook2",
+   "roar",
+   "jet",
+   0.14,
+   -0.6
+  ],
+  [
+   "hook2",
+   "takes",
+   "whoosh",
+   0.25,
+   -0.1
+  ],
+  [
+   "hook2",
+   "still",
+   "boing",
+   0.14,
+   0.1
+  ],
+  [
+   "wrong1",
+   "Full",
+   "rev",
+   0.22
+  ],
+  [
+   "wrong1",
+   "off",
+   "whoosh",
+   0.25,
+   0.05
+  ],
+  [
+   "wrong1",
+   "ramp",
+   "tilt",
+   0.16,
+   0.5
+  ],
+  [
+   "wrong2",
+   "strap",
+   "swipe",
+   0.2,
+   -0.1
+  ],
+  [
+   "wrong2",
+   "catches",
+   "clang",
+   0.14,
+   0.1
+  ],
+  [
+   "wrong2",
+   "water",
+   "splash",
+   0.22,
+   -0.2
+  ],
+  [
+   "wrong2",
+   "Backwards",
+   "honk",
+   0.1,
+   0.6
+  ],
+  [
+   "wrong2",
+   "kilometres",
+   "pop",
+   0.35,
+   0
+  ],
+  [
+   "wrong2",
+   "kilometres",
+   "boing",
+   0.15,
+   0.1
+  ],
+  [
+   "wrong3",
+   "snaps",
+   "crack",
+   0.25
+  ],
+  [
+   "wrong3",
+   "snaps",
+   "whoosh",
+   0.25,
+   0.25
+  ],
+  [
+   "wrong3",
+   "lost",
+   "thud",
+   0.4,
+   -0.12
+  ],
+  [
+   "wrong3",
+   "lost",
+   "poof",
+   0.22,
+   -0.1
+  ],
+  [
+   "wrong3",
+   "luggage",
+   "pop",
+   0.2,
+   0.35
+  ],
+  [
+   "wrong3",
+   "luggage",
+   "pop",
+   0.18,
+   0.55
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "clang",
+   0.1,
+   0.1
+  ],
+  [
+   "right2",
+   "Engine",
+   "bloop",
+   0.18,
+   0.1
+  ],
+  [
+   "right2",
+   "Hazards",
+   "blinkfx",
+   0.25,
+   0.1
+  ],
+  [
+   "right3",
+   "turns",
+   "swipe",
+   0.14
+  ],
+  [
+   "right3",
+   "Oh",
+   "boing",
+   0.16
+  ],
+  [
+   "right3",
+   "Click",
+   "ding",
+   0.14
+  ],
+  [
+   "right3",
+   "Click",
+   "ding",
+   0.14,
+   0,
+   1
+  ],
+  [
+   "right3",
+   "Strapped",
+   "chime",
+   0.1,
+   0.2
+  ],
+  [
+   "right4",
+   "best",
+   "chime",
+   0.14,
+   -0.2
+  ],
+  [
+   "right4",
+   "world",
+   "quack",
+   0.13,
+   0.45
+  ],
+  [
+   "right4",
+   "world",
+   "quack",
+   0.11,
+   0.9
+  ],
+  [
+   "right5",
+   "Tomato",
+   "bell",
+   0.1,
+   -0.35
+  ],
+  [
+   "right5",
+   "ice",
+   "plink",
+   0.2,
+   0.2
+  ],
+  [
+   "right5",
+   "ice",
+   "plink",
+   0.2,
+   0.36
+  ],
+  [
+   "right5",
+   "ice",
+   "plink",
+   0.2,
+   0.52
+  ],
+  [
+   "right5",
+   "ice",
+   "pop",
+   0.25,
+   -0.1
+  ],
+  [
+   "right6",
+   "Touchdown",
+   "squeak",
+   0.12,
+   0.1
+  ],
+  [
+   "right6",
+   "Touchdown",
+   "thud",
+   0.25,
+   0.05
+  ],
+  [
+   "right6",
+   "Ramp",
+   "servo",
+   0.14
+  ],
+  [
+   "right6",
+   "beach",
+   "pop",
+   0.22,
+   0.1
+  ],
+  [
+   "right6",
+   "beach",
+   "chime",
+   0.14,
+   0.35
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "engine",
+   0.2,
+   [
+    "wrong1"
+   ],
+   0.05
+  ],
+  [
+   "wind",
+   [
+    "hook2"
+   ],
+   [
+    "wrong1"
+   ],
+   0.09
+  ],
+  [
+   "wind",
+   [
+    "wrong2"
+   ],
+   [
+    "wrong2"
+   ],
+   0.13
+  ],
+  [
+   "sneak",
+   [
+    "right3"
+   ],
+   [
+    "right3"
+   ],
+   0.08
+  ],
+  [
+   "wind",
+   [
+    "right2"
+   ],
+   [
+    "right5"
+   ],
+   0.05
+  ]
+ ]
+}

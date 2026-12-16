@@ -342,3 +342,14 @@ Done (Dec 15 run, posting Dec 16 18:00): Q112 high-speed train opens its doors, 
 4. Motorway - the mobile crane's outrigger foot lands on your roof (old Dec-8 item 6)
 5. Airport - the baggage carousel road, you go round with the suitcases (old Dec-10 item 6; not right after item 1)
 6. Holiday - the car rooftop tent of the camper in front opens like a parachute and pulls the traffic along
+
+Done (Dec 16 run, posting Dec 17): Q113 cargo plane takes off with your car on the ramp (wrong: off the ramp, strap catches the bumper, backwards water-skiing, volleyball net, strap snaps, LOST LUGGAGE: CLAIM WITHIN 5 YEARS / right: handbrake, loadmaster straps you in, best window seat + goose, tomato juice with ice, touchdown, straight onto the beach, garland + straw hat) (ep118);
+Q114 big wheel breaks loose and rolls at you (wrong: reverse, a gondola scoops you up, over the top, dropped into the giant ice-cream cone, FLAVOUR OF THE DAY: CAR / right: one gondola is missing, stay exactly in the middle, the gap passes over you, wheel stops in the sea, another round please, the missing gondola + teddy goes on your roof) (ep119). Q114 announces next: the car ferry dives, it's a submarine (Dec-16 item 1).
+
+## New list (Dec 16; classic format, YOU on/in a BIG moving vehicle first, never two of the same category in a row)
+1. Ferry - your car ferry starts to dive, it's a submarine (announced). Wrong idea: full throttle off the bow -> sinks next to a treasure chest / parking ticket from a diver; right idea: windows up, periscope, captain, whale waves, surfaces in the right harbour
+2. Railway - level crossing: the goods train's crane loads your car onto a wagon (Dec-15 item 3)
+3. Motorway - the mobile crane's outrigger foot lands on your roof (Dec-15 item 4)
+4. Holiday - the rooftop tent of the camper in front opens like a parachute and pulls the traffic along (Dec-15 item 6)
+5. Airport - the baggage carousel road (Dec-15 item 5; not close to Q113, whose fail ends in lost luggage)
+6. Railway - the night train's sleeper wagon: the road goes straight through it and it sets off

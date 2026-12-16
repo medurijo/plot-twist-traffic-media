@@ -492,3 +492,11 @@ User: "Du solltest nichts an der Art Video aendern, nur die Grafik. Also nicht d
 - Loop: the outro lands every actor in the state of t = 0 (loop time lt = t - TOTAL for the walkers) and the camera ends on CAM0; compare stills at TOTAL-0.01 and 0.
 - EXAM PASSED stamp sits at y ~760, so the final gag prop must be at y >= 900 (raise the camera look target).
 - `python3 timeline2.py ep | head` dies with BrokenPipe; harmless, the file is written first.
+
+## 46. Lessons (Dec 16 run, ep118/ep119)
+- Two forks in one message again (~14-20 min each). Give each fork its own temp folder (/tmp/epNN/): shared /tmp file names overwrote each other.
+- Big vehicle with you on it (ep118): keep the vehicle fixed at the origin and move airport/sea/clouds/beach past it -> simple cameras. Into the hold: camera |x| <= 1.3, y <= 2.4 or the tail edge hides the loadmaster.
+- Red car paint washes out to pink: envMapIntensity ~0.45, clearcoat 0.45, metalness 0.05.
+- Cut render parts on whole frames (round(F*i/13)/30), else a few frames are lost.
+- A wheel rolling at the camera is edge-on and hard to read (ep119): start face-on, curve into the lane, show the empty slot from the side. Slot angle = path length at the hero / R.
+- Seaside sets: `"hills": false`, otherwise LOOK2 hills hide the sea horizon.

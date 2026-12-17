@@ -1,0 +1,329 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 115,
+  "next": [
+   "A GOODS TRAIN'S CRANE",
+   "LOADS YOUR CAR"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "hills": false,
+   "sunDir": [
+    -60,
+    62,
+    70
+   ],
+   "sunCol": "#fff0d4",
+   "hemi": 0.85,
+   "vignette": 0.14,
+   "contrast": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Quick ferry across the bay. You're first in line. Front row. Sea view.",
+   "gap": 0.3
+  },
+  {
+   "id": "hook2",
+   "text": "Then, an alarm. The ferry starts to dive. It's not a ferry. It's a submarine. What do you do?",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong1",
+   "text": "Easy. Full throttle, off the bow!",
+   "gap": 0.8
+  },
+  {
+   "id": "wrong2",
+   "text": "But cars don't swim. They sink. Past the fish. Past the shipwreck. All the way down.",
+   "gap": 0.6
+  },
+  {
+   "id": "wrong3",
+   "text": "And at the bottom, a diver is writing parking tickets.",
+   "gap": 1.4
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 1.1
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Handbrake. Engine off. Windows up.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "And look. A glass dome closes over the deck. Nice and dry.",
+   "gap": 0.6
+  },
+  {
+   "id": "right4",
+   "text": "Now you've got the front row at the biggest aquarium in the world.",
+   "gap": 1.0
+  },
+  {
+   "id": "right5",
+   "text": "A whale looks in. You flash your lights. It waves back.",
+   "gap": 1.1
+  },
+  {
+   "id": "right6",
+   "text": "Then up. Up. Up. Splash! Other side of the bay. And you're first off. With a new passenger.",
+   "gap": 1.0
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.2
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: a goods train stops, and its crane loads your car onto a wagon. Follow, so you don't miss it.",
+   "gap": 1.1
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "You're",
+   "beep",
+   0.06,
+   0.1
+  ],
+  [
+   "hook1",
+   "Sea",
+   "chime",
+   0.1,
+   0
+  ],
+  [
+   "hook2",
+   "alarm",
+   "alarm",
+   0.12,
+   -0.1
+  ],
+  [
+   "hook2",
+   "dive",
+   "splash",
+   0.2,
+   0
+  ],
+  [
+   "hook2",
+   "submarine",
+   "boing",
+   0.14,
+   0.2
+  ],
+  [
+   "hook2",
+   "submarine",
+   "bloop",
+   0.18,
+   0.5
+  ],
+  [
+   "wrong1",
+   "Full",
+   "rev",
+   0.22
+  ],
+  [
+   "wrong1",
+   "off",
+   "whoosh",
+   0.25,
+   0.05
+  ],
+  [
+   "wrong1",
+   "bow",
+   "splash",
+   0.35,
+   0.45
+  ],
+  [
+   "wrong2",
+   "sink",
+   "bloop",
+   0.2,
+   0.1
+  ],
+  [
+   "wrong2",
+   "Past",
+   "bloop",
+   0.14,
+   0.2
+  ],
+  [
+   "wrong2",
+   "shipwreck",
+   "bloop",
+   0.14,
+   0.2
+  ],
+  [
+   "wrong2",
+   "down",
+   "thud",
+   0.35,
+   0.3
+  ],
+  [
+   "wrong3",
+   "diver",
+   "bloop",
+   0.15,
+   0
+  ],
+  [
+   "wrong3",
+   "tickets",
+   "snip",
+   0.2,
+   0.1
+  ],
+  [
+   "wrong3",
+   "tickets",
+   "pop",
+   0.25,
+   0.45
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "clang",
+   0.1,
+   0.1
+  ],
+  [
+   "right2",
+   "Engine",
+   "bloop",
+   0.18,
+   0.1
+  ],
+  [
+   "right2",
+   "Windows",
+   "servo",
+   0.14,
+   0.1
+  ],
+  [
+   "right3",
+   "dome",
+   "servo",
+   0.16,
+   -0.1
+  ],
+  [
+   "right3",
+   "deck",
+   "thud",
+   0.25,
+   0.1
+  ],
+  [
+   "right3",
+   "Nice",
+   "chime",
+   0.12,
+   0
+  ],
+  [
+   "right4",
+   "biggest",
+   "chime",
+   0.14,
+   0
+  ],
+  [
+   "right5",
+   "whale",
+   "bloop",
+   0.15,
+   0.1
+  ],
+  [
+   "right5",
+   "flash",
+   "ding",
+   0.14,
+   0
+  ],
+  [
+   "right5",
+   "lights",
+   "ding",
+   0.14,
+   0
+  ],
+  [
+   "right5",
+   "waves",
+   "whoosh",
+   0.18,
+   0
+  ],
+  [
+   "right6",
+   "up",
+   "whoosh",
+   0.15,
+   0
+  ],
+  [
+   "right6",
+   "Splash",
+   "splash",
+   0.4,
+   -0.05
+  ],
+  [
+   "right6",
+   "first",
+   "beep",
+   0.07,
+   0.1
+  ],
+  [
+   "right6",
+   "passenger",
+   "pop",
+   0.25,
+   0
+  ],
+  [
+   "right6",
+   "passenger",
+   "boing",
+   0.15,
+   0.35
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ]
+ ],
+ "beds": []
+}

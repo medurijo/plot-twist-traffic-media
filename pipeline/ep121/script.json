@@ -1,0 +1,490 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 116,
+  "next": [
+   "THE CAMPER'S ROOF TENT",
+   "TAKES OFF LIKE A KITE"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "sunDir": [
+    60,
+    70,
+    75
+   ],
+   "sunCol": "#ffe6bd",
+   "hemi": 0.85,
+   "vignette": 0.14,
+   "contrast": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Level crossing. Barriers down. And a long goods train rolls by.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "Then it stops. A crane swings out. Clonk! And it loads your car onto a wagon. What do you do?",
+   "gap": 0.75
+  },
+  {
+   "id": "wrong1",
+   "text": "Easy. Honk and complain!",
+   "gap": 0.8
+  },
+  {
+   "id": "wrong2",
+   "text": "But now the crane thinks you're fragile. So it packs you in. Bubble wrap. Container. Lid on.",
+   "gap": 0.65
+  },
+  {
+   "id": "wrong3",
+   "text": "Six weeks later, somebody opens the box.",
+   "gap": 1.9
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 0.85
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Handbrake. Engine off. Hazards on.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "The crane driver looks down. Oops! Sorry! But the train is already moving.",
+   "gap": 0.5
+  },
+  {
+   "id": "right4",
+   "text": "So he makes it nice. A parasol. And a pool. With a duck.",
+   "gap": 0.7
+  },
+  {
+   "id": "right5",
+   "text": "And you overtake the whole traffic jam. Without an engine.",
+   "gap": 0.8
+  },
+  {
+   "id": "right6",
+   "text": "At the next crossing, he sets you down. Gently. First in the queue.",
+   "gap": 0.8
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.2
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the camper in front opens its roof tent, and it takes off like a kite. Follow, so you don't miss it.",
+   "gap": 1.1
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "Level",
+   "bell",
+   0.12,
+   -0.2
+  ],
+  [
+   "hook1",
+   "Barriers",
+   "bell",
+   0.12,
+   0
+  ],
+  [
+   "hook1",
+   "train",
+   "toot",
+   0.12,
+   -0.3
+  ],
+  [
+   "hook2",
+   "stops",
+   "squeak",
+   0.12,
+   -0.2
+  ],
+  [
+   "hook2",
+   "stops",
+   "hiss",
+   0.12,
+   0.3
+  ],
+  [
+   "hook2",
+   "swings",
+   "servo",
+   0.16,
+   -0.1
+  ],
+  [
+   "hook2",
+   "Clonk",
+   "clang",
+   0.2,
+   0
+  ],
+  [
+   "hook2",
+   "Clonk",
+   "thud",
+   0.4,
+   0
+  ],
+  [
+   "hook2",
+   "loads",
+   "servo",
+   0.14,
+   0
+  ],
+  [
+   "hook2",
+   "wagon",
+   "thud",
+   0.4,
+   0.15
+  ],
+  [
+   "wrong1",
+   "Honk",
+   "honk",
+   0.16,
+   -0.05
+  ],
+  [
+   "wrong1",
+   "complain",
+   "honk",
+   0.14,
+   0.35
+  ],
+  [
+   "wrong1",
+   "complain",
+   "honk",
+   0.12,
+   0.85
+  ],
+  [
+   "wrong2",
+   "fragile",
+   "boing",
+   0.14,
+   0.1
+  ],
+  [
+   "wrong2",
+   "packs",
+   "servo",
+   0.12,
+   0
+  ],
+  [
+   "wrong2",
+   "Bubble",
+   "whoosh",
+   0.22,
+   0
+  ],
+  [
+   "wrong2",
+   "Bubble",
+   "pop",
+   0.2,
+   0.3
+  ],
+  [
+   "wrong2",
+   "wrap",
+   "pop",
+   0.2,
+   0.1
+  ],
+  [
+   "wrong2",
+   "wrap",
+   "pop",
+   0.2,
+   0.25
+  ],
+  [
+   "wrong2",
+   "Container",
+   "clang",
+   0.14,
+   0.45
+  ],
+  [
+   "wrong2",
+   "Container",
+   "thud",
+   0.5,
+   0.42
+  ],
+  [
+   "wrong2",
+   "Lid",
+   "clang",
+   0.18,
+   0.35
+  ],
+  [
+   "wrong2",
+   "Lid",
+   "thud",
+   0.5,
+   0.33
+  ],
+  [
+   "wrong3",
+   "Six",
+   "whoosh",
+   0.2,
+   -0.2
+  ],
+  [
+   "wrong3",
+   "opens",
+   "squeak",
+   0.16,
+   0.1
+  ],
+  [
+   "wrong3",
+   "box",
+   "quack",
+   0.12,
+   0.75
+  ],
+  [
+   "wrong3",
+   "box",
+   "pop",
+   0.35,
+   1.15
+  ],
+  [
+   "wrong3",
+   "box",
+   "pop",
+   0.35,
+   1.4
+  ],
+  [
+   "wrong3",
+   "box",
+   "pop",
+   0.35,
+   1.55
+  ],
+  [
+   "wrong3",
+   "box",
+   "pop",
+   0.35,
+   1.9
+  ],
+  [
+   "wrong3",
+   "box",
+   "quack",
+   0.1,
+   2.0
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "clang",
+   0.1,
+   0.1
+  ],
+  [
+   "right2",
+   "Engine",
+   "bloop",
+   0.18,
+   0.1
+  ],
+  [
+   "right2",
+   "Hazards",
+   "blinkfx",
+   0.25,
+   0.1
+  ],
+  [
+   "right3",
+   "looks",
+   "swipe",
+   0.14
+  ],
+  [
+   "right3",
+   "Oops",
+   "boing",
+   0.16
+  ],
+  [
+   "right3",
+   "train",
+   "toot",
+   0.12,
+   -0.15
+  ],
+  [
+   "right3",
+   "moving",
+   "clang",
+   0.1,
+   -0.1
+  ],
+  [
+   "right4",
+   "parasol",
+   "servo",
+   0.12,
+   -0.3
+  ],
+  [
+   "right4",
+   "parasol",
+   "pop",
+   0.3,
+   0.45
+  ],
+  [
+   "right4",
+   "pool",
+   "splash",
+   0.2,
+   0.25
+  ],
+  [
+   "right4",
+   "duck",
+   "quack",
+   0.16,
+   0.35
+  ],
+  [
+   "right5",
+   "overtake",
+   "whoosh",
+   0.2,
+   0
+  ],
+  [
+   "right5",
+   "jam",
+   "honk",
+   0.07,
+   0.3
+  ],
+  [
+   "right5",
+   "Without",
+   "toot2",
+   0.12,
+   0.5
+  ],
+  [
+   "right6",
+   "sets",
+   "servo",
+   0.14,
+   -0.2
+  ],
+  [
+   "right6",
+   "Gently",
+   "pop",
+   0.2,
+   0.1
+  ],
+  [
+   "right6",
+   "First",
+   "ding",
+   0.14,
+   0
+  ],
+  [
+   "right6",
+   "queue",
+   "bell",
+   0.1,
+   0.4
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ],
+  [
+   "right7",
+   "passed",
+   "pop",
+   0.3,
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "clack",
+   0.1,
+   [
+    "hook1"
+   ],
+   0.16
+  ],
+  [
+   "clack",
+   [
+    "right4"
+   ],
+   [
+    "right5"
+   ],
+   0.1
+  ],
+  [
+   "engine",
+   0.1,
+   [
+    "hook1"
+   ],
+   0.03
+  ],
+  [
+   "wind",
+   [
+    "wrong3"
+   ],
+   [
+    "wrong4"
+   ],
+   0.1
+  ]
+ ]
+}

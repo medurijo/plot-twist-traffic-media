@@ -512,3 +512,4 @@ User: "Du solltest nichts an der Art Video aendern, nur die Grafik. Also nicht d
 - Caption sits at y ~1185: aim the camera ~1 m higher so the car falls below it.
 - sheet/stills output path must be absolute (the scripts cd into fahrschule).
 - A far "parked" big creature leaves loose fins in the frame: hide it until its shot.
+- makeLandscape farmhouse roofs were broken (upside-down red triangles); fixed in common.js (proper gable). ep121 was re-rendered with the fix.

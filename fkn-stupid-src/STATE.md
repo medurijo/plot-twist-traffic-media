@@ -64,5 +64,6 @@ Next episode type: **absurd everyday** (ep49 was a law episode).
 - 2026-12-14: NO episodes — still 124 ElevenLabs credits (checked 01:15 Berlin); reset 2026-12-18 12:14 Berlin. Slots empty, ep50 still next.
 - 2026-12-15: NO episodes — still 124 ElevenLabs credits (checked 01:15 Berlin); reset 2026-12-18 12:14 Berlin. Slots empty, ep50 still next.
 - 2026-12-16: NO episodes — still 124 ElevenLabs credits (checked 01:20 Berlin); reset 2026-12-18 12:14 Berlin, so the first run with credits is Dec 19 01:13. Slots empty, ep50 still next.
+- 2026-12-17: NO episodes — still 124 ElevenLabs credits (checked 01:20 Berlin); reset 2026-12-18 12:14 Berlin, so the first nightly run with credits is Dec 19 01:13. Slots empty, ep50 still next.
 - Wider camera framing requested 2026-11-20 (fov 1.1–1.2, more of the scene visible).
 - Liked most: mosquito episode (animations, wobble), fast-running cop (newspaper ep).

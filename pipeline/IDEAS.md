@@ -353,3 +353,14 @@ Q114 big wheel breaks loose and rolls at you (wrong: reverse, a gondola scoops y
 4. Holiday - the rooftop tent of the camper in front opens like a parachute and pulls the traffic along (Dec-15 item 6)
 5. Airport - the baggage carousel road (Dec-15 item 5; not close to Q113, whose fail ends in lost luggage)
 6. Railway - the night train's sleeper wagon: the road goes straight through it and it sets off
+
+Done (Dec 17 run, posting Dec 18): Q115 car ferry is a submarine (wrong: full throttle off the bow, sinks past staring fish and a pirate wreck with a waving skeleton, diver writes a ticket: PARKED TOO DEEP, 60 SEASHELLS / right: handbrake, windows up, glass dome closes over the deck, reef, whale waves back, up on the other side, first off - with an octopus on the roof) (ep120);
+Q116 goods train's crane loads your car (wrong: honk and complain -> bubble wrap, container, six weeks later penguins at the South Pole open the box / right: handbrake, hazards, crane driver says sorry: parasol, paddling pool, you overtake the whole jam, set down first in the queue) (ep121). Q116 announces next: the camper's roof tent takes off like a kite (Dec-16 item 4).
+Remaining order: Dec-16 list 4 roof tent (announced), 6 night train sleeper wagon, 3 mobile crane outrigger (not right after Q116, crane again), 5 baggage carousel.
+
+## New list (Dec 17; classic format, YOU on/in a BIG moving vehicle, never two of the same category in a row)
+1. Railway - the snow-plough train clears the road too and takes you along on its blade (winter, keep away from Q93)
+2. Town - the tram in front folds its back open like a garage: your car is now tram number 7
+3. Motorway - the bridge you're on is a giant lorry's trailer, and it drives off
+4. Winter - the frozen lake road: the icebreaker comes straight through it
+5. New Year - the parking space is the launch platform of the giant firework rocket (post around Dec 30/31)

@@ -307,7 +307,7 @@ export function makeLandscape({ avoid, fieldAvoid, seed = 42, trees = 1700, near
     const x = (RH() - 0.5) * 900, z = (RH() - 0.5) * 900; if (avoid(x, z) || avoid(x + 12, z) || avoid(x - 12, z) || avoid(x, z + 12) || avoid(x, z - 12)) continue;
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = RH() * 3; scene.add(g);
     const wl = new THREE.Mesh(new THREE.BoxGeometry(8, 4, 6), wallMat); wl.position.y = 2; wl.castShadow = wl.receiveShadow = true; g.add(wl);
-    const rf = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 4.6, 8.4, 3, 1), roofMat); rf.rotation.z = Math.PI / 2; rf.rotation.x = Math.PI / 2; rf.scale.set(1, 1, 0.65); rf.position.y = 5.4; rf.castShadow = true; g.add(rf);
+const gs = new THREE.Shape(); gs.moveTo(-3.6, 0); gs.lineTo(3.6, 0); gs.lineTo(0, 2.7); gs.closePath(); const rg = new THREE.ExtrudeGeometry(gs, { depth: 8.8, bevelEnabled: false }); rg.translate(0, 0, -4.4); rg.rotateY(Math.PI / 2); const rf = new THREE.Mesh(rg, roofMat); rf.position.y = 3.95; rf.castShadow = true; g.add(rf);
   }
 }
 

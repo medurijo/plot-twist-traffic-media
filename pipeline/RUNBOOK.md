@@ -500,3 +500,15 @@ User: "Du solltest nichts an der Art Video aendern, nur die Grafik. Also nicht d
 - Cut render parts on whole frames (round(F*i/13)/30), else a few frames are lost.
 - A wheel rolling at the camera is edge-on and hard to read (ep119): start face-on, curve into the lane, show the empty slot from the side. Slot angle = path length at the hero / R.
 - Seaside sets: `"hills": false`, otherwise LOOK2 hills hide the sea horizon.
+
+## 47. Lessons (Dec 17 run, ep120/ep121)
+- `WT('hook2','The')` matches "Then," -> k=1. Print every WT word against timeline.json (regex over the scene source) before the first stills.
+- Underwater scenes in GFX mode (ep120): switch per frame when camera y < 0: `GFXOPT.sky2d/clouds/fogSky = false`, gradient BackSide sphere around the camera, fog colour = its middle colour, aqua sun/hemi, additive light shafts, shimmering ceiling plane.
+- Glass dome: half shells concentric with a round hull turn out of the hull (no hinge needed). Sea planes are cut inside the dome with a shader discard; from inside, a water shell just outside the glass hides the gap below the horizon. Keep glass opacity <= 0.06 and shine <= 0.17 or the car goes pale.
+- Surface -> underwater: do it as cuts, not one long shot.
+- Fish/bubbles near the camera: scale to 0 below ~9 m.
+- A fin that waves at the camera must be rolled flat side to the camera (Euler order ZYX, roll first).
+- Crane (ep121): one spreader key list in train-local coordinates (x, y, z, yaw), slew/boom/rope solved from it; car and props copy the spreader pose. Train = one group at X(t), cameras in train-local coordinates.
+- Caption sits at y ~1185: aim the camera ~1 m higher so the car falls below it.
+- sheet/stills output path must be absolute (the scripts cd into fahrschule).
+- A far "parked" big creature leaves loose fins in the frame: hide it until its shot.

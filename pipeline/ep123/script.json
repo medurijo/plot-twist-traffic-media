@@ -1,0 +1,382 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 118,
+  "next": [
+   "THE TRAM OPENS UP",
+   "AND SWALLOWS YOUR CAR"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "sunDir": [
+    70,
+    55,
+    60
+   ],
+   "sunCol": "#ffdcae",
+   "hemi": 0.85,
+   "vignette": 0.14,
+   "contrast": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "A little bridge over the motorway. Roadworks, red light. So you wait.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "Then an engine starts. Beep, beep, beep. The bridge lifts off its pillars. It's on a giant lorry. And it drives off, with you on it. What do you do?",
+   "gap": 0.75
+  },
+  {
+   "id": "wrong1",
+   "text": "Easy. Honk, flash, rev. Get his attention!",
+   "gap": 0.6
+  },
+  {
+   "id": "wrong2",
+   "text": "But the driver thinks it's a race. Full speed, down the motorway.",
+   "gap": 0.5
+  },
+  {
+   "id": "wrong3",
+   "text": "A real bridge! Duck! Then cranes lower your bridge over the river. The mayor cuts the ribbon. And your car? It's the new monument.",
+   "gap": 1.5
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 0.85
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Handbrake on. Hazards on. You're a wide load now.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "Police escort. Blue lights. Every lane clears, just for you.",
+   "gap": 0.5
+  },
+  {
+   "id": "right4",
+   "text": "You glide right past the whole traffic jam. Everyone waves.",
+   "gap": 0.6
+  },
+  {
+   "id": "right5",
+   "text": "Your exit. Flash twice. The driver waves back, and stops.",
+   "gap": 0.5
+  },
+  {
+   "id": "right6",
+   "text": "The bridge comes down. You roll off. And the police give you an orange light, for your roof.",
+   "gap": 0.9
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.2
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the tram in front opens up like a garage, and swallows your car. Follow, so you don't miss it.",
+   "gap": 1.1
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "red",
+   "ding",
+   0.1,
+   0.1
+  ],
+  [
+   "hook2",
+   "engine",
+   "rev",
+   0.16,
+   0
+  ],
+  [
+   "hook2",
+   "Beep",
+   "beep",
+   0.14,
+   0
+  ],
+  [
+   "hook2",
+   "beep",
+   "beep",
+   0.14,
+   0,
+   2
+  ],
+  [
+   "hook2",
+   "lifts",
+   "servo",
+   0.16,
+   0
+  ],
+  [
+   "hook2",
+   "pillars",
+   "thud",
+   0.35,
+   0
+  ],
+  [
+   "hook2",
+   "giant",
+   "boing",
+   0.1,
+   0.2
+  ],
+  [
+   "hook2",
+   "drives",
+   "rev",
+   0.14,
+   0
+  ],
+  [
+   "wrong1",
+   "Honk",
+   "honk",
+   0.16,
+   0
+  ],
+  [
+   "wrong1",
+   "flash",
+   "blinkfx",
+   0.25,
+   0
+  ],
+  [
+   "wrong1",
+   "rev",
+   "rev",
+   0.18,
+   0
+  ],
+  [
+   "wrong2",
+   "race",
+   "boing",
+   0.12,
+   0.1
+  ],
+  [
+   "wrong2",
+   "Full",
+   "whoosh",
+   0.22,
+   0
+  ],
+  [
+   "wrong2",
+   "motorway",
+   "whoosh",
+   0.18,
+   0.2
+  ],
+  [
+   "wrong3",
+   "Duck",
+   "whoosh",
+   0.24,
+   -0.1
+  ],
+  [
+   "wrong3",
+   "Duck",
+   "squeak",
+   0.12,
+   0.25
+  ],
+  [
+   "wrong3",
+   "cranes",
+   "servo",
+   0.14,
+   0
+  ],
+  [
+   "wrong3",
+   "river",
+   "thud",
+   0.35,
+   0.1
+  ],
+  [
+   "wrong3",
+   "cuts",
+   "snip",
+   0.25,
+   0.25
+  ],
+  [
+   "wrong3",
+   "ribbon",
+   "crowd",
+   0.12,
+   0.2
+  ],
+  [
+   "wrong3",
+   "monument",
+   "chime",
+   0.16,
+   0.1
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "clang",
+   0.1,
+   0.1
+  ],
+  [
+   "right2",
+   "Hazards",
+   "blinkfx",
+   0.25,
+   0.1
+  ],
+  [
+   "right2",
+   "wide",
+   "beep",
+   0.1,
+   0.3
+  ],
+  [
+   "right3",
+   "Police",
+   "alarm",
+   0.06,
+   0
+  ],
+  [
+   "right3",
+   "clears",
+   "whoosh",
+   0.18,
+   0
+  ],
+  [
+   "right4",
+   "glide",
+   "whoosh",
+   0.14,
+   0
+  ],
+  [
+   "right4",
+   "waves",
+   "crowd",
+   0.12,
+   0
+  ],
+  [
+   "right5",
+   "Flash",
+   "blinkfx",
+   0.25,
+   0.1
+  ],
+  [
+   "right5",
+   "stops",
+   "hiss",
+   0.12,
+   0
+  ],
+  [
+   "right6",
+   "comes",
+   "servo",
+   0.14,
+   0
+  ],
+  [
+   "right6",
+   "roll",
+   "thud",
+   0.3,
+   0.1
+  ],
+  [
+   "right6",
+   "orange",
+   "pop",
+   0.25,
+   0.2
+  ],
+  [
+   "right6",
+   "roof",
+   "ding",
+   0.14,
+   0.1
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ],
+  [
+   "right7",
+   "passed",
+   "pop",
+   0.3,
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "engine",
+   [
+    "hook2"
+   ],
+   [
+    "wrong3"
+   ],
+   0.04
+  ],
+  [
+   "engine",
+   [
+    "right2"
+   ],
+   [
+    "right5"
+   ],
+   0.035
+  ],
+  [
+   "wind",
+   [
+    "wrong2"
+   ],
+   [
+    "wrong2"
+   ],
+   0.08
+  ]
+ ]
+}

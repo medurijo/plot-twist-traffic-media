@@ -1,0 +1,425 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 117,
+  "next": [
+   "THE BRIDGE YOU'RE WAITING ON",
+   "DRIVES OFF. WITH YOU ON IT"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "hills": false,
+   "sunDir": [
+    -60,
+    85,
+    70
+   ],
+   "sunCol": "#ffe9c4",
+   "hemi": 0.95,
+   "vignette": 0.13,
+   "contrast": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Holiday traffic on the coast road. In front of you, a camper van. Grandpa is napping in the roof tent.",
+   "gap": 0.3
+  },
+  {
+   "id": "hook2",
+   "text": "Then, a gust of wind. The tent takes off like a kite. And its rope snags your bumper. What do you do?",
+   "gap": 0.8
+  },
+  {
+   "id": "wrong1",
+   "text": "Easy. Brake hard, and pull it back down!",
+   "gap": 0.35
+  },
+  {
+   "id": "wrong2",
+   "text": "The rope goes tight. The kite pulls harder. And your wheels leave the road.",
+   "gap": 0.4
+  },
+  {
+   "id": "wrong3",
+   "text": "Now you're the kite's tail. Loop the loop over the beach. And down into the sandcastle contest. The judges say: ten out of ten.",
+   "gap": 0.9
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 0.9
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Don't brake. Hold your speed. You're flying a kite now.",
+   "gap": 0.4
+  },
+  {
+   "id": "right3",
+   "text": "A little left. A little right. Nice and steady.",
+   "gap": 0.4
+  },
+  {
+   "id": "right4",
+   "text": "Up in the tent, grandpa wakes up. He waves. Best nap ever!",
+   "gap": 0.5
+  },
+  {
+   "id": "right5",
+   "text": "Now slow down. Gently. Bit by bit.",
+   "gap": 0.4
+  },
+  {
+   "id": "right6",
+   "text": "The kite glides down. Click, right back on the roof. And grandpa throws you his nightcap.",
+   "gap": 0.8
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.2
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the bridge you're waiting on drives off. With you on it! Follow, so you don't miss it.",
+   "gap": 0.9
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "Holiday",
+   "waves",
+   0.1,
+   -0.4
+  ],
+  [
+   "hook1",
+   "Grandpa",
+   "snore",
+   0.18,
+   0.1
+  ],
+  [
+   "hook1",
+   "tent",
+   "snore",
+   0.16,
+   0.2
+  ],
+  [
+   "hook2",
+   "gust",
+   "whoosh",
+   0.28,
+   -0.1
+  ],
+  [
+   "hook2",
+   "wind",
+   "whoosh",
+   0.2,
+   0.1
+  ],
+  [
+   "hook2",
+   "takes",
+   "boing",
+   0.14,
+   0
+  ],
+  [
+   "hook2",
+   "kite",
+   "whoosh",
+   0.22,
+   -0.1
+  ],
+  [
+   "hook2",
+   "rope",
+   "swipe",
+   0.16,
+   0
+  ],
+  [
+   "hook2",
+   "snags",
+   "clang",
+   0.18,
+   0.2
+  ],
+  [
+   "hook2",
+   "snags",
+   "thud",
+   0.4,
+   0.2
+  ],
+  [
+   "wrong1",
+   "Brake",
+   "squeak",
+   0.2,
+   -0.05
+  ],
+  [
+   "wrong1",
+   "hard",
+   "squeak",
+   0.16,
+   0
+  ],
+  [
+   "wrong2",
+   "tight",
+   "boing",
+   0.14,
+   -0.1
+  ],
+  [
+   "wrong2",
+   "pulls",
+   "whoosh",
+   0.25,
+   0
+  ],
+  [
+   "wrong2",
+   "wheels",
+   "whoosh",
+   0.2,
+   0.2
+  ],
+  [
+   "wrong2",
+   "road",
+   "boing",
+   0.12,
+   0
+  ],
+  [
+   "wrong3",
+   "tail",
+   "whoosh",
+   0.2,
+   0
+  ],
+  [
+   "wrong3",
+   "Loop",
+   "whoosh",
+   0.28,
+   0
+  ],
+  [
+   "wrong3",
+   "beach",
+   "whoosh",
+   0.22,
+   0.2
+  ],
+  [
+   "wrong3",
+   "down",
+   "whoosh",
+   0.2,
+   0
+  ],
+  [
+   "wrong3",
+   "contest",
+   "thud",
+   0.5,
+   -0.1
+  ],
+  [
+   "wrong3",
+   "contest",
+   "poof",
+   0.3,
+   -0.1
+  ],
+  [
+   "wrong3",
+   "judges",
+   "crowd",
+   0.12,
+   0
+  ],
+  [
+   "wrong3",
+   "ten",
+   "ding",
+   0.14,
+   -0.25
+  ],
+  [
+   "wrong3",
+   "ten",
+   "ding",
+   0.14,
+   -0.1
+  ],
+  [
+   "wrong3",
+   "ten",
+   "ding",
+   0.14,
+   0.05
+  ],
+  [
+   "wrong3",
+   "ten",
+   "snore",
+   0.14,
+   1.0
+  ],
+  [
+   "right2",
+   "kite",
+   "chime",
+   0.1,
+   0
+  ],
+  [
+   "right3",
+   "left",
+   "swipe",
+   0.12,
+   -0.2
+  ],
+  [
+   "right3",
+   "right",
+   "swipe",
+   0.12,
+   -0.2
+  ],
+  [
+   "right4",
+   "wakes",
+   "squeak",
+   0.1,
+   0.2
+  ],
+  [
+   "right4",
+   "waves",
+   "pop",
+   0.2,
+   0
+  ],
+  [
+   "right4",
+   "Best",
+   "chime",
+   0.1,
+   0.5
+  ],
+  [
+   "right6",
+   "glides",
+   "whoosh",
+   0.18,
+   0
+  ],
+  [
+   "right6",
+   "Click",
+   "clang",
+   0.16,
+   0
+  ],
+  [
+   "right6",
+   "Click",
+   "thud",
+   0.35,
+   0
+  ],
+  [
+   "right6",
+   "throws",
+   "swipe",
+   0.14,
+   0.2
+  ],
+  [
+   "right6",
+   "nightcap",
+   "pop",
+   0.3,
+   0.55
+  ],
+  [
+   "right6",
+   "nightcap",
+   "boing",
+   0.12,
+   0.6
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ],
+  [
+   "right7",
+   "passed",
+   "pop",
+   0.3,
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "engine",
+   0.1,
+   [
+    "wrong1"
+   ],
+   0.03
+  ],
+  [
+   "wind",
+   [
+    "hook2"
+   ],
+   [
+    "wrong4"
+   ],
+   0.08
+  ],
+  [
+   "engine",
+   [
+    "right2"
+   ],
+   [
+    "right6"
+   ],
+   0.03
+  ],
+  [
+   "wind",
+   [
+    "right2"
+   ],
+   [
+    "right5"
+   ],
+   0.05
+  ]
+ ]
+}

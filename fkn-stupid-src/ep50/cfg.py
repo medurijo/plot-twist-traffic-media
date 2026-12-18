@@ -1,0 +1,14 @@
+LINES = ["His neighbor put up an inflatable Santa.", "Exactly one FUCKING foot taller than his.", "So he pumped his up a little.", "The neighbor pumped back.", "So he hooked his to the leaf blower.",
+ "Now his Santa was bigger than the house.", "Its belly bumped the neighbor onto his own roof.", "A cop sprinted in to complain.", "Santa sat on him.", "Then it started to FUCKING float.",
+ "And the rope was tied to his house.", "A pigeon landed on top. One little peck.", "And it FUCKING popped!", "The house dropped back down, right on its spot.", "And the next Christmas..."]
+KEYS = [('neighbor0', 0, 'neighbor'), ('inflatable', 0, 'inflatable'), ('santa0', 0, 'santa'), ('fucking1', 1, 'fucking'), ('foot', 1, 'foot'), ('taller', 1, 'taller'),
+ ('pumped2', 2, 'pumped'), ('little2', 2, 'little'), ('pumped3', 3, 'pumped'), ('back3', 3, 'back'), ('hooked', 4, 'hooked'), ('blower', 4, 'blower'),
+ ('bigger', 5, 'bigger'), ('house5', 5, 'house'), ('belly', 6, 'belly'), ('bumped', 6, 'bumped'), ('roof', 6, 'roof'),
+ ('cop7', 7, 'cop'), ('sprinted', 7, 'sprinted'), ('complain', 7, 'complain'), ('sat', 8, 'sat'), ('him8', 8, 'him'),
+ ('started', 9, 'started'), ('fucking2', 9, 'fucking'), ('float', 9, 'float'), ('rope', 10, 'rope'), ('tied', 10, 'tied'), ('house10', 10, 'house'),
+ ('pigeon', 11, 'pigeon'), ('top11', 11, 'top'), ('little11', 11, 'little'), ('peck', 11, 'peck'), ('fucking3', 12, 'fucking'), ('popped', 12, 'popped'),
+ ('dropped', 13, 'dropped'), ('down13', 13, 'down'), ('spot13', 13, 'spot'), ('next', 14, 'next'), ('christmas', 14, 'christmas')]
+CAPS = ['His neighbor put up *an inflatable Santa.*', 'Exactly one *F•CKING foot taller* than his.', 'So he pumped his *up a little.*', '*The neighbor pumped back.*', 'So he hooked his *to the leaf blower.*',
+ 'Now his Santa was *bigger than the house.*', 'Its belly bumped the neighbor *onto his own roof.*', 'A cop sprinted in *to complain.*', '*Santa sat on him.*', 'Then it started to *F•CKING float.*',
+ 'And the rope was *tied to his house.*', 'A pigeon landed on top. *One little peck.*', 'And it *F•CKING popped!*', 'The house dropped back down, *right on its spot.*', '*And the next Christmas...*']
+PROMPT = "[calm, dark, deadpan] His neighbor put up an inflatable Santa. Exactly one [shouting] FUCKING foot [calm] taller than his. So he pumped his up a little. The neighbor pumped back. So he hooked his to the leaf blower. Now his Santa was bigger than the house. Its belly bumped the neighbor onto his own roof. A cop sprinted in to complain. Santa sat on him. Then it started to [shouting] FUCKING float! [calm, deadpan] And the rope was tied to his house. A pigeon landed on top. One little peck. And it [shouting] FUCKING popped! [calm, dark] The house dropped back down, right on its spot. And the next Christmas..."

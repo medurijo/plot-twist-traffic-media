@@ -513,3 +513,16 @@ User: "Du solltest nichts an der Art Video aendern, nur die Grafik. Also nicht d
 - sheet/stills output path must be absolute (the scripts cd into fahrschule).
 - A far "parked" big creature leaves loose fins in the frame: hide it until its shot.
 - makeLandscape farmhouse roofs were broken (upside-down red triangles); fixed in common.js (proper gable). ep121 was re-rendered with the fix.
+
+## 48. Lessons (Dec 18 run, ep122/ep123)
+- Two forks in one message again (~19-20 min each incl. stills, commit, queue, thumbnail). Renders ~1.7 s/frame per runner.
+- Kokoro squashed "Then, a gust of wind" / "Easy. Brake hard" -> WT up to 1.8 s off; ep122/fix_timings.py (phrase spans, no pads) – run once after tts.py.
+- Right branch as continuation: `EF(t) = REW_TARGET + (t - tRew1)` keeps everything relative to the hero consistent at the rewind.
+- Kite tethered to the car: side-behind camera (hero + (11, 4.5, 15), look hero + (0, 6.5, 1.5), fov 56); moving shots of lifted car + kite look at their midpoint.
+- Props sticking out of a tent door must sit fully outside the fabric. Hide oncoming traffic in side shots.
+- If the scene changes after jobs have started, requeue the parts that were already running (a .ts only appears complete at the end of a job).
+- 9:16 at ~35 m is only ~17 m wide: a 29 m crosswise deck + cranes needs a shot along the deck axis from 55 m+.
+- Seesaw deck as exit ramp: rotation.z = θ, centre at DL·sin θ; slerp the car from deck-local to ground pose over ~2.6 m.
+- "Every lane clears" reads only as one stagger wave starting on the word. Hide wrong-branch props (real bridge, gantry) in the other branch.
+- Escort cars with additive blue halos near the camera tint the frame purple: park them behind the subject.
+- make_thumb's ring is yellow (no colour parameter) – fine.

@@ -1,9 +1,9 @@
 # Plot Twist Traffic – state
 
-Last published Q: **116** (Q115 posts 2026-12-18 15:30, Q116 posts 2026-12-18 18:00)
+Last published Q: **118** (Q117 posts 2026-12-19 15:30, Q118 posts 2026-12-19 18:00)
 Note: the 2026-11-16 18:00 slot stayed empty (previous run only finished Q52; Q53 sources were lost and rebuilt on Nov 16 evening).
-Next episode folder: ep122 = Q117
-Announced in last outro (must be next video): **The camper in front opens its roof tent, and it takes off like a kite** (IDEAS Dec-16 list item 4)
+Next episode folder: ep124 = Q119
+Announced in last outro (must be next video): **The tram in front opens up like a garage, and swallows your car** (IDEAS Dec-17 list item 2)
 FORMAT: CLASSIC structure as up to Q110 (user 16 Dec: no A/B/C quiz, nothing about the kind of video changes) + better graphics (LOOK2). FORMAT 3 is withdrawn, see RUNBOOK 2b.
 VOICE: still Kokoro bm_george. User wants to pick a new ElevenLabs voice together once credits reset (Dec 18) – do not switch on your own.
 Note: pipeline/ep72_test_explainer = a Q67 TEST in a serious explainer style with an ElevenLabs voice (made 23 Nov by another session, never scheduled). The published Q67 follows the RUNBOOK (old twist style, Kokoro bm_george).
@@ -78,6 +78,7 @@ Schedule: every day 15:30 + 18:00 Europe/Berlin. Daily run produces the NEXT day
 - 2026-12-16 (TikTok views): Q103 car train 15.6k = still the best ever, then Q90 tunnel-boring machine 3.7k, Q95 swing bridge 3.1k, Q98 bank tube 1.15k. Everything else plateaus at 0.64-0.97k (Q104-Q108 0.64-0.95k), Q109 balloon 0.27k / Q110 turntable 0.34k after 1 day. Likes 7-58, comments 0-3. Q111/Q112 posted today, no data yet. -> YOU on/in a big moving vehicle + infrastructure threat; made Q113 cargo plane (you're on the ramp in flight) + Q114 big wheel rolls at you (missing-gondola gap gag). Next: ferry = submarine (ferry/bridge family).
 
 - 2026-12-17 (TikTok views): Q103 car train 15.8k (still climbing) = best ever, Q95 swing bridge 3.1k, Q98 bank tube 1.15k; Q104-Q108 stay at 0.64-0.96k, Q110 turntable 0.58k, Q109 balloon 0.29k after 2 days, Q112 train doors 0.35k / Q111 vacuum 0.29k after 1 day. YouTube flat 0.77-1.12k (best Q103 1120, Q95 1119; avg view 23-38 s, Q98 54 s). Q113/Q114 posted today, no data yet. -> no new winner since Q103; rail + YOU on a big moving vehicle stays the guide. Made Q115 ferry = submarine + Q116 goods-train crane.
+- 2026-12-18 (TikTok views): Q103 car train 16.5k (likes 365) = still the best ever by far; Q95 swing bridge 3.1k, Q90 tunnel borer 3.7k, Q87 blade 3.2k, Q88 conveyor 2.2k; Q107 parking tower 0.99k, Q108 wrecking ball 0.92k, Q100 barrier 0.98k; Q110 turntable 0.60k, Q112 train doors 0.41k, Q113 cargo plane 0.53k, Q114 big wheel 0.53k, Q111 0.31k, Q109 0.29k (likes 9-35, comments 0-3). Q115/Q116 posted today. -> no new winner; YOU on a big moving vehicle stays the guide. Made Q117 camper roof tent flies like a kite with grandpa napping in it (rope snags your bumper) + Q118 the motorway bridge you wait on is on a giant transporter and drives off with you (wide load / police escort). Took Dec-17 item 3 instead of the night-train item (too close to Q103 blanket/seaside + Q112 crossways in a train).
 
 ## History (folder | Q | hook)
 - ep2 | Q2 | There's just one problem. The other lane is full of tanks. And they're all looking at you. What do y
@@ -200,3 +201,5 @@ Schedule: every day 15:30 + 18:00 Europe/Berlin. Daily run produces the NEXT day
 - ep119 | Q114 | (classic + LOOK2) Then, ping! One gondola drops off. The big wheel breaks loose. And rolls straight at you. What do you do?
 - ep120 | Q115 | (classic + LOOK2) Then, an alarm. The ferry starts to dive. It's not a ferry. It's a submarine. What do you do?
 - ep121 | Q116 | (classic + LOOK2) Then it stops. A crane swings out. Clonk! And it loads your car onto a wagon. What do you do?
+- ep122 | Q117 | (classic + LOOK2) Then, a gust of wind. The tent takes off like a kite. And its rope snags your bumper. What do you do?
+- ep123 | Q118 | (classic + LOOK2) Then an engine starts. Beep, beep, beep. The bridge lifts off its pillars. It's on a giant lorry. And it drives off, with you on it. What do you do?

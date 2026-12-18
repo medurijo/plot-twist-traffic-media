@@ -168,7 +168,7 @@ const pyT = canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#bfe0ff'; g.fillRe
 const GP = makePerson({ skin: SKIN[1], shirt: '#ffffff', map: pyT, pants: '#ffffff', pmap: pyT, hair: '#e8e8ee', brow: '#d0d0d8', hairStyle: 'side', tache: true, bignose: true, glasses: false, seed: 9, s: 0.8, parent: TFL });
 const capT = canvasTex(128, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#ffffff' : '#e2263a'; g.fillRect(0, i * 32, w, 32); } });
 function makeCap() { const g = new THREE.Group(); const c = cadd(new THREE.ConeGeometry(0.33, 0.62, 24, 6, true), STD('#ffffff', { map: capT, roughness: 0.85, side: THREE.DoubleSide }), 0, 0.31, 0, g); const p = c.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) + 0.31; p.setZ(i, p.getZ(i) - 0.55 * (y / 0.62) ** 2); p.setY(i, p.getY(i) - 0.12 * (y / 0.62) ** 2); } c.geometry.computeVertexNormals(); cadd(new THREE.TorusGeometry(0.32, 0.06, 8, 24), STD('#ffffff', { roughness: 0.9 }), 0, 0.02, 0, g).rotation.x = HP; const b = cadd(new THREE.SphereGeometry(0.12, 14, 10), STD('#ffffff', { roughness: 0.9 }), 0, 0.5, -0.56, g); g.userData.bob = b; return g; }
-const CAPH = makeCap(); CAPH.position.set(0, 0.2, -0.03); CAPH.rotation.x = -0.25; GP.head.add(CAPH);
+const CAPH = makeCap(); CAPH.position.set(0, 0.2, -0.03); CAPH.rotation.set(-0.15, -HP, 0, 'YXZ'); GP.head.add(CAPH);
 const CAPF = makeCap(); scene.add(CAPF); CAPF.scale.setScalar(0.8);
 
 // ---------------- hero ----------------

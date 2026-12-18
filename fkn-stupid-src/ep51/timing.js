@@ -1,7 +1,7 @@
 // ---------- timeline (word-exact from ElevenLabs transcript, ep4 take1) ----------
-const TIM = window.TIM || { L: [0.1, 4.75, 7.67, 11.285, 15.42, 18.46, 21.7, 25.59, 29.315, 33.07, 36.4, 39.77, 42.765, 45.53], end: 48.7 };
+const TIM = window.TIM || { L: [0.08, 2.72, 5.093, 7.8, 9.84, 11.6, 13.44, 15.467, 17.664, 19.84, 21.68, 24, 26, 28.08], end: 30.24 };
 const NOFF = .15; const P = TIM.L.map(x => x + NOFF); const NEND = TIM.end + NOFF; const TAIL = 1.2; const T_END = NEND + TAIL;
-const WD = {tied0: 0.48, tree0: 1.98, roof0: 3.68, fucking1: 5.645, knot: 6.6, cop2: 8.005, zipped: 8.43, unsecured: 9.52, load: 10.215, tied3: 12.045, better: 14.26, doors: 16.27, open: 17.39, drove: 19.22, roof5: 20.63, sprinted: 22.55, ahead: 23.2, stop6: 24.095, hit: 26.35, fucking2: 27.2, brakes: 28.155, flew: 30.21, rocket: 31.91, landed: 33.495, cop9: 35.375, straight: 37.095, star: 37.895, top10: 38.745, decorated: 40.53, anyway: 41.605, merry: 42.765, fucking3: 43.28, christmas12: 44.235, went: 46.38, buy: 47.23, another: 47.655, tree13: 48.26};
+const WD = {tied0: 0.24, tree0: 1.12, roof0: 2, fucking1: 3.587, knot: 4.04, cop2: 5.24, zipped: 5.44, unsecured: 6.4, load: 6.96, tied3: 8.213, better: 9.16, doors: 10.32, open: 10.96, drove: 11.96, roof5: 12.76, sprinted: 13.84, ahead: 14.36, stop6: 14.76, hit: 15.76, fucking2: 16.16, brakes: 16.64, flew: 18.16, rocket: 19.04, landed: 20.04, cop9: 20.96, straight: 22.16, star: 22.76, top10: 23.12, decorated: 24.52, anyway: 25.16, merry: 26, fucking3: 26.56, christmas12: 26.96, went: 28.88, buy: 29.2, another: 29.48, tree13: 29.84};
 for (const k in WD) WD[k] += NOFF;
 const ph = t => { let i = 0; for (let k = 0; k < P.length; k++) if (t >= P[k]) i = k; return i; }; const pend = i => P[i + 1] ?? NEND; const pu = (t, i) => clamp((t - P[i]) / (pend(i) - P[i])); const at = (i, f) => P[i] + (pend(i) - P[i]) * f;
 const CAPS = ['He tied a Christmas tree *to his car roof.*',

@@ -58,7 +58,7 @@ const T_PAT = WD.fucking1 - .05;
 const T_CARR = WD.unsecured - .2, T_TIX = WD.load - .05;
 const T_Z0 = P[3] + .3, T_Z1 = pend(3) - .3;
 const T_YANK = WD.doors - .2, T_FLOP = WD.open + .1;
-const T_HOPR = P[5] + .15, T_SIT = P[5] + .55, T_GO = WD.drove + .1;
+const T_HOPR = P[5] + .15, T_SIT = P[5] + .55, T_GO = Math.max(WD.drove + .1, T_SIT + .1);
 const T_COPIN = P[6] + .1, T_COPST = WD.stop6 + .1;
 const T_BRK = WD.fucking2 - .05, T_HFLY = T_BRK + .05;
 const T_LAUNCH = WD.flew - .1, T_TLAND2 = WD.landed + .1;

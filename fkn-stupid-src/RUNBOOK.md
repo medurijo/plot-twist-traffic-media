@@ -172,3 +172,10 @@ Setup in a fresh container: `cd /home/claude && (git -C plot-twist-traffic-media
 - Choir/crowd episodes: place the hero at the door on one side and the crowd on the other, all turned ~0.5 rad toward a front-LEFT camera (S0E [-1.2,5.8,6.0]) so neither blocks the other (ep49 first S0 from the right hid the hero behind the carolers).
 - CRIME signs cover the top ~45 % of the frame: never put a sign over a beat that happens high in frame (ep49 moved CRIME #2 off the window-explosion shot to the start of the next line).
 - Full ep48+ep49 run: TTS 1 min, code ~20 min each, 3–5 still rounds each, renders ~7 min each.
+- Credits out until a known reset time: build both scenes on placeholder timing right away, push WIP, and `send_later` into the same session a few minutes after the reset — Dec 18 still made both same-day slots (TTS 12:21, both scheduled by ~12:45).
+- Giant props (11 m Santa) fill the yard: hop them over the fence onto the sidewalk for 'sits on X' beats instead of squeezing between fence and house (ep50).
+- Rope hang point: put the hanging hero ~60 % of the way from the balloon to the anchor, or the balloon hides him from street cameras (ep50).
+- Car + wide loops of rope read as a cage from close cameras — keep car shots ≥ 9 m away (ep51).
+- A tree landing 'on' someone: scale the tree so the second cone covers the head (TS .7 for a 2.75 m cop); only the legs show = trunk (ep51).
+- Loop walk-ins (intro at negative t): start the walker ≤ 1 m outside the S0 frame, real last lines are only ~2 s (ep51 first placeholder had him off-screen).
+- Full ep50+ep51 run (after TTS): 1 still round each on real timing, renders ~7 min each.

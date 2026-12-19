@@ -1,0 +1,63 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 119,
+  "next": ["AN ICEBREAKER COMES", "THROUGH THE ICE ROAD"],
+  "gfx": true,
+  "gfxopt": {"look2": true, "dof": true, "sunDir": [80, 60, 45], "sunCol": "#ffd9a8", "hemi": 0.85, "vignette": 0.14, "contrast": 1.08}
+ },
+ "segments": [
+  {"id": "hook1", "text": "Rush hour in the city. You're stuck behind a tram.", "gap": 0.35},
+  {"id": "hook2", "text": "Then its back opens up, like a garage. A ramp comes down. And it swallows your car. What do you do?", "gap": 0.75},
+  {"id": "wrong1", "text": "Easy. Honk! Reverse! Get out of there!", "gap": 0.5},
+  {"id": "wrong2", "text": "But the door snaps shut, halfway. Your car is stuck, like a tongue. And the tram drives off.", "gap": 0.5},
+  {"id": "wrong3", "text": "Round the corners, you swing like a tail. Bins! A news stand! A hot dog cart! And at the depot? You're tram number seven and a half.", "gap": 1.4},
+  {"id": "wrong4", "text": "Exam failed.", "gap": 0.85},
+  {"id": "right1", "text": "Here's how you do it properly.", "gap": 0.3},
+  {"id": "right2", "text": "Engine off. Window down. And stamp your ticket.", "gap": 0.5},
+  {"id": "right3", "text": "Now sit back. The tram glides past the whole traffic jam.", "gap": 0.5},
+  {"id": "right4", "text": "The passengers wave. A little boy hands you a pretzel.", "gap": 0.6},
+  {"id": "right5", "text": "Ding, ding! Your stop. The ramp comes down, and you roll out.", "gap": 0.5},
+  {"id": "right6", "text": "And the conductor gives you your very own tram bell.", "gap": 0.9},
+  {"id": "right7", "text": "Exam passed.", "gap": 1.2},
+  {"id": "outro", "text": "Next exam question: an icebreaker comes straight through the ice road. Follow, so you don't miss it.", "gap": 1.1}
+ ],
+ "cues": [
+  ["hook1", "tram", "bell", 0.12, 0.2],
+  ["hook2", "opens", "servo", 0.16, 0],
+  ["hook2", "ramp", "servo", 0.14, 0.1],
+  ["hook2", "down", "thud", 0.3, 0.05],
+  ["hook2", "swallows", "slurp", 0.2, 0],
+  ["hook2", "car", "chomp", 0.22, 0.05],
+  ["wrong1", "Honk", "honk", 0.16, 0],
+  ["wrong1", "Reverse", "rev", 0.18, 0],
+  ["wrong2", "snaps", "clang", 0.12, 0.05],
+  ["wrong2", "tongue", "boing", 0.12, 0.05],
+  ["wrong2", "drives", "bell", 0.12, 0],
+  ["wrong3", "swing", "whoosh", 0.2, 0],
+  ["wrong3", "Bins", "clang", 0.12, 0],
+  ["wrong3", "news", "thud", 0.3, 0],
+  ["wrong3", "hot", "splat", 0.2, 0.1],
+  ["wrong3", "depot", "hiss", 0.1, 0],
+  ["wrong3", "half", "boing", 0.12, 0.1],
+  ["right1", "properly", "servo", 0.12, 0],
+  ["right2", "Engine", "pop", 0.2, 0.1],
+  ["right2", "Window", "servo", 0.08, 0.1],
+  ["right2", "ticket", "ding", 0.16, 0.25],
+  ["right3", "glides", "whoosh", 0.14, 0],
+  ["right4", "wave", "crowd", 0.1, 0],
+  ["right4", "pretzel", "pop", 0.25, 0.1],
+  ["right5", "Ding", "bell", 0.14, -0.05],
+  ["right5", "stop", "hiss", 0.12, 0],
+  ["right5", "comes", "servo", 0.14, 0],
+  ["right5", "roll", "thud", 0.25, 0.25],
+  ["right6", "bell", "ding", 0.18, 0.25],
+  ["right7", "Exam", "fanfare", 0.15],
+  ["right7", "passed", "pop", 0.3, 0.15]
+ ],
+ "beds": [
+  ["clack", ["wrong2"], ["wrong3"], 0.05],
+  ["clack", ["right3"], ["right4"], 0.04],
+  ["engine", ["hook1"], ["hook2"], 0.03]
+ ]
+}

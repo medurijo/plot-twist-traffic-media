@@ -526,3 +526,13 @@ User: "Du solltest nichts an der Art Video aendern, nur die Grafik. Also nicht d
 - "Every lane clears" reads only as one stagger wave starting on the word. Hide wrong-branch props (real bridge, gantry) in the other branch.
 - Escort cars with additive blue halos near the camera tint the frame purple: park them behind the subject.
 - make_thumb's ring is yellow (no colour parameter) – fine.
+
+## 49. Lessons (Dec 19 run, ep124/ep125)
+- Two forks in one message again (~23 min each incl. stills, commit, queue, thumbnail). Renders ~2.5 s/frame per runner.
+- Garage-door gag (ep124 tram): stow the ramp inside the floor slab (extend first, then tilt) – a ramp folded up in front of the door hides the opening.
+- Dollhouse interior shots of a vehicle (roof hidden) also need opaque bellows boxes and the overhead wire hidden. To see a car inside a vehicle through side windows, keep the camera low (3-4 m); glass opacity 0.07 (0.2 makes a red car pink).
+- Props hit by a swinging object: place them at init from the object's pose at the hit time.
+- ep124/fix_timings.py and ep125/fix_timings.py: run once after tts.py, before timeline2.
+- Pointed ship bow (ep125): shift each hull cross-section point forward with its height (x += rk(x)*(y-1)); a rounded plan alone looks like a drum.
+- WT trap: 'ice' matches "icebreaker" first -> pass k.
+- Line-to-target camera (hero in front, far subject behind): keep the camera height relative to the hero small (back 36, up 12); up 22 dropped the hero out of 9:16.

@@ -536,3 +536,9 @@ User: "Du solltest nichts an der Art Video aendern, nur die Grafik. Also nicht d
 - Pointed ship bow (ep125): shift each hull cross-section point forward with its height (x += rk(x)*(y-1)); a rounded plan alone looks like a drum.
 - WT trap: 'ice' matches "icebreaker" first -> pass k.
 - Line-to-target camera (hero in front, far subject behind): keep the camera height relative to the hero small (back 36, up 12); up 22 dropped the hero out of 9:16.
+
+## 50. Lessons (Dec 20 run, ep126/ep127)
+- Two forks in one message again (~19-22 min each incl. stills, commit, queue, thumbnail).
+- `WT()` drops hyphens before matching: "snow-plough" must be looked up as 'snowplough'.
+- mix_ep.py has new `sleigh`, `trainhorn`, `trainhorn2` cues (ep127).
+- ep126/fix_timings.py and ep127/fix_timings.py: run once after tts.py, before timeline2.

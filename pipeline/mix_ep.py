@@ -410,6 +410,18 @@ def chuff_bed(d):
     while t_ < d - 0.3: c = chuff1_sfx(); i = int(t_*SR); out[i:i+len(c)] += c[:len(out)-i] * (0.6 + 0.4*((int(t_/0.4)) % 2)); t_ += 0.4
     return out
 LIB["toot"] = toot_sfx; LIB["toot2"] = toot2_sfx; LIB["chuff"] = chuff1_sfx
+def sleigh_sfx(d=1.8):
+    # sleigh bells: quick shakes of small bright bells
+    o = np.zeros(int(d*SR)); t_ = 0.0; k = 0
+    while t_ < d - 0.25:
+        x = tt(0.22); f = 2600 + 900 * rng.random(); s_ = (np.sin(2*np.pi*f*x) + 0.5*np.sin(2*np.pi*f*2.76*x) + 0.3*np.sin(2*np.pi*f*5.4*x)) * np.exp(-x*22)
+        s_ = s_ + hp(rng.standard_normal(len(x)), 5000) * np.exp(-x*60) * 0.4; i = int(t_*SR); o[i:i+len(s_)] += s_[:len(o)-i] * (0.7 + 0.3*(k % 2)); t_ += 0.055 + 0.03*rng.random(); k += 1
+    return o * 0.35 * np.minimum(1, (d - tt(d))/0.4)
+def trainhorn_sfx(d=1.1):
+    # two-tone diesel horn
+    x = tt(d); s_ = sum(np.sign(np.sin(2*np.pi*f*x)) * 0.3 + np.sin(2*np.pi*f*x) for f in (277, 349)) / 2
+    return lp(s_, 2200) * np.minimum(1, x/0.04) * np.minimum(1, (d - x)/0.15) * 0.55
+LIB["sleigh"] = sleigh_sfx; LIB["trainhorn"] = trainhorn_sfx; LIB["trainhorn2"] = lambda: np.concatenate([trainhorn_sfx(0.45), np.zeros(int(0.12*SR)), trainhorn_sfx(0.6)])
 SC = json.load(open(os.path.join(EP, "script.json")))
 for cue in SC.get("cues", []):
     seg, word, name, g = cue[:4]; off = cue[4] if len(cue) > 4 else 0

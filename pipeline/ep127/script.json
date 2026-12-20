@@ -1,0 +1,376 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 122,
+  "next": [
+   "THE BAGGAGE CAROUSEL",
+   "ROAD"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "sunDir": [
+    -70,
+    30,
+    80
+   ],
+   "sunCol": "#ffc9a6",
+   "hemi": 0.95,
+   "vignette": 0.14,
+   "contrast": 1.08,
+   "hills": false,
+   "clouds": false
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Heavy snow. A little level crossing in the countryside. You're halfway across.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "Then, a horn. A snow-plough train. It clears the tracks. And the road. And it scoops you up, onto its blade. What do you do?",
+   "gap": 0.75
+  },
+  {
+   "id": "wrong1",
+   "text": "Easy. Floor it! Drive off the blade!",
+   "gap": 0.5
+  },
+  {
+   "id": "wrong2",
+   "text": "The wheels spin. The snow piles up. And the blade throws you, with the snow. Whoosh!",
+   "gap": 0.5
+  },
+  {
+   "id": "wrong3",
+   "text": "Over the forest. Plop! Into Santa's sleigh. The reindeer panic. And take off. Without Santa. Next stop: the North Pole!",
+   "gap": 1.3
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 0.85
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Engine off. Handbrake on. Hazards on.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "You're part of the train now. Just enjoy the ride.",
+   "gap": 0.5
+  },
+  {
+   "id": "right4",
+   "text": "Thick snow. Your hazards light the way. And the driver sees it: a school bus, stuck on the tracks!",
+   "gap": 0.5
+  },
+  {
+   "id": "right5",
+   "text": "He brakes. Just in time. Hello, kids!",
+   "gap": 0.5
+  },
+  {
+   "id": "right6",
+   "text": "At the station, the blade sets you down. And the driver's present: your very own snow plough. Toot, toot!",
+   "gap": 0.9
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.2
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the baggage carousel road. Follow, so you don't miss it.",
+   "gap": 1.1
+  }
+ ],
+ "cues": [
+  [
+   "hook2",
+   "horn",
+   "trainhorn",
+   0.2,
+   -0.1
+  ],
+  [
+   "hook2",
+   "clears",
+   "whoosh",
+   0.14,
+   0
+  ],
+  [
+   "hook2",
+   "scoops",
+   "thud",
+   0.32,
+   0.05
+  ],
+  [
+   "hook2",
+   "blade",
+   "clang",
+   0.12,
+   0
+  ],
+  [
+   "wrong1",
+   "Floor",
+   "rev",
+   0.18,
+   0
+  ],
+  [
+   "wrong2",
+   "spin",
+   "rev",
+   0.14,
+   0
+  ],
+  [
+   "wrong2",
+   "piles",
+   "whoosh",
+   0.12,
+   0
+  ],
+  [
+   "wrong2",
+   "throws",
+   "boing",
+   0.14,
+   0
+  ],
+  [
+   "wrong2",
+   "Whoosh",
+   "whoosh",
+   0.22,
+   0
+  ],
+  [
+   "wrong3",
+   "forest",
+   "whoosh",
+   0.14,
+   0
+  ],
+  [
+   "wrong3",
+   "Plop",
+   "thud",
+   0.35,
+   0
+  ],
+  [
+   "wrong3",
+   "panic",
+   "sleigh",
+   0.22,
+   0
+  ],
+  [
+   "wrong3",
+   "take",
+   "whoosh",
+   0.16,
+   0.1
+  ],
+  [
+   "wrong3",
+   "Without",
+   "sleigh",
+   0.18,
+   0
+  ],
+  [
+   "wrong3",
+   "North",
+   "chime",
+   0.12,
+   0.2
+  ],
+  [
+   "right2",
+   "Engine",
+   "hiss",
+   0.1,
+   0
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "clang",
+   0.1,
+   0.1
+  ],
+  [
+   "right2",
+   "Hazards",
+   "blinkfx",
+   0.25,
+   0.1
+  ],
+  [
+   "right4",
+   "hazards",
+   "blinkfx",
+   0.22,
+   0
+  ],
+  [
+   "right4",
+   "sees",
+   "ding",
+   0.12,
+   0.1
+  ],
+  [
+   "right4",
+   "bus",
+   "trainhorn",
+   0.16,
+   0.1
+  ],
+  [
+   "right5",
+   "brakes",
+   "hiss",
+   0.18,
+   0
+  ],
+  [
+   "right5",
+   "time",
+   "thud",
+   0.2,
+   0.05
+  ],
+  [
+   "right5",
+   "kids",
+   "crowd",
+   0.14,
+   0
+  ],
+  [
+   "right6",
+   "sets",
+   "servo",
+   0.16,
+   0
+  ],
+  [
+   "right6",
+   "down",
+   "thud",
+   0.25,
+   0.1
+  ],
+  [
+   "right6",
+   "present",
+   "pop",
+   0.25,
+   0.1
+  ],
+  [
+   "right6",
+   "plough",
+   "chime",
+   0.14,
+   0.1
+  ],
+  [
+   "right6",
+   "Toot",
+   "trainhorn",
+   0.13,
+   0
+  ],
+  [
+   "right6",
+   "toot",
+   "trainhorn",
+   0.13,
+   0,
+   1
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ],
+  [
+   "right7",
+   "passed",
+   "pop",
+   0.3,
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "wind",
+   [
+    "hook1"
+   ],
+   [
+    "hook2"
+   ],
+   0.05
+  ],
+  [
+   "engine",
+   [
+    "hook2"
+   ],
+   [
+    "wrong2"
+   ],
+   0.035
+  ],
+  [
+   "clack",
+   [
+    "right3"
+   ],
+   [
+    "right4"
+   ],
+   0.06
+  ],
+  [
+   "wind",
+   [
+    "right3"
+   ],
+   [
+    "right5"
+   ],
+   0.05
+  ],
+  [
+   "wind",
+   [
+    "wrong3"
+   ],
+   [
+    "wrong4"
+   ],
+   0.06
+  ]
+ ]
+}

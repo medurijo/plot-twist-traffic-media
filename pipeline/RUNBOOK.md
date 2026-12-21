@@ -553,3 +553,13 @@ User: the driving-test niche is getting tired; wants something new in the same d
 - `WT()` drops hyphens before matching: "snow-plough" must be looked up as 'snowplough'.
 - mix_ep.py has new `sleigh`, `trainhorn`, `trainhorn2` cues (ep127).
 - ep126/fix_timings.py and ep127/fix_timings.py: run once after tts.py, before timeline2.
+
+## 51. Lessons (Dec 21 run, ep128/ep129)
+- Two forks in one message again (~25 min each incl. stills, commit, queue, thumbnail). Both scripts came out ~66.5 s – write shorter.
+- Indoor hall (ep128): thick outer wall boxes + glass roof (noAO, no shadow) with steel beams = striped sunlight; keep cameras below roof height (y < 11.5) or the beam grid lies over the frame.
+- Carousel/loop road (ep128): one `beltAt(q)` (stadium of straights + semicircles) drives belt ribbon (texture offset.x = -B/tile), kerb, luggage and car; solve the belt-speed gains so the car is at a chosen q on a chosen word.
+- Cartoon arm stretch (ep128 `aimArm(u, i, target, maxS)`); `pose()` must reset arm scale every frame. Rubber flap curtains read better sliding apart than swinging out.
+- A long vehicle doesn't fit a side view in 9:16: front, rear-3/4 or telephoto front shots (ep129 hovercraft).
+- Inflating skirt (ep129): one tube along a rounded rectangle with a morph target (flat -> fat) + matching lift; same trick for a growing lifebuoy.
+- Sea material: roughness ~0.75, envMapIntensity ~0.35 (ep120 values give white sun glare looking into the sun).
+- Right branch travelling to a destination: more speed, and keep the destination beach just under the stop point. ep128/ep129 fix_timings.py: run once after tts.py.

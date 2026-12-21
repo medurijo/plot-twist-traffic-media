@@ -12,6 +12,7 @@ STYLE: from Q34 back to the OLD opening style (no driving-tip/rule intro), see R
 Then from IDEAS.md: the Nov-27 list (tangible vehicles/structures doing something TO you), in order, never two of the same category in a row.
 
 Schedule: every day 15:30 + 18:00 Europe/Berlin. Daily run produces the NEXT day's two videos.
+FORMAT PLAN (user 21 Dec): from posting day 2026-12-23: 15:30 = driving test (classic), 18:00 = CHAIN REACTION (RUNBOOK 2c). Next chain = CR1 (IDEAS chain list item 1). Posting day 2026-12-22 = two driving-test episodes.
 
 ## Performance notes
 - 2026-11-03 (TikTok views, last ~14 days): best ~5k = Q29 treadmill, Q28 fashion photographer, Q26 sumo parking, Q21 dragon parking (all mystery/twist openings, characters with personality; parking + big characters work).

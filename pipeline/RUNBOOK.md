@@ -86,6 +86,17 @@ User: "Du solltest nichts an der Art Video aendern, nur die Grafik. Also nicht d
 - REFERENCE for this mix: pipeline/ep117 (Q112, rebuilt: classic script/HUD + new graphics, 54 s). ep116 was FORMAT 3; use it only for graphics/helpers, not for structure, HUD or script. Any later mention of FORMAT 3 in the lessons/IDEAS/STATE is history.
 - Do not change the kind of video again without the user asking for it.
 
+## 2c. NEW SECOND FORMAT: CHAIN REACTION (user, 21 Dec 2026, binding)
+User: the driving-test niche is getting tired; wants something new in the same dumb/funny direction, SAME look (LOOK2 3D cartoon, characters with big eyes). He picked the chain-reaction idea and said yes to testing it.
+- Slots: **15:30 stays a driving-test episode** (classic, RUNBOOK 2b, announced in the previous Q outro). **18:00 = CHAIN REACTION** for every posting day from **2026-12-23** on (so from the Dec 22 run). Posting day 2026-12-22 still gets two driving-test episodes. After ~a week compare the numbers in STATE.md and tell the user.
+- Idea: one tiny everyday mishap starts a chain; every step causes the next and the scale grows (table -> street -> town -> country -> sky/space). It ends in one absurd final image and LOOPS back to the very first frame (the last step causes the first one again).
+- Script: ~40-55 s, Kokoro bm_george, 10-14 short lines. hook1 = the trigger in one line ("It all started with one little spoon."), then steps step1..stepN, each "Which ..."/"So ..."/"And ..." style, last line leads straight into the loop. NO "What do you do?", no wrong/right, no rewind, no exam, no spoken outro (the loop is the ending; a small HUD "FOLLOW FOR THE NEXT CHAIN" in the last 2 s is fine).
+- Visuals: camera follows the chain with cuts/whip pans; every new character reacts with big eyes (shock face, squash & stretch); HUD: pill "CHAIN REACTION #N" + a step counter ("STEP 7") that ticks up with a pop; punch/shake/speedLines at the big steps. At least one step goes past a road/car so it still fits the channel name.
+- Tech: mix_ep.py and common.js assume hook/wrong/right/rewind segments (tRew0 = S("wrong4"), "WRONG"/"RIGHT WAY" pills). The first chain run must add a `meta.fmt = "chain"` branch (mix: no rewind sweep/exam sounds, music builds in steps, big final sting; common.js: no wrong/right pills, step counter) and document it here. Check stills of the loop: frame at TOTAL-0.03 must match frame 0.
+- Folders: keep using the next free epNN (the Q = folder-5 rule no longer holds); STATE history marks chain episodes as "CR#".
+- Publishing: YT title like `One Spoon DESTROYED the Moon?! 🥄 Chain Reaction #1`; TikTok title similar; text: `Chain reaction #N: <trigger> ... and then it got out of hand.\n\nWhich step was the dumbest? Comment 👇\n\n#plottwisttraffic #chainreaction #plottwist #funny #animation #shorts`; thumbnail = the trigger small + the absurd end big, caption like "ONE SPOON / -> THE MOON?!".
+- Ideas: IDEAS.md "Chain reaction list (Dec 21)", in order.
+
 ## 3. Build an episode (commands from /home/claude/fahrschule)
 1. `mkdir epNN && cp ep38/scene.html epNN/` ; write `epNN/script.json`
    (meta q + next[2 lines], segments hook1,hook2,wrong1-4,right1-7,outro; cues

@@ -1,0 +1,447 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 124,
+  "next": [
+   "THE LEVEL CROSSING",
+   "THAT SWITCHES YOU ONTO THE RAILS"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "sunDir": [
+    -60,
+    55,
+    90
+   ],
+   "sunCol": "#ffe0b8",
+   "hemi": 0.9,
+   "vignette": 0.16,
+   "contrast": 1.08,
+   "hills": false
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "A sunny day at the seaside. You park right at the front. Best view.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "Then, a rumble. The car park starts to inflate. It rises. It's a hovercraft. And it's leaving. What do you do?",
+   "gap": 0.75
+  },
+  {
+   "id": "wrong1",
+   "text": "Easy. Floor it! Drive off the edge!",
+   "gap": 0.5
+  },
+  {
+   "id": "wrong2",
+   "text": "But the edge is rubber. Boing! Boing! Higher. And higher.",
+   "gap": 0.5
+  },
+  {
+   "id": "wrong3",
+   "text": "Whoosh! Across the bay. Clonk! Right on top of the lighthouse. The keeper drops his tea. And your headlights go round and round.",
+   "gap": 1.2
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 0.85
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Engine off. Handbrake on. Hazards on.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "You're a passenger now. Beep! The parking machine prints you a ferry ticket.",
+   "gap": 0.5
+  },
+  {
+   "id": "right4",
+   "text": "Dolphins race alongside. And one jumps right over your bonnet!",
+   "gap": 0.5
+  },
+  {
+   "id": "right5",
+   "text": "Land ahoy! The car park comes down gently. And you're first off.",
+   "gap": 0.5
+  },
+  {
+   "id": "right6",
+   "text": "The captain waves goodbye. And throws you a present: a lifebuoy. Car-sized!",
+   "gap": 0.9
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.2
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the level crossing that switches you onto the rails. Follow, so you don't miss it.",
+   "gap": 1.1
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "A",
+   "waves",
+   0.1,
+   0
+  ],
+  [
+   "hook1",
+   "front",
+   "waves",
+   0.08,
+   0
+  ],
+  [
+   "hook2",
+   "rumble",
+   "boom",
+   0.16,
+   0
+  ],
+  [
+   "hook2",
+   "inflate",
+   "hiss",
+   0.16,
+   0
+  ],
+  [
+   "hook2",
+   "rises",
+   "servo",
+   0.14,
+   0
+  ],
+  [
+   "hook2",
+   "hovercraft",
+   "jet",
+   0.1,
+   0
+  ],
+  [
+   "hook2",
+   "leaving",
+   "shiphorn",
+   0.16,
+   0
+  ],
+  [
+   "wrong1",
+   "Floor",
+   "rev",
+   0.18,
+   0
+  ],
+  [
+   "wrong1",
+   "edge",
+   "whoosh",
+   0.12,
+   0
+  ],
+  [
+   "wrong2",
+   "rubber",
+   "boing",
+   0.16,
+   0.05
+  ],
+  [
+   "wrong2",
+   "Boing",
+   "boing",
+   0.22,
+   0
+  ],
+  [
+   "wrong2",
+   "Boing",
+   "boing",
+   0.24,
+   0,
+   1
+  ],
+  [
+   "wrong2",
+   "Higher",
+   "boing",
+   0.26,
+   0
+  ],
+  [
+   "wrong2",
+   "higher",
+   "boing",
+   0.28,
+   0,
+   1
+  ],
+  [
+   "wrong3",
+   "Whoosh",
+   "whoosh",
+   0.22,
+   0
+  ],
+  [
+   "wrong3",
+   "bay",
+   "waves",
+   0.08,
+   0
+  ],
+  [
+   "wrong3",
+   "Clonk",
+   "clang",
+   0.2,
+   0
+  ],
+  [
+   "wrong3",
+   "Clonk",
+   "thud",
+   0.3,
+   0
+  ],
+  [
+   "wrong3",
+   "drops",
+   "whoosh",
+   0.08,
+   0.15
+  ],
+  [
+   "wrong3",
+   "tea",
+   "splat",
+   0.18,
+   0.1
+  ],
+  [
+   "wrong3",
+   "round",
+   "servo",
+   0.12,
+   0
+  ],
+  [
+   "right2",
+   "Engine",
+   "hiss",
+   0.1,
+   0
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "clang",
+   0.1,
+   0.1
+  ],
+  [
+   "right2",
+   "Hazards",
+   "blinkfx",
+   0.25,
+   0.1
+  ],
+  [
+   "right3",
+   "passenger",
+   "waves",
+   0.08,
+   0
+  ],
+  [
+   "right3",
+   "Beep",
+   "beep",
+   0.22,
+   0
+  ],
+  [
+   "right3",
+   "prints",
+   "servo",
+   0.12,
+   0
+  ],
+  [
+   "right3",
+   "ticket",
+   "pop",
+   0.22,
+   0
+  ],
+  [
+   "right4",
+   "Dolphins",
+   "splash",
+   0.14,
+   0
+  ],
+  [
+   "right4",
+   "alongside",
+   "chirp",
+   0.12,
+   0
+  ],
+  [
+   "right4",
+   "jumps",
+   "splash",
+   0.2,
+   0
+  ],
+  [
+   "right4",
+   "over",
+   "whoosh",
+   0.14,
+   0
+  ],
+  [
+   "right4",
+   "bonnet",
+   "splash",
+   0.16,
+   0.2
+  ],
+  [
+   "right5",
+   "ahoy",
+   "shiphorn",
+   0.14,
+   0
+  ],
+  [
+   "right5",
+   "comes",
+   "hiss",
+   0.22,
+   0
+  ],
+  [
+   "right5",
+   "first",
+   "ding",
+   0.14,
+   0
+  ],
+  [
+   "right6",
+   "waves",
+   "shiphorn",
+   0.1,
+   0
+  ],
+  [
+   "right6",
+   "throws",
+   "whoosh",
+   0.14,
+   0
+  ],
+  [
+   "right6",
+   "lifebuoy",
+   "boing",
+   0.2,
+   0.25
+  ],
+  [
+   "right6",
+   "sized",
+   "chime",
+   0.14,
+   0
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15,
+   0
+  ],
+  [
+   "right7",
+   "passed",
+   "pop",
+   0.3,
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "wind",
+   [
+    "hook1"
+   ],
+   [
+    "hook1"
+   ],
+   0.04
+  ],
+  [
+   "engine",
+   [
+    "hook2"
+   ],
+   [
+    "wrong3"
+   ],
+   0.03
+  ],
+  [
+   "wind",
+   [
+    "wrong3"
+   ],
+   [
+    "wrong4"
+   ],
+   0.05
+  ],
+  [
+   "engine",
+   [
+    "right3"
+   ],
+   [
+    "right5"
+   ],
+   0.03
+  ],
+  [
+   "wind",
+   [
+    "right3"
+   ],
+   [
+    "right4"
+   ],
+   0.04
+  ]
+ ]
+}

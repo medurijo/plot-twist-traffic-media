@@ -1,0 +1,356 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "fmt": "chain",
+  "cr": 1,
+  "steps": [
+   [
+    "hook1",
+    "spoon"
+   ],
+   [
+    "s1",
+    "Clink"
+   ],
+   [
+    "s2",
+    "Which"
+   ],
+   [
+    "s3",
+    "Splat"
+   ],
+   [
+    "s4",
+    "So"
+   ],
+   [
+    "s5",
+    "Which"
+   ],
+   [
+    "s6",
+    "Its"
+   ],
+   [
+    "s7",
+    "So"
+   ],
+   [
+    "s8",
+    "Straight"
+   ],
+   [
+    "s9",
+    "Boom"
+   ],
+   [
+    "s10",
+    "Turns"
+   ],
+   [
+    "s11",
+    "And"
+   ],
+   [
+    "s12",
+    "Plop"
+   ]
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "sunDir": [
+    70,
+    60,
+    90
+   ],
+   "sunCol": "#ffd9a8",
+   "hemi": 0.85,
+   "vignette": 0.16,
+   "contrast": 1.08,
+   "hills": false
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "It all started with one little spoon.",
+   "gap": 0.35
+  },
+  {
+   "id": "s1",
+   "text": "Clink! Which woke up the dog.",
+   "gap": 0.3
+  },
+  {
+   "id": "s2",
+   "text": "Which tripped the waiter. And the cake went flying.",
+   "gap": 0.3
+  },
+  {
+   "id": "s3",
+   "text": "Splat! Right on a pigeon.",
+   "gap": 0.3
+  },
+  {
+   "id": "s4",
+   "text": "So five hundred pigeons took off. All at once.",
+   "gap": 0.4
+  },
+  {
+   "id": "s5",
+   "text": "Which lifted the hot-air balloon. Way too early.",
+   "gap": 0.35
+  },
+  {
+   "id": "s6",
+   "text": "Its rope hooked the ice-cream van.",
+   "gap": 0.3
+  },
+  {
+   "id": "s7",
+   "text": "So the van rolled down the hill. Faster and faster. Across the main road.",
+   "gap": 0.35
+  },
+  {
+   "id": "s8",
+   "text": "Straight into the fireworks shop.",
+   "gap": 0.7
+  },
+  {
+   "id": "s9",
+   "text": "Boom! Ten thousand rockets. All at the moon.",
+   "gap": 0.9
+  },
+  {
+   "id": "s10",
+   "text": "Turns out, the moon really is made of cheese.",
+   "gap": 0.5
+  },
+  {
+   "id": "s11",
+   "text": "And one little crumb fell off. All the way down.",
+   "gap": 0.25
+  },
+  {
+   "id": "s12",
+   "text": "Plop. Right on the spoon.",
+   "gap": 0.6
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "It",
+   "snore",
+   0.12,
+   0.0
+  ],
+  [
+   "hook1",
+   "with",
+   "snore",
+   0.12,
+   0.0
+  ],
+  [
+   "s1",
+   "Clink",
+   "ding",
+   0.35,
+   -0.04
+  ],
+  [
+   "s1",
+   "woke",
+   "bark",
+   0.55,
+   0.12
+  ],
+  [
+   "s1",
+   "woke",
+   "thud",
+   0.3,
+   0.28
+  ],
+  [
+   "s2",
+   "tripped",
+   "whoosh",
+   0.3,
+   0.0
+  ],
+  [
+   "s2",
+   "waiter",
+   "thud",
+   0.5,
+   -0.05
+  ],
+  [
+   "s2",
+   "cake",
+   "whoosh",
+   0.25,
+   0.0
+  ],
+  [
+   "s3",
+   "Splat",
+   "splat",
+   0.6,
+   0.0
+  ],
+  [
+   "s3",
+   "pigeon",
+   "coo",
+   0.5,
+   0.25
+  ],
+  [
+   "s4",
+   "took",
+   "flutter",
+   0.7,
+   -0.08
+  ],
+  [
+   "s5",
+   "lifted",
+   "burner",
+   0.3,
+   0.0
+  ],
+  [
+   "s5",
+   "lifted",
+   "crack",
+   0.3,
+   0.45
+  ],
+  [
+   "s6",
+   "hooked",
+   "clang",
+   0.45,
+   0.05
+  ],
+  [
+   "s7",
+   "rolled",
+   "jingle",
+   0.3,
+   0.0
+  ],
+  [
+   "s7",
+   "Faster",
+   "jingle",
+   0.3,
+   0.0
+  ],
+  [
+   "s7",
+   "Across",
+   "honk3",
+   0.4,
+   0.15
+  ],
+  [
+   "s8",
+   "shop",
+   "glass",
+   0.7,
+   0.03
+  ],
+  [
+   "s8",
+   "shop",
+   "crackle",
+   0.18,
+   0.35
+  ],
+  [
+   "s9",
+   "Boom",
+   "boom",
+   0.9,
+   0.0
+  ],
+  [
+   "s9",
+   "Boom",
+   "rockets",
+   0.5,
+   0.12
+  ],
+  [
+   "s9",
+   "moon",
+   "crackle",
+   0.5,
+   -0.3
+  ],
+  [
+   "s10",
+   "Turns",
+   "crack",
+   0.4,
+   0.3
+  ],
+  [
+   "s10",
+   "really",
+   "pop",
+   0.35,
+   0.0
+  ],
+  [
+   "s10",
+   "cheese",
+   "chime",
+   0.3,
+   0.6
+  ],
+  [
+   "s11",
+   "crumb",
+   "pop",
+   0.35,
+   0.0
+  ],
+  [
+   "s11",
+   "fell",
+   "whoosh",
+   0.4,
+   0.0
+  ],
+  [
+   "s11",
+   "All",
+   "whoosh",
+   0.3,
+   0.0
+  ],
+  [
+   "s12",
+   "Plop",
+   "pop",
+   0.45,
+   0.02
+  ],
+  [
+   "s12",
+   "spoon",
+   "ding",
+   0.15,
+   0.05
+  ]
+ ],
+ "beds": []
+}

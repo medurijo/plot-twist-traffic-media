@@ -15,7 +15,9 @@ S = lambda s: TL["segs"][s]
 def WT(seg, word, k=0):
     ws = [w for w in TL["segs"][seg]["words"] if w["w"].lower().strip(".,!?:;'").replace("'", "").startswith(word.lower().replace("'", ""))]
     return ws[min(k, len(ws) - 1)]["s"] if ws else TL["segs"][seg]["start"]
-tRew0, tRew1 = S("wrong4")["end"] + 0.05, S("right1")["start"]
+CHAIN = TL.get("meta", {}).get("fmt") == "chain"  # CHAIN REACTION format (RUNBOOK 2c): no wrong/right/rewind/outro segments
+tRew0, tRew1 = (TOTAL + 9, TOTAL + 9) if CHAIN else (S("wrong4")["end"] + 0.05, S("right1")["start"])
+STEP_T = [WT(st[0], st[1], st[2] if len(st) > 2 else 0) for st in TL.get("meta", {}).get("steps", [])] if CHAIN else []
 
 def add(buf, t, sig, g=1.0):
     i = int(max(0, t) * SR)
@@ -68,19 +70,27 @@ for sid, s in TL["segs"].items():
 voice = voice / (np.abs(voice).max() + 1e-9) * 0.89
 
 # ---------------- common stings ----------------
-add(sfx, S("hook2")["start"] - 0.1, whoosh(0.9), 0.15)
-add(sfx, WT("hook2", "What"), pop(), 0.3)
-add(sfx, S("wrong1")["start"], buzzer(), 0.5); add(sfx, S("wrong1")["start"] + 0.27, buzzer(), 0.5)
-add(sfx, WT("wrong4", "Exam"), thud(), 0.9); add(sfx, WT("wrong4", "Exam") + 0.05, lp(tone(110, 0.9, "saw", r=0.5), 900), 0.35)
-add(sfx, tRew0, whoosh(0.95, up=False), 0.35)
-for k in range(14): add(sfx, tRew0 + 0.05 + k*0.06, click(0.03, 5000), 0.2)
-add(sfx, S("right1")["start"], chord([523.25, 659.25], 0.6), 0.35); add(sfx, S("right1")["start"] + 0.14, chord([783.99, 1046.5], 0.7), 0.3)
-ep = WT("right7", "Exam"); add(sfx, ep, thud(), 0.8)
-for k, f in enumerate([523.25, 659.25, 783.99, 1046.5]): add(sfx, ep + 0.05 + k*0.09, chord([f], 0.9, r=0.45), 0.35)
-for k in range(30): add(sfx, ep + 0.05 + rng.random()*1.5, plink(2000 + rng.random()*2500), 0.05)
-add(sfx, S("outro")["start"] - 0.2, whoosh(0.9), 0.22)
-add(sfx, WT("outro", "Follow"), pop(), 0.3)
+if not CHAIN:
+    add(sfx, S("hook2")["start"] - 0.1, whoosh(0.9), 0.15)
+    add(sfx, WT("hook2", "What"), pop(), 0.3)
+    add(sfx, S("wrong1")["start"], buzzer(), 0.5); add(sfx, S("wrong1")["start"] + 0.27, buzzer(), 0.5)
+    add(sfx, WT("wrong4", "Exam"), thud(), 0.9); add(sfx, WT("wrong4", "Exam") + 0.05, lp(tone(110, 0.9, "saw", r=0.5), 900), 0.35)
+    add(sfx, tRew0, whoosh(0.95, up=False), 0.35)
+    for k in range(14): add(sfx, tRew0 + 0.05 + k*0.06, click(0.03, 5000), 0.2)
+    add(sfx, S("right1")["start"], chord([523.25, 659.25], 0.6), 0.35); add(sfx, S("right1")["start"] + 0.14, chord([783.99, 1046.5], 0.7), 0.3)
+    ep = WT("right7", "Exam"); add(sfx, ep, thud(), 0.8)
+    for k, f in enumerate([523.25, 659.25, 783.99, 1046.5]): add(sfx, ep + 0.05 + k*0.09, chord([f], 0.9, r=0.45), 0.35)
+    for k in range(30): add(sfx, ep + 0.05 + rng.random()*1.5, plink(2000 + rng.random()*2500), 0.05)
+    add(sfx, S("outro")["start"] - 0.2, whoosh(0.9), 0.22)
+    add(sfx, WT("outro", "Follow"), pop(), 0.3)
 
+if CHAIN:  # chain stings: whoosh into every step + a pop whose pitch climbs with the step number; big sting on the last step
+    for k, ts in enumerate(STEP_T):
+        add(sfx, ts - 0.35, whoosh(0.5), 0.1)
+        add(sfx, ts, plink(880 * 2 ** (k / 12 * 2)), 0.12)
+    if STEP_T:
+        te = STEP_T[-1]
+        for k, f in enumerate([523.25, 659.25, 783.99, 1046.5, 1318.5]): add(sfx, te + 0.04 + k * 0.07, chord([f], 0.9, r=0.45), 0.28)
 # ---------------- episode SFX ----------------
 if Q == 2:
     # tank convoy: diesel rumble + track clatter, all the time
@@ -422,6 +432,40 @@ def trainhorn_sfx(d=1.1):
     x = tt(d); s_ = sum(np.sign(np.sin(2*np.pi*f*x)) * 0.3 + np.sin(2*np.pi*f*x) for f in (277, 349)) / 2
     return lp(s_, 2200) * np.minimum(1, x/0.04) * np.minimum(1, (d - x)/0.15) * 0.55
 LIB["sleigh"] = sleigh_sfx; LIB["trainhorn"] = trainhorn_sfx; LIB["trainhorn2"] = lambda: np.concatenate([trainhorn_sfx(0.45), np.zeros(int(0.12*SR)), trainhorn_sfx(0.6)])
+def bark_sfx():  # two short dog barks
+    out = np.zeros(int(0.55*SR))
+    for k in range(2):
+        d = 0.16; x = tt(d); f = 520 * (1 + 0.6*np.exp(-x*25)) * (1 - 0.3*x/d); ph = 2*np.pi*np.cumsum(f)/SR
+        s_ = bp(np.sign(np.sin(ph)) * 0.6 + rng.standard_normal(len(x)) * 0.35, 300, 3500) * env(d, 0.004, 0.06)
+        i = int(k * 0.24 * SR); out[i:i+len(s_)] += s_
+    return out * 0.9
+def flutter_sfx(d=1.6):  # many wings taking off: dense random flaps
+    out = np.zeros(int(d*SR)); t_ = 0.0
+    while t_ < d - 0.05:
+        fl = bp(rng.standard_normal(int(0.05*SR)), 400, 4000) * env(0.05, 0.002, 0.015)
+        i = int(t_*SR); out[i:i+len(fl)] += fl * (0.4 + 0.6*rng.random()) * (1 - t_/d * 0.6); t_ += 0.004 + rng.random()*0.012
+    return out * 0.5
+def coo_sfx():  # pigeon "coo-oo"
+    d = 0.6; x = tt(d); f = 330 + 60*np.sin(np.pi*x/d) - 40*(x > 0.3); s_ = np.sin(2*np.pi*np.cumsum(f)/SR) + 0.3*np.sin(4*np.pi*np.cumsum(f)/SR)
+    return lp(s_, 900) * np.sin(np.pi*np.clip(x/0.28, 0, 1))**2 * np.where(x < 0.3, 1, np.sin(np.pi*np.clip((x-0.3)/0.3, 0, 1))) * 0.6
+def glass_sfx(d=1.2):  # crash + shatter
+    o = np.zeros(int(d*SR)); o[:int(0.4*SR)] += lp(rng.standard_normal(int(0.4*SR)), 600) * env(0.4, 0.002, 0.08) * 1.5
+    t_ = 0.02
+    while t_ < d - 0.1: g_ = tone(3000 + rng.random()*5000, 0.08, r=0.03); i = int(t_*SR); o[i:i+len(g_)] += g_ * 0.3 * (1 - t_/d); t_ += 0.01 + rng.random()*0.05
+    return o
+def rockets_sfx(d=2.6):  # a swarm of rockets whistling up
+    o = np.zeros(int(d*SR))
+    for k in range(14):
+        dd = 0.9 + rng.random()*0.8; x = tt(dd); f = (900 + rng.random()*700) * (1 + 1.2*x/dd); s_ = np.sin(2*np.pi*np.cumsum(f)/SR) * 0.25 + bp(rng.standard_normal(len(x)), 2000, 8000) * 0.4
+        s_ *= np.minimum(1, x/0.05) * np.minimum(1, (dd - x)/0.3); i = int(rng.random()*(d - dd)*SR); o[i:i+len(s_)] += s_
+    return o * 0.5
+def crackle_sfx(d=2.0):  # firework bursts + crackle
+    o = np.zeros(int(d*SR))
+    for k in range(6): b_ = lp(rng.standard_normal(int(0.5*SR)), 300) * env(0.5, 0.002, 0.12) * 1.4; i = int(k*0.28*SR); o[i:i+len(b_)] += b_[:len(o)-i]
+    t_ = 0.1
+    while t_ < d - 0.05: c_ = click(0.02, 7000); i = int(t_*SR); o[i:i+len(c_)] += c_ * 0.5; t_ += 0.008 + rng.random()*0.03
+    return o
+LIB.update({"bark": bark_sfx, "flutter": flutter_sfx, "coo": coo_sfx, "glass": glass_sfx, "rockets": rockets_sfx, "crackle": crackle_sfx})
 SC = json.load(open(os.path.join(EP, "script.json")))
 for cue in SC.get("cues", []):
     seg, word, name, g = cue[:4]; off = cue[4] if len(cue) > 4 else 0
@@ -489,6 +533,32 @@ major = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]
 minor = [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]]
 tense = [[57, 60, 64], [57, 60, 64], [53, 57, 60], [52, 56, 59]]
 t = 0.3; bar = 0
+if CHAIN:  # music builds with the steps: pluck -> +bass -> +kick -> +snare/hats -> +stabs; last bar thins out again so the loop restart fits
+    bpm = 120; beat = 60 / bpm; t = 0.0
+    def kick_():
+        x = tt(0.3); f = 50 + 100 * np.exp(-x * 30); return np.sin(2*np.pi*np.cumsum(f)/SR) * env(0.3, 0.002, 0.1)
+    def hat_(): return bp(rng.standard_normal(int(0.05*SR)), 7000, 15000) * env(0.05, 0.001, 0.015) * 0.6
+    def snare_(): return bp(rng.standard_normal(int(0.18*SR)), 1200, 7000) * env(0.18, 0.001, 0.05)
+    def stab_(fs): x = tt(0.2); return lp(sum(2*((f*x) % 1) - 1 for f in fs) / len(fs), 2500) * env(0.2, 0.003, 0.07)
+    prog = [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]]
+    NS = max(1, len(STEP_T))
+    while t < TOTAL - 0.05:
+        for b4 in range(4):
+            tb = t + b4 * beat
+            if tb >= TOTAL - 0.05: break
+            k = sum(1 for s_ in STEP_T if s_ <= tb + 0.05); lv = k / NS
+            if tb > TOTAL - 1.6: lv = 0.1
+            ch = prog[(bar) % 4]; tr = 2 if lv > 0.6 else 0
+            for e in range(2): add(music, tb + e * beat / 2, pluck(n2f(ch[(b4 * 2 + e) % 3] + 12 + tr)), 0.2)
+            if lv >= 0.15: add(music, tb, bass(n2f(ch[0] - 24 + tr), beat * 0.95), 0.3)
+            if lv >= 0.3: add(music, tb, kick_(), 0.55)
+            if lv >= 0.45:
+                add(music, tb + beat / 2, hat_(), 0.35)
+                if b4 % 2 == 1: add(music, tb, snare_(), 0.4)
+            if lv >= 0.65 and b4 in (1, 3): add(music, tb + beat / 2, stab_([n2f(n + tr) for n in ch]), 0.3)
+            if lv >= 0.8: add(music, tb + beat / 4, hat_(), 0.25); add(music, tb + 3 * beat / 4, hat_(), 0.25)
+        t += beat * 4; bar += 1
+    t = TOTAL  # skip the classic music loop
 while t < TOTAL - 1.0:
     prog = tense if t < S("wrong1")["start"] - 0.2 else minor if t < S("right1")["start"] - 0.2 else major
     ch = prog[bar % 4]
@@ -573,7 +643,7 @@ venv = np.convolve(np.abs(voice), np.ones(4800)/4800, mode="same")
 if FMT3: i0, i1 = int(c0 * SR), int(c1 * SR); music[i0:i1] *= 0.35
 music *= 1 - 0.55 * np.clip(venv / 0.05, 0, 1)
 sfx *= 1 - 0.45 * np.clip(venv / 0.05, 0, 1)  # keep the narrator on top
-fadeout = np.clip((TOTAL - np.arange(N)/SR) / (0.35 if FMT3 else 1.2), 0, 1)
+fadeout = np.clip((TOTAL - np.arange(N)/SR) / (0.08 if CHAIN else 0.35 if FMT3 else 1.2), 0, 1)
 mix = (voice + sfx * 0.8 + music * 0.30) * fadeout
 mix = mix / (np.abs(mix).max() + 1e-9) * 0.95
 wavfile.write(os.path.join(EP, "audio/mix.wav"), SR, (mix * 32767).astype(np.int16))

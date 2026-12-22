@@ -26,8 +26,12 @@ export const win = (t, a, b, f = 0.25) => Math.min(ramp(t, a, a + f), 1 - ramp(t
 export const back = u => { u = clamp(u); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
 export function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 export const hash = i => { let x = Math.imul((i + 12345) ^ 0x9e3779b9, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); x ^= x >>> 16; return (x >>> 0) / 4294967296; };
-export const tRew0 = S('wrong4').end + 0.05, tRew1 = S('right1').start;
-export const REW_TARGET = META.rewindTo != null ? META.rewindTo : Math.max(0.5, S('wrong1').start - 0.8);
+// CHAIN REACTION format (meta.fmt = "chain", RUNBOOK 2c): no wrong/right/rewind segments -> rewind times pushed out of reach
+export const CHAIN = META.fmt === 'chain';
+export const tRew0 = CHAIN ? 1e9 : S('wrong4').end + 0.05, tRew1 = CHAIN ? 1e9 : S('right1').start;
+export const REW_TARGET = CHAIN ? 0 : META.rewindTo != null ? META.rewindTo : Math.max(0.5, S('wrong1').start - 0.8);
+// chain steps: meta.steps = [[seg, word, k?], ...] -> STEP_T[i] = time step i+1 starts (HUD counter, music layers)
+export const STEP_T = CHAIN ? (META.steps || []).map(st => WT(st[0], st[1], st[2] || 0)) : [];
 
 // ---------------- renderer ----------------
 export const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: new URLSearchParams(location.search).has('gfx') || !!META.gfx });
@@ -743,6 +747,18 @@ function standardHud3(t) {
   }
   // loopable: no fade from/to black (last shot should match the first shot)
 }
+// ================= CHAIN REACTION HUD (meta.fmt = "chain") =================
+// top: pill "CHAIN REACTION #<meta.cr>", below it a "STEP N" counter that pops on every STEP_T; last 2 s: "FOLLOW FOR THE NEXT CHAIN".
+// no WRONG/RIGHT pills, no exam stamps, no fade to/from black (the video loops: last frame = first frame).
+export function chainStep(t) { let n = 0; for (const s of STEP_T) if (t >= s - 0.05) n++; return n; }
+function chainHud(t) {
+  pill(`CHAIN REACTION #${META.cr || 1}`, W / 2, 250, 'rgba(0,0,0,0.6)', '#fff', 40, 1);
+  const n = chainStep(t);
+  if (n > 0) { const t0 = STEP_T[n - 1] - 0.05, k = back(clamp((t - t0) / 0.3)), fl = 1 - ramp(t, t0, t0 + 0.35);
+    pill(`STEP ${n}`, W / 2, 352, n === STEP_T.length ? RED : YEL, n === STEP_T.length ? '#fff' : '#111', 50 + 6 * fl, 1, 0.6 + 0.4 * k + 0.25 * fl * Math.sin(clamp((t - t0) / 0.3) * Math.PI)); }
+  const fa = ramp(t, TOTAL - 2.0, TOTAL - 1.7);
+  if (fa > 0) pill('FOLLOW FOR THE NEXT CHAIN', W / 2, 1420, RED, '#fff', 44, fa, back(clamp((t - TOTAL + 2.0) / 0.35)));
+}
 // ================= camera / motion helpers =================
 export function speedLines(t, a, b, k = 1, cx = W / 2, cy = H * 0.45) { // radial streaks for fast moments
   const f = win(t, a, b, 0.2) * k; if (f <= 0) return;
@@ -795,7 +811,7 @@ export function start(update, hud) {
     gfxVignette();
     if (!clean) { rewindFx(t);
     if (!rewinding) hud(t);
-    if (FMT3) standardHud3(t); else standardHud(t);
+    if (CHAIN) chainHud(t); else if (FMT3) standardHud3(t); else standardHud(t);
     captions(t); }
     return out.toDataURL('image/jpeg', q);
   };

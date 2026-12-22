@@ -569,3 +569,11 @@ User: the driving-test niche is getting tired; wants something new in the same d
 - Inflating skirt (ep129): one tube along a rounded rectangle with a morph target (flat -> fat) + matching lift; same trick for a growing lifebuoy.
 - Sea material: roughness ~0.75, envMapIntensity ~0.35 (ep120 values give white sun glare looking into the sun).
 - Right branch travelling to a destination: more speed, and keep the destination beach just under the stop point. ep128/ep129 fix_timings.py: run once after tts.py.
+
+## 52. Lessons (Dec 22 run, ep130/CR1 ep131)
+- Two forks in one message again (ep130 ~22 min, ep131 chain ~33 min incl. the new fmt="chain" branch); renders ~2 parts per 4-5 min, both episodes done ~75 min after queueing.
+- finalize4.sh takes >5 min (2-pass encode): run it with nohup in the background and poll, or the tool timeout kills pass 2 and leaves a truncated mp4 (Q125 came out 9 s once -> always ffprobe nb_frames before publishing).
+- Camera near plane is 2.0 m: props closer than ~2.5 m to the camera are silently clipped.
+- sheet.sh contact sheets squash close-ups; read the single still in epNN/stills/ before re-framing.
+- A follower that must never overtake (train catching the car): key it as leader + shrinking gap (carX + GAPM(t)), not as a separate curve.
+- ep130/fix_timings.py: run once after tts.py, before timeline2.

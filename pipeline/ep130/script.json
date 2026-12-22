@@ -1,0 +1,376 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 125,
+  "next": [
+   "THE CHRISTMAS MARKET",
+   "SNOW GLOBE"
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "sunDir": [
+    -80,
+    55,
+    70
+   ],
+   "sunCol": "#ffdcb0",
+   "hemi": 0.85,
+   "vignette": 0.15,
+   "contrast": 1.08
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Sunday drive. A little level crossing. Off you go.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "Then, clunk! The points switch. You're on the rails. And behind you: the express. What do you do?",
+   "gap": 0.75
+  },
+  {
+   "id": "wrong1",
+   "text": "Easy. Floor it! Outrun the train!",
+   "gap": 0.5
+  },
+  {
+   "id": "wrong2",
+   "text": "Faster! But it's faster. Clunk! Coupled. Now you're the front of the train.",
+   "gap": 0.5
+  },
+  {
+   "id": "wrong3",
+   "text": "Through the station. The stationmaster whistles. The buffers! Boing! Into the clock tower. Every hour: honk, honk!",
+   "gap": 1.2
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 0.85
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Stop. Hazards on. Wave to the signal box.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "The signalman sees you. He grabs the big lever. Clunk!",
+   "gap": 0.5
+  },
+  {
+   "id": "right4",
+   "text": "The points switch again. Onto the siding. And the express rushes past.",
+   "gap": 0.5
+  },
+  {
+   "id": "right5",
+   "text": "The last window opens. Ticket, please! Click. Valid.",
+   "gap": 0.5
+  },
+  {
+   "id": "right6",
+   "text": "Back to the road. And the signalman's present: your very own green signal.",
+   "gap": 0.9
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.2
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the Christmas market snow globe. Follow, so you don't miss it.",
+   "gap": 1.1
+  }
+ ],
+ "cues": [
+  [
+   "hook2",
+   "clunk",
+   "clang",
+   0.3,
+   0
+  ],
+  [
+   "hook2",
+   "switch",
+   "servo",
+   0.16,
+   0
+  ],
+  [
+   "hook2",
+   "rails",
+   "thud",
+   0.2,
+   0
+  ],
+  [
+   "hook2",
+   "express",
+   "trainhorn",
+   0.2,
+   -0.05
+  ],
+  [
+   "wrong1",
+   "Floor",
+   "rev",
+   0.18,
+   0
+  ],
+  [
+   "wrong1",
+   "Outrun",
+   "whoosh",
+   0.12,
+   0
+  ],
+  [
+   "wrong2",
+   "faster",
+   "trainhorn",
+   0.16,
+   0,
+   1
+  ],
+  [
+   "wrong2",
+   "Clunk",
+   "clang",
+   0.3,
+   0
+  ],
+  [
+   "wrong2",
+   "Coupled",
+   "thud",
+   0.25,
+   0
+  ],
+  [
+   "wrong3",
+   "station",
+   "whoosh",
+   0.14,
+   0
+  ],
+  [
+   "wrong3",
+   "whistles",
+   "whistle",
+   0.25,
+   0
+  ],
+  [
+   "wrong3",
+   "buffers",
+   "crack",
+   0.2,
+   0.1
+  ],
+  [
+   "wrong3",
+   "Boing",
+   "boing",
+   0.3,
+   0
+  ],
+  [
+   "wrong3",
+   "tower",
+   "thud",
+   0.3,
+   0.1
+  ],
+  [
+   "wrong3",
+   "Every",
+   "bell",
+   0.18,
+   0
+  ],
+  [
+   "wrong3",
+   "honk",
+   "honk",
+   0.25,
+   0
+  ],
+  [
+   "wrong3",
+   "honk",
+   "honk",
+   0.25,
+   0,
+   1
+  ],
+  [
+   "right2",
+   "Stop",
+   "hiss",
+   0.1,
+   0
+  ],
+  [
+   "right2",
+   "Hazards",
+   "blinkfx",
+   0.25,
+   0.1
+  ],
+  [
+   "right3",
+   "sees",
+   "ding",
+   0.12,
+   0.05
+  ],
+  [
+   "right3",
+   "grabs",
+   "servo",
+   0.14,
+   0
+  ],
+  [
+   "right3",
+   "Clunk",
+   "clang",
+   0.3,
+   0
+  ],
+  [
+   "right4",
+   "switch",
+   "servo",
+   0.16,
+   0
+  ],
+  [
+   "right4",
+   "siding",
+   "whoosh",
+   0.12,
+   0
+  ],
+  [
+   "right4",
+   "express",
+   "trainhorn",
+   0.2,
+   0
+  ],
+  [
+   "right4",
+   "rushes",
+   "whoosh",
+   0.3,
+   0
+  ],
+  [
+   "right5",
+   "opens",
+   "pop",
+   0.2,
+   0
+  ],
+  [
+   "right5",
+   "Ticket",
+   "ding",
+   0.12,
+   0
+  ],
+  [
+   "right5",
+   "Click",
+   "pop",
+   0.3,
+   0
+  ],
+  [
+   "right5",
+   "Valid",
+   "chime",
+   0.14,
+   0.05
+  ],
+  [
+   "right6",
+   "road",
+   "servo",
+   0.14,
+   0
+  ],
+  [
+   "right6",
+   "present",
+   "pop",
+   0.25,
+   0.1
+  ],
+  [
+   "right6",
+   "signal",
+   "chime",
+   0.14,
+   0.1
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ],
+  [
+   "right7",
+   "passed",
+   "pop",
+   0.3,
+   0.15
+  ]
+ ],
+ "beds": [
+  [
+   "engine",
+   [
+    "hook1"
+   ],
+   [
+    "hook2"
+   ],
+   0.035
+  ],
+  [
+   "clack",
+   [
+    "wrong1"
+   ],
+   [
+    "wrong3"
+   ],
+   0.06
+  ],
+  [
+   "clack",
+   [
+    "right4"
+   ],
+   [
+    "right5"
+   ],
+   0.05
+  ]
+ ]
+}

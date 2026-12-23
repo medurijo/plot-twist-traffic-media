@@ -1,0 +1,380 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "q": 126,
+  "next": [
+   "THE CAR WASH",
+   "HAIR SALON"
+  ],
+  "gfx": true,
+  "ambient": "town",
+  "musicSwap": [
+   "right2",
+   "Engine"
+  ],
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "clouds": false,
+   "hills": false,
+   "sunDir": [
+    -60,
+    40,
+    90
+   ],
+   "sunCol": "#ffc890",
+   "hemi": 0.8,
+   "vignette": 0.18,
+   "contrast": 1.08,
+   "sat": 1.12
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "Christmas Eve. The market is packed. But look: one free parking space.",
+   "gap": 0.35
+  },
+  {
+   "id": "hook2",
+   "text": "You park. Then, clink! The glass closes. It's a giant snow globe. And Santa is shaking it. What do you do?",
+   "gap": 0.75
+  },
+  {
+   "id": "wrong1",
+   "text": "Easy. Floor it! Get out of there!",
+   "gap": 0.5
+  },
+  {
+   "id": "wrong2",
+   "text": "Up the glass. Round and round, like a hamster. Oops! Santa drops it.",
+   "gap": 0.5
+  },
+  {
+   "id": "wrong3",
+   "text": "Down the market street. Through the mulled wine. Boing! Onto the Christmas tree. You're the new star.",
+   "gap": 1.2
+  },
+  {
+   "id": "wrong4",
+   "text": "Exam failed.",
+   "gap": 0.85
+  },
+  {
+   "id": "right1",
+   "text": "Here's how you do it properly.",
+   "gap": 0.3
+  },
+  {
+   "id": "right2",
+   "text": "Engine off. Handbrake. Hazards on.",
+   "gap": 0.5
+  },
+  {
+   "id": "right3",
+   "text": "Blink, blink. Like fairy lights. Santa takes a closer look.",
+   "gap": 0.5
+  },
+  {
+   "id": "right4",
+   "text": "Oh! A little car! He puts you down. Gently.",
+   "gap": 0.5
+  },
+  {
+   "id": "right5",
+   "text": "The snow settles. The glass opens. Ho, ho, ho!",
+   "gap": 0.5
+  },
+  {
+   "id": "right6",
+   "text": "And a present on your roof: your very own snow globe.",
+   "gap": 0.9
+  },
+  {
+   "id": "right7",
+   "text": "Exam passed.",
+   "gap": 1.2
+  },
+  {
+   "id": "outro",
+   "text": "Next exam question: the car wash is a hair salon. Follow, so you don't miss it.",
+   "gap": 1.1
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "park",
+   "servo",
+   0.08,
+   0
+  ],
+  [
+   "hook2",
+   "closes",
+   "chime",
+   0.14,
+   0
+  ],
+  [
+   "hook2",
+   "giant",
+   "whoosh",
+   0.12,
+   0
+  ],
+  [
+   "hook2",
+   "Santa",
+   "sleigh",
+   0.2,
+   0
+  ],
+  [
+   "wrong1",
+   "Floor",
+   "rev",
+   0.18,
+   0
+  ],
+  [
+   "wrong1",
+   "Get",
+   "thud",
+   0.2,
+   0.1
+  ],
+  [
+   "wrong2",
+   "glass",
+   "squeak",
+   0.12,
+   0
+  ],
+  [
+   "wrong2",
+   "Round",
+   "whoosh",
+   0.14,
+   0
+  ],
+  [
+   "wrong2",
+   "hamster",
+   "whoosh",
+   0.14,
+   0
+  ],
+  [
+   "wrong2",
+   "Oops",
+   "pop",
+   0.25,
+   0
+  ],
+  [
+   "wrong2",
+   "drops",
+   "whoosh",
+   0.2,
+   0.1
+  ],
+  [
+   "wrong3",
+   "Down",
+   "thud",
+   0.3,
+   -0.1
+  ],
+  [
+   "wrong3",
+   "Through",
+   "crack",
+   0.18,
+   0
+  ],
+  [
+   "wrong3",
+   "wine",
+   "glass",
+   0.22,
+   0
+  ],
+  [
+   "wrong3",
+   "Boing",
+   "boing",
+   0.32,
+   0
+  ],
+  [
+   "wrong3",
+   "tree",
+   "thud",
+   0.2,
+   0
+  ],
+  [
+   "wrong3",
+   "star",
+   "chime",
+   0.2,
+   0
+  ],
+  [
+   "wrong3",
+   "new",
+   "crowd",
+   0.12,
+   0
+  ],
+  [
+   "right2",
+   "Engine",
+   "hiss",
+   0.08,
+   0
+  ],
+  [
+   "right2",
+   "Handbrake",
+   "servo",
+   0.12,
+   0
+  ],
+  [
+   "right2",
+   "Hazards",
+   "blinkfx",
+   0.25,
+   0.1
+  ],
+  [
+   "right3",
+   "Blink",
+   "ding",
+   0.1,
+   0
+  ],
+  [
+   "right3",
+   "blink",
+   "ding",
+   0.1,
+   0,
+   1
+  ],
+  [
+   "right3",
+   "closer",
+   "whoosh",
+   0.1,
+   0
+  ],
+  [
+   "right4",
+   "Oh",
+   "pop",
+   0.15,
+   0
+  ],
+  [
+   "right4",
+   "puts",
+   "whoosh",
+   0.1,
+   0
+  ],
+  [
+   "right4",
+   "Gently",
+   "thud",
+   0.12,
+   0.2
+  ],
+  [
+   "right5",
+   "settles",
+   "chime",
+   0.12,
+   0
+  ],
+  [
+   "right5",
+   "opens",
+   "servo",
+   0.12,
+   0
+  ],
+  [
+   "right5",
+   "Ho",
+   "sleigh",
+   0.18,
+   0
+  ],
+  [
+   "right6",
+   "present",
+   "pop",
+   0.25,
+   0.1
+  ],
+  [
+   "right6",
+   "globe",
+   "chime",
+   0.16,
+   0.1
+  ],
+  [
+   "right7",
+   "Exam",
+   "fanfare",
+   0.15
+  ],
+  [
+   "right7",
+   "passed",
+   "pop",
+   0.3,
+   0.15
+  ],
+  [
+   "hook2",
+   "clink",
+   "ding",
+   0.25,
+   0
+  ],
+  [
+   "hook2",
+   "shaking",
+   "sleigh",
+   0.2,
+   0
+  ]
+ ],
+ "beds": [
+  [
+   "engine",
+   [
+    "hook1"
+   ],
+   [
+    "hook2"
+   ],
+   0.035
+  ],
+  [
+   "wind",
+   [
+    "wrong3"
+   ],
+   [
+    "wrong3"
+   ],
+   0.04
+  ]
+ ]
+}

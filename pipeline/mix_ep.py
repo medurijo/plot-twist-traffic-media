@@ -466,6 +466,27 @@ def crackle_sfx(d=2.0):  # firework bursts + crackle
     while t_ < d - 0.05: c_ = click(0.02, 7000); i = int(t_*SR); o[i:i+len(c_)] += c_ * 0.5; t_ += 0.008 + rng.random()*0.03
     return o
 LIB.update({"bark": bark_sfx, "flutter": flutter_sfx, "coo": coo_sfx, "glass": glass_sfx, "rockets": rockets_sfx, "crackle": crackle_sfx})
+# ---- CR2 (ep133) cues: car-horn melodies, big town-hall bell, sneezes, rumble ----
+def _horn(f, d, det=0.0):
+    x = tt(d); s_ = sum(lp(tone(f * r * (1 + det), d, "square", a=0.01, r=2), 2600) for r in (1.0, 1.26)) * np.minimum(1, (d - x) / 0.03)
+    return s_ * 0.5
+_JB = [(64, 0.25), (64, 0.25), (64, 0.5), (64, 0.25), (64, 0.25), (64, 0.5)]           # "jingle bells, jingle bells"
+_JB2 = [(64, 0.25), (67, 0.25), (60, 0.37), (62, 0.13), (64, 0.75)]                     # "jingle all the way"
+def _melody(notes, voices=1, spread=0.0):
+    tot = sum(d for _, d in notes) + 0.4; o = np.zeros(int(tot * SR))
+    for v in range(voices):
+        t_ = rng.random() * spread; det = (rng.random() - 0.5) * 0.03 * (voices > 1); oc = 1 if v % 3 else 0.5 if v % 2 else 2
+        for n, d in notes:
+            h = _horn(440 * 2 ** ((n - 69) / 12) * (oc if voices > 1 else 1), d * 0.88, det); i = int(t_ * SR); o[i:i+len(h)] += h[:len(o)-i] / (voices ** 0.6); t_ += d
+    return o
+def bigbell_sfx(d=2.6):
+    x = tt(d); s_ = sum(a * np.sin(2*np.pi*f*x) * np.exp(-x * k) for f, a, k in [(220, 1.0, 1.1), (440, 0.6, 1.6), (523, 0.45, 2.0), (659, 0.35, 2.6), (880, 0.25, 3.0), (1180, 0.2, 4.0)])
+    return (s_ + bp(rng.standard_normal(len(x)), 1500, 5000) * np.exp(-x * 40) * 0.6) * 0.5
+def spray_sfx(d=0.45): x = tt(d); return bp(rng.standard_normal(len(x)), 1800, 8000) * env(d, 0.005, 0.25) * 0.8
+def bigsneeze_sfx(d=2.0):
+    x = tt(d); n = rng.standard_normal(len(x)); return (lp(n, 500) * 3 + bp(n, 800, 5000) * 0.8) * np.minimum(1, x / 0.04) * np.exp(-x / 0.55) + np.sin(2*np.pi*(48 - 15*x/d)*x) * np.exp(-x/0.6) * 1.2
+def rumble_sfx(d=2.2): x = tt(d); return lp(rng.standard_normal(len(x)), 140) * 3.5 * np.minimum(1, x / 0.6) * np.minimum(1, (d - x) / 0.6)
+LIB.update({"horntune": lambda: _melody(_JB), "hornchorus": lambda: _melody(_JB2, voices=9, spread=0.03), "bigbell": bigbell_sfx, "spray": spray_sfx, "bigsneeze": bigsneeze_sfx, "rumble": rumble_sfx})
 SC = json.load(open(os.path.join(EP, "script.json")))
 for cue in SC.get("cues", []):
     seg, word, name, g = cue[:4]; off = cue[4] if len(cue) > 4 else 0

@@ -1,0 +1,333 @@
+{
+ "voice": "bm_george",
+ "meta": {
+  "fmt": "chain",
+  "cr": 2,
+  "steps": [
+   [
+    "hook1",
+    "sneeze"
+   ],
+   [
+    "s1",
+    "Achoo"
+   ],
+   [
+    "s2",
+    "Right"
+   ],
+   [
+    "s3",
+    "So"
+   ],
+   [
+    "s4",
+    "Which"
+   ],
+   [
+    "s5",
+    "So"
+   ],
+   [
+    "s6",
+    "And"
+   ],
+   [
+    "s7",
+    "Which"
+   ],
+   [
+    "s8",
+    "Which"
+   ],
+   [
+    "s9",
+    "And"
+   ],
+   [
+    "s10",
+    "But"
+   ],
+   [
+    "s11",
+    "Into"
+   ]
+  ],
+  "gfx": true,
+  "gfxopt": {
+   "look2": true,
+   "dof": true,
+   "sunDir": [
+    70,
+    45,
+    90
+   ],
+   "sunCol": "#ffd2a0",
+   "hemi": 0.9,
+   "vignette": 0.15,
+   "contrast": 1.08,
+   "hills": false
+  }
+ },
+ "segments": [
+  {
+   "id": "hook1",
+   "text": "It all started with one little sneeze.",
+   "gap": 0.3
+  },
+  {
+   "id": "s1",
+   "text": "Achoo! And his Santa hat flew out of the tram window.",
+   "gap": 0.3
+  },
+  {
+   "id": "s2",
+   "text": "Right onto a traffic light. Now the red light looked like Santa.",
+   "gap": 0.35
+  },
+  {
+   "id": "s3",
+   "text": "So every driver stopped. To take a photo.",
+   "gap": 0.3
+  },
+  {
+   "id": "s4",
+   "text": "Which made a jam. Three kilometres long.",
+   "gap": 0.35
+  },
+  {
+   "id": "s5",
+   "text": "So one bored lorry driver honked a little tune.",
+   "gap": 0.2
+  },
+  {
+   "id": "s6",
+   "text": "And the whole jam honked along.",
+   "gap": 1.55
+  },
+  {
+   "id": "s7",
+   "text": "Which woke up the town hall bell. Ding, dong!",
+   "gap": 0.4
+  },
+  {
+   "id": "s8",
+   "text": "Which woke up the old volcano.",
+   "gap": 0.35
+  },
+  {
+   "id": "s9",
+   "text": "And the volcano sneezed. Confetti, all over town!",
+   "gap": 0.5
+  },
+  {
+   "id": "s10",
+   "text": "But one little flake drifted all the way back.",
+   "gap": 0.25
+  },
+  {
+   "id": "s11",
+   "text": "Into the tram. Right onto his nose.",
+   "gap": 0.9
+  }
+ ],
+ "cues": [
+  [
+   "hook1",
+   "It",
+   "snore",
+   0.06,
+   0.0
+  ],
+  [
+   "s1",
+   "Achoo",
+   "spray",
+   0.35,
+   0.32
+  ],
+  [
+   "s1",
+   "Achoo",
+   "boing",
+   0.25,
+   0.4
+  ],
+  [
+   "s1",
+   "flew",
+   "whoosh",
+   0.35,
+   0.0
+  ],
+  [
+   "s2",
+   "Right",
+   "pop",
+   0.45,
+   0.12
+  ],
+  [
+   "s2",
+   "Right",
+   "boing",
+   0.3,
+   0.15
+  ],
+  [
+   "s2",
+   "red",
+   "chime",
+   0.3,
+   0.1
+  ],
+  [
+   "s2",
+   "Santa",
+   "jingle",
+   0.18,
+   0.25
+  ],
+  [
+   "s3",
+   "stopped",
+   "beep",
+   0.2,
+   -0.2
+  ],
+  [
+   "s3",
+   "photo",
+   "shutter",
+   0.45,
+   -0.6
+  ],
+  [
+   "s3",
+   "photo",
+   "shutter",
+   0.4,
+   -0.25
+  ],
+  [
+   "s3",
+   "photo",
+   "shutter",
+   0.45,
+   0.1
+  ],
+  [
+   "s3",
+   "photo",
+   "shutter",
+   0.4,
+   0.3
+  ],
+  [
+   "s4",
+   "jam",
+   "honk",
+   0.18,
+   0.0
+  ],
+  [
+   "s4",
+   "kilometres",
+   "whoosh",
+   0.3,
+   -0.2
+  ],
+  [
+   "s5",
+   "bored",
+   "snore",
+   0.08,
+   0.0
+  ],
+  [
+   "s5",
+   "honked",
+   "horntune",
+   0.35,
+   0.05
+  ],
+  [
+   "s6",
+   "along",
+   "hornchorus",
+   0.45,
+   0.42
+  ],
+  [
+   "s7",
+   "woke",
+   "boing",
+   0.3,
+   0.0
+  ],
+  [
+   "s7",
+   "Ding",
+   "bigbell",
+   0.5,
+   0.0
+  ],
+  [
+   "s7",
+   "dong",
+   "bigbell",
+   0.45,
+   0.0
+  ],
+  [
+   "s8",
+   "woke",
+   "rumble",
+   0.5,
+   -0.1
+  ],
+  [
+   "s8",
+   "volcano",
+   "boing",
+   0.25,
+   0.25
+  ],
+  [
+   "s9",
+   "sneezed",
+   "bigsneeze",
+   0.55,
+   0.1
+  ],
+  [
+   "s9",
+   "Confetti",
+   "crackle",
+   0.3,
+   0.0
+  ],
+  [
+   "s9",
+   "all",
+   "crowd",
+   0.25,
+   0.0
+  ],
+  [
+   "s10",
+   "drifted",
+   "whoosh",
+   0.25,
+   0.0
+  ],
+  [
+   "s11",
+   "tram",
+   "pop",
+   0.4,
+   0.05
+  ]
+ ],
+ "beds": []
+}

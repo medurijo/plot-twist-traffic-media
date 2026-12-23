@@ -1,9 +1,9 @@
 # Plot Twist Traffic – state
 
-Last published Q: **125** (Q125 posts 2026-12-23 15:30; CR1 chain reaction posts 2026-12-23 18:00)
+Last published Q: **126** (Q126 posts 2026-12-24 15:30; CR2 chain reaction posts 2026-12-24 18:00)
 Note: the 2026-11-16 18:00 slot stayed empty (previous run only finished Q52; Q53 sources were lost and rebuilt on Nov 16 evening).
-Next episode folder: ep132 = Q126 (15:30 of Dec 24, driving test); then ep133 = CR2 (18:00 of Dec 24, chain reaction list item 2: the sneeze)
-Announced in last outro (must be next video): **The Christmas market snow globe** (IDEAS Dec-22 list item 1, Christmas Eve). Chain reactions have no outro; next chain = CR2.
+Next episode folder: ep134 = Q127 (15:30 of Dec 25, driving test); then ep135 = CR3 (18:00 of Dec 25, chain reaction list item 3: the shopping trolley)
+Announced in last outro (must be next video): **The car wash is a hair salon** (IDEAS Dec-21 list item 3). Chain reactions have no outro; next chain = CR3.
 FORMAT: CLASSIC structure as up to Q110 (user 16 Dec: no A/B/C quiz, nothing about the kind of video changes) + better graphics (LOOK2). FORMAT 3 is withdrawn, see RUNBOOK 2b.
 VOICE: still Kokoro bm_george. User wants to pick a new ElevenLabs voice together once credits reset (Dec 18) – do not switch on your own.
 Note: pipeline/ep72_test_explainer = a Q67 TEST in a serious explainer style with an ElevenLabs voice (made 23 Nov by another session, never scheduled). The published Q67 follows the RUNBOOK (old twist style, Kokoro bm_george).
@@ -86,6 +86,8 @@ FORMAT PLAN (user 21 Dec): from posting day 2026-12-23: 15:30 = driving test (cl
 - 2026-12-21 (TikTok views): Q115 ferry = submarine 2.5k stays the best recent one; Q116 crane 1.1k; Q117-Q120 0.76-0.84k after 1-2 days (Q119 tram 0.82k, Q120 icebreaker 0.80k); Q103 car train 17.3k all-time best, Q95 swing bridge 3.1k. Likes 13-70, comments 0-2. -> keep: big vehicle/structure with a surprise transformation + YOU on it; made Q123 baggage carousel road (granny takes your car as her suitcase / PRIORITY tag) + Q124 car park = hovercraft (in the spirit of Q115; bounce off the skirt onto the lighthouse / dolphins, GULL ISLAND, giant lifebuoy). Built by two concurrent forks (~25 min each).
 
 - 2026-12-22 (TikTok views): Q115 ferry = submarine 2.5k stays the best recent one; Q121 mobile crane foot on your roof 1.45k after 1 day (likes 67 = good start), Q122 snow-plough train 0.71k; Q116 crane 1.13k, Q117-Q120 0.77-0.89k; Q103 car train 17.4k (likes 380) all-time best, Q95 swing bridge 3.1k. Comments 0-4. Q123/Q124 posted today, no data yet. -> a big machine physically landing ON your car (crane foot) starts well, like the vehicle winners. Made Q125 level-crossing points switch you onto the rails with the express behind you (wrong: coupled as the front of the train, buffers, terminus clock tower: NEW: STATION CUCKOO / right: hazards, signalman pulls the lever, siding, conductor validates your parking ticket, green signal on your roof) + CR1 Chain Reaction #1 "The spoon" (FIRST chain-reaction episode, new 18:00 format; spoon -> dog -> waiter -> cake on a pigeon -> 500 pigeons lift a balloon -> ice-cream van rolls downhill -> fireworks shop -> rockets hit the cheese moon -> crumb falls back onto the spoon, loop). Compare CR numbers vs. the 15:30 driving tests for ~a week, then tell the user.
+
+- 2026-12-23 (TikTok views): Q121 mobile crane foot 1.46k (likes 67) = best of the recent batch; Q122 snow-plough train 0.73k, Q123 baggage carousel 0.70k, Q124 hovercraft 0.35k after 1 day (weak); Q115 ferry = submarine 2.5k, Q116 1.13k; Q103 car train 17.5k (likes 381) all-time best. Comments 0-4. Q125 + CR1 (first chain reaction) post today, no data yet. -> big machine landing ON your car / vehicle with a surprise keeps the edge; made Q126 Christmas-market snow globe (Santa shakes it) + CR2 the sneeze (chain reaction #2, Christmas touch). Compare CR1/CR2 vs. the driving tests in the next runs.
 
 ## History (folder | Q | hook)
 - ep2 | Q2 | There's just one problem. The other lane is full of tanks. And they're all looking at you. What do y
@@ -218,3 +220,5 @@ FORMAT PLAN (user 21 Dec): from posting day 2026-12-23: 15:30 = driving test (cl
 - ep129 | Q124 | (classic + LOOK2) Then, a rumble. The car park starts to inflate. It rises. It's a hovercraft. And it's leaving. What do you do?
 - ep130 | Q125 | (classic + LOOK2) Then, clunk! The points switch. You're on the rails. And behind you: the express. What do you do?
 - ep131 | CR1 | (chain reaction) spoon falls -> wakes the dog -> dog trips the waiter, cake flies -> splat on a pigeon -> 500 pigeons lift the hot-air balloon too early -> its rope hooks the ice-cream van -> van rolls down the hill across the main road -> into the fireworks shop -> 10,000 rockets at the moon -> the moon is made of cheese (face, wink) -> one crumb falls back onto the spoon (loop)
+- ep132 | Q126 | (classic + LOOK2) You park. Then, clink! The glass closes. It's a giant snow globe. And Santa is shaking it. What do you do?
+- ep133 | CR2 | (chain reaction) sneeze on the tram -> Santa hat flies out the window onto a traffic light -> red light = Santa face -> every driver stops for a photo -> 3 km jam -> bored lorry driver honks Jingle Bells -> whole jam honks along -> wakes the town hall bell (ding dong) -> wakes the snowy volcano -> it sneezes confetti over the town -> one flake rides the hat back into the tram -> onto his nose (loop)

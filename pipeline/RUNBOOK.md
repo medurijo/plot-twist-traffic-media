@@ -577,3 +577,14 @@ User: the driving-test niche is getting tired; wants something new in the same d
 - sheet.sh contact sheets squash close-ups; read the single still in epNN/stills/ before re-framing.
 - A follower that must never overtake (train catching the car): key it as leader + shrinking gap (carX + GAPM(t)), not as a separate curve.
 - ep130/fix_timings.py: run once after tts.py, before timeline2.
+
+## 53. Lessons (Dec 23 run, ep132/Q126 + CR2 ep133)
+- Two forks in one message again (ep132 ~31 min, ep133 ~26 min incl. stills, commit, queue, thumbnail).
+- Glass ball (ep132 snow globe): ShaderMaterial with `clipping: true` + the three clipping includes and `renderer.localClippingEnabled = true`; fresnel rim (alpha ~0.9 at the edge, or the glass vanishes in front of white/red) + fixed view-space glints. A world clip plane at the base floor lets the ball grow out of / sink into the floor.
+- Falling snow near the camera: custom points shader fading flakes within 4-10 m of the camera (PointsMaterial gives white blobs on the lens).
+- Cameras below the base of a held prop only see its underside; market stall/house rows at |x| 7-20 swallow street cameras -> shoot from ~16-17 m above the path. Additive glow sprites > ~1 m wash a car white in close-ups.
+- Final gag prop between EXAM PASSED stamp and captions: screen y 880-1100.
+- `Object3D.lookAt` on a child of a just-moved parent needs `parent.updateMatrixWorld(true)` first. White cartoon eyes on snow need a dark rim (ep133 makeEye `rim`).
+- A tiny object (8 cm flake) can't be followed closely: fixed tracking camera + additive glow + HUD ring "THIS ONE".
+- Chain loop window LT: start it just before the last state change (ep133 tNose - 0.5), not earlier, or moving end props break.
+- mix_ep.py new cues: horntune, hornchorus, bigbell, spray, bigsneeze, rumble. ep132/ep133 fix_timings.py: run once after tts.py.
